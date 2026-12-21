@@ -560,11 +560,11 @@ var result = LfIo.ReadJson<MyResult>(response);
 ```mermaid
 flowchart TD
     A["JSON escaped<br/>ensure_ascii=True"] --> B["Chinese character 中"]
-    B --> C["Serialized to '\\u4e2d'"]
+    B --> C["Serialized to '\u4e2d'"]
     C --> D1["Pascal Z.Json decodes correctly"]
     C --> D2["Python json.loads decodes correctly"]
     C --> D3["HTTP bridge / MCP client may double-escape"]
-    D3 --> E["End user sees '\\u4e2d' literally"]
+    D3 --> E["End user sees '\u4e2d' literally"]
     E --> F["User sees garbage or unreadable text"]
     F --> G["Token consumption inflated 5 to 6 times"]
 
@@ -615,7 +615,7 @@ The **C# generator** uses `LfIo.WriteJson(output, ...)`, which encapsulates the 
 ```python
 # ❌ Anti-example 1: ensure_ascii defaults to True
 _write_string(_Out, json.dumps({"result": ret}).encode("utf-8"))
-# Output: b'{"result":"\\u4e2d\\u6587"}\x00'
+# Output: b'{"result":"\u4e2d\u6587"}\x00'
 
 # ❌ Anti-example 2: ASCII encoding
 _write_string(_Out, json.dumps({"result": ret}, ensure_ascii=False).encode("ascii"))
@@ -623,11 +623,11 @@ _write_string(_Out, json.dumps({"result": ret}, ensure_ascii=False).encode("asci
 
 # ❌ Anti-example 3: passing through repr
 _write_string(_Out, json.dumps({"result": repr(ret)}, ensure_ascii=False).encode("utf-8"))
-# Output: b'{"result":"\'\\u4e2d\\u6587\'"}\x00' (repr already escaped)
+# Output: b'{"result":"\'\u4e2d\u6587\'"}\x00' (repr already escaped)
 
 # ❌ Anti-example 4: double json.dumps
 _write_string(_Out, json.dumps(json.dumps({"result": ret})))
-# Output: b'"{\\"result\\": \\"\\\\u4e2d\\\\u6587\\"}"\x00'
+# Output: b'"{\\"result\\": \\"\u4e2d\u6587\\"}"\x00'
 
 # ✅ Correct
 _write_string(_Out, json.dumps({"result": ret}, ensure_ascii=False).encode("utf-8"))
@@ -2051,7 +2051,7 @@ LF_WriteBuffer(_Out, json.dumps({"result": ret}).encode("utf-8"), len(...))
 ```python
 # ❌ Wrong: ensure_ascii defaults to True
 _write_string(_Out, json.dumps({"result": "中文"}))
-# Actually writes: b'{"result": "\\u4e2d\\u6587"}\x00'
+# Actually writes: b'{"result": "\u4e2d\u6587"}\x00'
 ```
 
 **Correct**:
