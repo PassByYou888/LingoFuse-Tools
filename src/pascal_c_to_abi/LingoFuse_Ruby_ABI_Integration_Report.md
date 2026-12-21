@@ -494,7 +494,7 @@ code_decl_to_abi --call --lang ruby calculator.pas output\
 ### 10.2 编译 C 扩展（首次或更新后）
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\ruby
+cd <core-lib>\LingoFuse\ruby
 .\setup_build_env.ps1
 ```
 
@@ -505,13 +505,13 @@ cd D:\CoreLibrary\LingoFuse\ruby
 **终端 1：service**
 ```powershell
 cd output
-ruby -I "D:\CoreLibrary\LingoFuse\ruby\lib" -I "." Calculator_abi_service_test.rb
+ruby -I "<core-lib>\LingoFuse\ruby\lib" -I "." Calculator_abi_service_test.rb
 ```
 
 **终端 2：call**
 ```powershell
 cd output
-ruby -I "D:\CoreLibrary\LingoFuse\ruby\lib" -I "." Calculator_abi_call_test.rb
+ruby -I "<core-lib>\LingoFuse\ruby\lib" -I "." Calculator_abi_call_test.rb
 ```
 
 **验收**：call_test 打印 `Pass: N / Fail: 0 / Skip: M`，exit 0。
@@ -581,14 +581,14 @@ Calculator_abi::Call.Log('hello')
 ```powershell
 # 1. 检查 Ruby 环境
 ruby -v                                       # 应 >= 3.0
-Test-Path D:\CoreLibrary\LingoFuse\ruby\lib\lingofuse_ext.so   # 应为 True
+Test-Path <core-lib>\LingoFuse\ruby\lib\lingofuse_ext.so   # 应为 True
 
 # 2. 编译 C 扩展（首次或更新后）
-cd D:\CoreLibrary\LingoFuse\ruby
+cd <core-lib>\LingoFuse\ruby
 .\setup_build_env.ps1
 
 # 3. 编译生成器
-cd D:\CoreLibrary\LingoFuse\tools\pascal_c_to_abi
+cd <core-lib>\LingoFuse\tools\pascal_c_to_abi
 fpc code_decl_to_abi.lpr                     # 应无错误
 
 # 4. 生成 Ruby 代码
@@ -597,13 +597,13 @@ code_decl_to_abi ComplexTestUnit.pas .
 code_decl_to_abi --call ComplexTestUnit.pas .
 
 # 5. 跑 setup
-.\setup_ruby_tests.ps1 -RubyLibDir D:\CoreLibrary\LingoFuse\ruby\lib
+.\setup_ruby_tests.ps1 -RubyLibDir <core-lib>\LingoFuse\ruby\lib
 
 # 6. 跑测试（两个终端）
 # 终端 1
-ruby -I "D:\CoreLibrary\LingoFuse\ruby\lib" -I "." ComplexTestUnit_abi_service_test.rb
+ruby -I "<core-lib>\LingoFuse\ruby\lib" -I "." ComplexTestUnit_abi_service_test.rb
 # 终端 2
-ruby -I "D:\CoreLibrary\LingoFuse\ruby\lib" -I "." ComplexTestUnit_abi_call_test.rb
+ruby -I "<core-lib>\LingoFuse\ruby\lib" -I "." ComplexTestUnit_abi_call_test.rb
 
 # 7. 验收：终端 2 应显示 Fail: 0，exit 0
 ```

@@ -303,8 +303,8 @@ cmake --build build
 **Windows**：先复制 `LingoFuse64.dll` 与 `z_ipc_64.dll` 到 `build/Release/`。
 
 ```cmd
-copy C:\LingoFuse\cpp\LingoFuse64.dll build\Release\
-copy C:\LingoFuse\cpp\z_ipc_64.dll build\Release\
+copy <workspace>\cpp\LingoFuse64.dll build\Release\
+copy <workspace>\cpp\z_ipc_64.dll build\Release\
 build\Release\<Unit>_http_json_call_test.exe
 ```
 
@@ -484,7 +484,7 @@ python3 -m http.server 9000
 ### 8.3 准备环境（推荐）
 
 ```powershell
-.\setup_js_tests.ps1 -JsLibDir D:\LingoFuse\js\lingofuse-js -RunSmoke
+.\setup_js_tests.ps1 -JsLibDir <lingofuse-root>\js\lingofuse-js -RunSmoke
 ```
 
 **手动**：
@@ -559,7 +559,7 @@ Failed: 0
 ### 9.3 准备环境（推荐）
 
 ```powershell
-.\setup_ts_tests.ps1 -TsLibDir D:\LingoFuse\ts\lingofuse-ts -RunSmoke
+.\setup_ts_tests.ps1 -TsLibDir <lingofuse-root>\ts\lingofuse-ts -RunSmoke
 ```
 
 **手动**：
@@ -1148,7 +1148,7 @@ Failed: 0
 ### 18.3 准备环境（推荐）
 
 ```powershell
-.\setup_zig_tests.ps1 -ZigLibDir D:\LingoFuse\zig -BinaryDir D:\LingoFuse\Binary
+.\setup_zig_tests.ps1 -ZigLibDir <lingofuse-root>\zig -BinaryDir <lingofuse-root>\Binary
 ```
 
 脚本会创建 `zig_service_test/` 与 `zig_call_test/` 两个工程。
@@ -1224,7 +1224,7 @@ Press Enter to exit.
 ### 19.3 准备环境（推荐）
 
 ```powershell
-.\setup_erlang_tests.ps1 -ErlangBindingDir D:\LingoFuse\erlang -RunSmoke
+.\setup_erlang_tests.ps1 -ErlangBindingDir <lingofuse-root>\erlang -RunSmoke
 ```
 
 ### 19.4 运行测试
@@ -1295,7 +1295,7 @@ Failed: 0
 ### 20.3 准备环境（推荐）
 
 ```powershell
-.\setup_fortran_tests.ps1 -FortranLibDir D:\LingoFuse\fortran\c_ext -RunSmoke
+.\setup_fortran_tests.ps1 -FortranLibDir <lingofuse-root>\fortran\c_ext -RunSmoke
 ```
 
 脚本会：
@@ -1375,7 +1375,7 @@ Failed: 0
 ### 21.3 准备环境（推荐）
 
 ```powershell
-.\setup_julia_tests.ps1 -JuliaBindingDir D:\LingoFuse\julia -RunSmoke
+.\setup_julia_tests.ps1 -JuliaBindingDir <lingofuse-root>\julia -RunSmoke
 ```
 
 ### 21.4 运行测试
@@ -1447,7 +1447,7 @@ Failed: 0
 ### 22.3 准备环境（推荐）
 
 ```powershell
-.\setup_r_tests.ps1 -RLibDir D:\LingoFuse\r\lingofuse -InstallMissing -RunSmoke
+.\setup_r_tests.ps1 -RLibDir <lingofuse-root>\r\lingofuse -InstallMissing -RunSmoke
 ```
 
 ### 22.4 运行测试

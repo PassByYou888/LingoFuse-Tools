@@ -337,7 +337,7 @@ Add_Async(1, 2,
   begin
     WriteLn('Add result: ', R);
   end,
-  procedure(E: Exception)
+  procedure(<workspace> Exception)
   begin
     WriteLn('Add error: ', E.Message);
   end);
@@ -1332,7 +1332,7 @@ Add_Async(1, 2,
   begin
     WriteLn('Add = ', R);
   end,
-  procedure(E: Exception)
+  procedure(<workspace> Exception)
   begin
     WriteLn('Add failed: ', E.Message);
   end);
@@ -2101,7 +2101,7 @@ or as a package.
 
 ```r
 # 1. set the LingoFuse runtime directory (optional, if the default probing fails)
-LF_CLIENT_RUNTIME_DIR <- "C:/LingoFuse/Binary"
+LF_CLIENT_RUNTIME_DIR <- "<workspace>/Binary"
 
 # 2. configure the base URL (already http://127.0.0.1:8081/<Unit> by default)
 HTTP_CALL_BASE_URL <- "http://127.0.0.1:8081/<Unit>"

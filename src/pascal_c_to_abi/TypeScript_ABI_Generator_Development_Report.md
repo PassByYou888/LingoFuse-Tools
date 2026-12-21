@@ -261,9 +261,9 @@ end;
 **错误日志**：
 ```
 [warn] package.json already exists; keeping it (use -Force to overwrite).
-[info] Running npm install in D:\...\ComplexTestUnit ...
+[info] Running npm install in <workspace>\ComplexTestUnit ...
 up to date, audited 3 packages in 489ms
-[fail] typescript not installed: D:\...\node_modules\typescript\bin\tsc
+[fail] typescript not installed: <workspace>\node_modules\typescript\bin\tsc
 ```
 
 **根因**：
@@ -300,7 +300,7 @@ if ($missingDevDeps.Count -gt 0) {
     typescript@^5.6.0
     tsx@^4.0.0
 [fail] Install them manually:
-[fail]     cd D:\...\ComplexTestUnit
+[fail]     cd <workspace>\ComplexTestUnit
 [fail]     npm install --save-dev typescript@^5.6.0 tsx@^4.0.0
 ```
 
@@ -561,8 +561,8 @@ if ($rcInt -ne 0) {
 ### 5.1 最终端到端输出
 
 ```
-[info] LingoFuseTs : D:\CoreLibrary\LingoFuse\ts
-[info] GenDir      : D:\CoreLibrary\LingoFuse\tools\pascal_c_to_abi\ComplexTestUnit
+[info] LingoFuseTs : <core-lib>\LingoFuse\ts
+[info] GenDir      : <core-lib>\LingoFuse\tools\pascal_c_to_abi\ComplexTestUnit
 [ ok ] node v24.21.0
 [ ok ] npm 11.19.0
 [ ok ] UnitName ComplexTestUnit (ext .ts)
@@ -752,7 +752,7 @@ uses
 
 2. **重新编译 `code_decl_to_abi.exe`**：
 ```powershell
-cd D:\CoreLibrary\LingoFuse\tools\pascal_c_to_abi
+cd <core-lib>\LingoFuse\tools\pascal_c_to_abi
 # Lazarus / FPC 重新编译
 ```
 

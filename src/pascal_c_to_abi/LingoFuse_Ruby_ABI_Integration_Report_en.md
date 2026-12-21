@@ -494,7 +494,7 @@ code_decl_to_abi --call --lang ruby calculator.pas output\
 ### 10.2 Build the C extension (first time or after an update)
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\ruby
+cd <core-lib>\LingoFuse\ruby
 .\setup_build_env.ps1
 ```
 
@@ -505,13 +505,13 @@ Product: `lib\lingofuse_ext.so`.
 **Terminal 1: service**
 ```powershell
 cd output
-ruby -I "D:\CoreLibrary\LingoFuse\ruby\lib" -I "." Calculator_abi_service_test.rb
+ruby -I "<core-lib>\LingoFuse\ruby\lib" -I "." Calculator_abi_service_test.rb
 ```
 
 **Terminal 2: call**
 ```powershell
 cd output
-ruby -I "D:\CoreLibrary\LingoFuse\ruby\lib" -I "." Calculator_abi_call_test.rb
+ruby -I "<core-lib>\LingoFuse\ruby\lib" -I "." Calculator_abi_call_test.rb
 ```
 
 **Acceptance**: call_test prints `Pass: N / Fail: 0 / Skip: M` and exits 0.
@@ -581,14 +581,14 @@ Calculator_abi::Call.Log('hello')
 ```powershell
 # 1. Check the Ruby environment
 ruby -v                                       # should be >= 3.0
-Test-Path D:\CoreLibrary\LingoFuse\ruby\lib\lingofuse_ext.so   # should be True
+Test-Path <core-lib>\LingoFuse\ruby\lib\lingofuse_ext.so   # should be True
 
 # 2. Build the C extension (first time or after an update)
-cd D:\CoreLibrary\LingoFuse\ruby
+cd <core-lib>\LingoFuse\ruby
 .\setup_build_env.ps1
 
 # 3. Build the generator
-cd D:\CoreLibrary\LingoFuse\tools\pascal_c_to_abi
+cd <core-lib>\LingoFuse\tools\pascal_c_to_abi
 fpc code_decl_to_abi.lpr                     # should report no errors
 
 # 4. Generate Ruby code
@@ -597,13 +597,13 @@ code_decl_to_abi ComplexTestUnit.pas .
 code_decl_to_abi --call ComplexTestUnit.pas .
 
 # 5. Run setup
-.\setup_ruby_tests.ps1 -RubyLibDir D:\CoreLibrary\LingoFuse\ruby\lib
+.\setup_ruby_tests.ps1 -RubyLibDir <core-lib>\LingoFuse\ruby\lib
 
 # 6. Run the tests (two terminals)
 # Terminal 1
-ruby -I "D:\CoreLibrary\LingoFuse\ruby\lib" -I "." ComplexTestUnit_abi_service_test.rb
+ruby -I "<core-lib>\LingoFuse\ruby\lib" -I "." ComplexTestUnit_abi_service_test.rb
 # Terminal 2
-ruby -I "D:\CoreLibrary\LingoFuse\ruby\lib" -I "." ComplexTestUnit_abi_call_test.rb
+ruby -I "<core-lib>\LingoFuse\ruby\lib" -I "." ComplexTestUnit_abi_call_test.rb
 
 # 7. Acceptance: terminal 2 should show Fail: 0 and exit 0
 ```

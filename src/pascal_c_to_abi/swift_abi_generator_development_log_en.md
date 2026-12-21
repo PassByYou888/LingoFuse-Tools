@@ -391,7 +391,7 @@ let package = Package(
         .executable(name: "CallTest",       targets: ["CallTest"]),
     ],
     dependencies: [
-        .package(path: "D:/CoreLibrary/LingoFuse/swift"),
+        .package(path: "<core-lib>/LingoFuse/swift"),
     ],
     targets: [
         .target(
@@ -477,14 +477,14 @@ In chronological order, each round's bug is recorded with symptom, root cause an
 
 ```
 error: 'complextestunit': unknown package 'LingoFuse' in dependencies of target 'ComplexTestUnit_abi_service';
-       valid packages are: 'swift' (at 'D:\CoreLibrary\LingoFuse\swift')
+       valid packages are: 'swift' (at '<core-lib>\LingoFuse\swift')
 ```
 
 **Root cause**:
 
 The rule Swift Package Manager uses to compute the **identity** of a package registered via `.package(path:)` is: **the lowercase form of the last path component**.
 
-For `D:\CoreLibrary\LingoFuse\swift`:
+For `<core-lib>\LingoFuse\swift`:
 - the last component is `swift`
 - identity = `swift`
 
@@ -969,7 +969,7 @@ setup_swift_tests.ps1
 ### 5.2 Environment setup
 
 ```
-.\setup_swift_tests.ps1 -LingofuseDir D:\CoreLibrary\LingoFuse\swift
+.\setup_swift_tests.ps1 -LingofuseDir <core-lib>\LingoFuse\swift
 ```
 
 Script flow:

@@ -396,7 +396,7 @@ python3 /path/to/bridge.py --endpoint ipc:<UnitName>_http_json --port 8081 --no-
 python.exe bridge.py --endpoint ipc:<UnitName>_http_json --port 8081 --no-precheck
 
 # 使用生成的启动脚本（工具链会产出 launch_bridge.ps1）
-.\launch_bridge.ps1 -PyDir D:\LingoFuse\python\lingofuse -UnitName <UnitName>
+.\launch_bridge.ps1 -PyDir <lingofuse-root>\python\lingofuse -UnitName <UnitName>
 ```
 
 **参数说明**：
@@ -881,7 +881,7 @@ int main() {
 **核心调用形式**：
 
 ```powershell
-.\launch_bridge.ps1 -PyDir D:\LingoFuse\python\lingofuse -UnitName Calculator
+.\launch_bridge.ps1 -PyDir <lingofuse-root>\python\lingofuse -UnitName Calculator
 ```
 
 **读法结论**：不想手写 `python bridge.py ...` 时，直接调这个脚本。
@@ -2862,7 +2862,7 @@ cmake --build build
 **Windows + MSVC**：
 
 ```cmd
-cmake -S . -B build -DLINGOFUSE_CPP_LIB_DIR=C:\LingoFuse\cpp -G "Visual Studio 17 2022"
+cmake -S . -B build -DLINGOFUSE_CPP_LIB_DIR=<workspace>\cpp -G "Visual Studio 17 2022"
 cmake --build build --config Release
 ```
 
@@ -3240,7 +3240,7 @@ ruby <Unit>_http_json_call_main_test___.rb http://10.0.0.5:8081/<Unit>
 **用生成的 `setup_zig_tests.ps1`**：
 
 ```powershell
-.\setup_zig_tests.ps1 -ZigLibDir D:\LingoFuse\zig -BinaryDir D:\LingoFuse\Binary
+.\setup_zig_tests.ps1 -ZigLibDir <lingofuse-root>\zig -BinaryDir <lingofuse-root>\Binary
 ```
 
 脚本会创建 `zig_service_test/` 与 `zig_call_test/` 两个工程。
@@ -3264,7 +3264,7 @@ zig build run
 **用生成的 `setup_erlang_tests.ps1`**：
 
 ```powershell
-.\setup_erlang_tests.ps1 -ErlangBindingDir D:\LingoFuse\erlang -RunSmoke
+.\setup_erlang_tests.ps1 -ErlangBindingDir <lingofuse-root>\erlang -RunSmoke
 ```
 
 **手动**：
@@ -3286,7 +3286,7 @@ escript <Unit>_http_json_service_main_test___.escript
 **用生成的 `setup_fortran_tests.ps1`**：
 
 ```powershell
-.\setup_fortran_tests.ps1 -FortranLibDir D:\LingoFuse\fortran\c_ext -RunSmoke
+.\setup_fortran_tests.ps1 -FortranLibDir <lingofuse-root>\fortran\c_ext -RunSmoke
 ```
 
 ### 14.19 Julia
@@ -3302,7 +3302,7 @@ escript <Unit>_http_json_service_main_test___.escript
 **用生成的 `setup_julia_tests.ps1`**：
 
 ```powershell
-.\setup_julia_tests.ps1 -JuliaBindingDir D:\LingoFuse\julia -RunSmoke
+.\setup_julia_tests.ps1 -JuliaBindingDir <lingofuse-root>\julia -RunSmoke
 ```
 
 **手动**：
@@ -3323,7 +3323,7 @@ julia --project=<GenDir> --threads=2 <Unit>_http_json_service_main_test___.jl
 **用生成的 `setup_r_tests.ps1`**：
 
 ```powershell
-.\setup_r_tests.ps1 -RLibDir D:\LingoFuse\r\lingofuse -InstallMissing -RunSmoke
+.\setup_r_tests.ps1 -RLibDir <lingofuse-root>\r\lingofuse -InstallMissing -RunSmoke
 ```
 
 **手动**：

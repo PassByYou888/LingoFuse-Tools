@@ -256,7 +256,7 @@ This project went through **4 rounds of rework**, each driven by a real problem.
 **Symptom**:
 
 ```
-D:\...\ComplexTestUnit_abi_service.f90:17:53:
+<workspace>\ComplexTestUnit_abi_service.f90:17:53:
    17 |   function internal_call_NoParamFunc(uid, p2p_name, ) result(ret)
       |                                                     1
 Error: Expected formal argument list in function definition at (1)
@@ -280,14 +280,14 @@ else
 **Symptom**:
 
 ```
-PS D:\...\ComplexTestUnit> .\setup_fortran_tests.ps1 -LingoFuseDir D:\CoreLibrary\LingoFuse\fortran
+PS <workspace>\ComplexTestUnit> .\setup_fortran_tests.ps1 -LingoFuseDir <core-lib>\LingoFuse\fortran
 [fail] Missing LingoFuse bridge source file(s) in LingoFuseDir:
-        D:\CoreLibrary\LingoFuse\fortran\LingoFuse.h
-        D:\CoreLibrary\LingoFuse\fortran\LingoFuse.c
+        <core-lib>\LingoFuse\fortran\LingoFuse.h
+        <core-lib>\LingoFuse\fortran\LingoFuse.c
         ...
 ```
 
-**Root cause**: the user wanted `-LingoFuseDir` to point at `D:\CoreLibrary\LingoFuse\fortran` (the Fortran binding root), while the bridge source files actually live in the `fortran\c_ext\` subdirectory. The first version of the setup script only looked for the 5 bridge files in the **top level** of the given directory.
+**Root cause**: the user wanted `-LingoFuseDir` to point at `<core-lib>\LingoFuse\fortran` (the Fortran binding root), while the bridge source files actually live in the `fortran\c_ext\` subdirectory. The first version of the setup script only looked for the 5 bridge files in the **top level** of the given directory.
 
 **Fix**: `EmitValidation` now probes three candidate directories:
 
@@ -308,7 +308,7 @@ It checks one by one whether all 5 files are present and uses the first complete
 **Symptom**:
 
 ```
-D:\...\ComplexTestUnit_abi_service_test.f90:8:34:
+<workspace>\ComplexTestUnit_abi_service_test.f90:8:34:
     4 |   use ComplexTestUnit_abi_service
       |      2
 ......
@@ -337,11 +337,11 @@ The 5 references were updated accordingly.
 **Symptom**:
 
 ```
-D:\...\ComplexTestUnit_abi_call_test.f90:158:39:
+<workspace>\ComplexTestUnit_abi_call_test.f90:158:39:
   158 |   call test_NoParamProc(g_pass, g_fail)
       |                                       1
 Error: Unexpected CALL statement in CONTAINS section at (1)
-D:\...\ComplexTestUnit_abi_call_test.f90:160:8:
+<workspace>\ComplexTestUnit_abi_call_test.f90:160:8:
   160 | contains
       |        1
 Error: Unexpected CONTAINS statement in CONTAINS section at (1)
@@ -509,13 +509,13 @@ setup_fortran_tests.ps1
 ### 7.2 Build the Fortran code
 
 ```powershell
-.\setup_fortran_tests.ps1 -LingoFuseDir D:\CoreLibrary\LingoFuse\fortran
+.\setup_fortran_tests.ps1 -LingoFuseDir <core-lib>\LingoFuse\fortran
 ```
 
 `-LingoFuseDir` may be:
 
-- **The Fortran binding root** (e.g. `D:\CoreLibrary\LingoFuse\fortran`) — the script probes the `c_ext\` subdirectory automatically.
-- **The bridge directory itself** (e.g. `D:\CoreLibrary\LingoFuse\fortran\c_ext`) — backward compatible.
+- **The Fortran binding root** (e.g. `<core-lib>\LingoFuse\fortran`) — the script probes the `c_ext\` subdirectory automatically.
+- **The bridge directory itself** (e.g. `<core-lib>\LingoFuse\fortran\c_ext`) — backward compatible.
 
 The script will:
 
@@ -531,7 +531,7 @@ The script will:
 **Automatic mode** (recommended):
 
 ```powershell
-.\setup_fortran_tests.ps1 -LingoFuseDir D:\CoreLibrary\LingoFuse\fortran -RunSmoke
+.\setup_fortran_tests.ps1 -LingoFuseDir <core-lib>\LingoFuse\fortran -RunSmoke
 ```
 
 The script starts the service automatically, waits for `[READY]`, starts the call process, collects exit codes and prints the log.

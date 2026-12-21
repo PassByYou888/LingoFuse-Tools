@@ -395,7 +395,7 @@ python3 /path/to/bridge.py --endpoint ipc:<UnitName>_http_json --port 8081 --no-
 python.exe bridge.py --endpoint ipc:<UnitName>_http_json --port 8081 --no-precheck
 
 # using the generated launch script (the toolchain emits launch_bridge.ps1)
-.\launch_bridge.ps1 -PyDir D:\LingoFuse\python\lingofuse -UnitName <UnitName>
+.\launch_bridge.ps1 -PyDir <lingofuse-root>\python\lingofuse -UnitName <UnitName>
 ```
 
 **Argument reference**:
@@ -880,7 +880,7 @@ Core steps:
 **Core invocation form**:
 
 ```powershell
-.\launch_bridge.ps1 -PyDir D:\LingoFuse\python\lingofuse -UnitName Calculator
+.\launch_bridge.ps1 -PyDir <lingofuse-root>\python\lingofuse -UnitName Calculator
 ```
 
 **Conclusion**: when you don't want to hand-write `python bridge.py ...`, just call this script.
@@ -2861,7 +2861,7 @@ cmake --build build
 **Windows + MSVC**:
 
 ```cmd
-cmake -S . -B build -DLINGOFUSE_CPP_LIB_DIR=C:\LingoFuse\cpp -G "Visual Studio 17 2022"
+cmake -S . -B build -DLINGOFUSE_CPP_LIB_DIR=<workspace>\cpp -G "Visual Studio 17 2022"
 cmake --build build --config Release
 ```
 
@@ -3239,7 +3239,7 @@ ruby <Unit>_http_json_call_main_test___.rb http://10.0.0.5:8081/<Unit>
 **Using the generated `setup_zig_tests.ps1`**:
 
 ```powershell
-.\setup_zig_tests.ps1 -ZigLibDir D:\LingoFuse\zig -BinaryDir D:\LingoFuse\Binary
+.\setup_zig_tests.ps1 -ZigLibDir <lingofuse-root>\zig -BinaryDir <lingofuse-root>\Binary
 ```
 
 The script creates the two projects `zig_service_test/` and `zig_call_test/`.
@@ -3263,7 +3263,7 @@ zig build run
 **Using the generated `setup_erlang_tests.ps1`**:
 
 ```powershell
-.\setup_erlang_tests.ps1 -ErlangBindingDir D:\LingoFuse\erlang -RunSmoke
+.\setup_erlang_tests.ps1 -ErlangBindingDir <lingofuse-root>\erlang -RunSmoke
 ```
 
 **Manually**:
@@ -3285,7 +3285,7 @@ escript <Unit>_http_json_service_main_test___.escript
 **Using the generated `setup_fortran_tests.ps1`**:
 
 ```powershell
-.\setup_fortran_tests.ps1 -FortranLibDir D:\LingoFuse\fortran\c_ext -RunSmoke
+.\setup_fortran_tests.ps1 -FortranLibDir <lingofuse-root>\fortran\c_ext -RunSmoke
 ```
 
 ### 14.19 Julia
@@ -3301,7 +3301,7 @@ escript <Unit>_http_json_service_main_test___.escript
 **Using the generated `setup_julia_tests.ps1`**:
 
 ```powershell
-.\setup_julia_tests.ps1 -JuliaBindingDir D:\LingoFuse\julia -RunSmoke
+.\setup_julia_tests.ps1 -JuliaBindingDir <lingofuse-root>\julia -RunSmoke
 ```
 
 **Manually**:
@@ -3322,7 +3322,7 @@ julia --project=<GenDir> --threads=2 <Unit>_http_json_service_main_test___.jl
 **Using the generated `setup_r_tests.ps1`**:
 
 ```powershell
-.\setup_r_tests.ps1 -RLibDir D:\LingoFuse\r\lingofuse -InstallMissing -RunSmoke
+.\setup_r_tests.ps1 -RLibDir <lingofuse-root>\r\lingofuse -InstallMissing -RunSmoke
 ```
 
 **Manually**:

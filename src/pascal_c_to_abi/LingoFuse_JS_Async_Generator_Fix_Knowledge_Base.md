@@ -26,7 +26,7 @@
 
 | # | 文件 | 类型 | 变更 |
 |:-:|------|------|------|
-| 1 | `D:\CoreLibrary\LingoFuse\js\async-support.js` | 基础库 | 按需 timer |
+| 1 | `<core-lib>\LingoFuse\js\async-support.js` | 基础库 | 按需 timer |
 | 2 | `nodejs_abi_call_generator_tool.pas` | 生成器 | `op.dataPtr` / `promise.then(dispose)` / `_keepAlive` / `module.exports` 语法 |
 | 3 | `nodejs_abi_service_generator_tool.pas` | 生成器 | 状态字节信封 / 默认值 / `#39` 转义 |
 | 4 | `nodejs_abi_test_generator_tool.pas` | 生成器 | `async function` / 补全 async 测试 / `_race` / 双写 / shutdown |

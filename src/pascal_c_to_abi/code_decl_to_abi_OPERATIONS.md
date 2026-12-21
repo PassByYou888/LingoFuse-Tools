@@ -1367,7 +1367,7 @@ umlCreateDirectory(app_dir.Text);
 
 **Meaning**: every generated file is written to the **`<UnitName>/` subdirectory next to the exe**.
 
-**Example**: if `UnitName = 'MyCalc'` and the exe is at `D:\tools\`, files go to `D:\tools\MyCalc\`.
+**Example**: if `UnitName = 'MyCalc'` and the exe is at `<tools>\`, files go to `<tools>\MyCalc\`.
 
 ### 11.4 Form Startup
 

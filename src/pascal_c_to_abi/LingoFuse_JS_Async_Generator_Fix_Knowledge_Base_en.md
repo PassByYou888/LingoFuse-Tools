@@ -26,7 +26,7 @@
 
 | # | File | Type | Change |
 |:-:|------|------|------|
-| 1 | `D:\CoreLibrary\LingoFuse\js\async-support.js` | base library | timer on demand |
+| 1 | `<core-lib>\LingoFuse\js\async-support.js` | base library | timer on demand |
 | 2 | `nodejs_abi_call_generator_tool.pas` | generator | `op.dataPtr` / `promise.then(dispose)` / `_keepAlive` / `module.exports` syntax |
 | 3 | `nodejs_abi_service_generator_tool.pas` | generator | status-byte envelope / default values / `#39` escaping |
 | 4 | `nodejs_abi_test_generator_tool.pas` | generator | `async function` / complete the async tests / `_race` / double write / shutdown |

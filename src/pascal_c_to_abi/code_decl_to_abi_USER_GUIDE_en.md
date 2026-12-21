@@ -1231,7 +1231,7 @@ In **terminal 1**:
 - Dart: `dart run <Unit>_abi_service_test.dart`;
 - Ruby: `ruby <Unit>_abi_service_test.rb`;
 - Erlang: `erl -noshell -pa ... -eval "<Unit>_abi_service_main:main([])."`;
-- R: `Rscript --vanilla <Unit>_abi_service_test.R`;
+- `<repos>` `Rscript --vanilla <Unit>_abi_service_test.R`;
 - TypeScript: `node <tsx> <Unit>_abi_service_test.ts` or `node dist/<Unit>_abi_service_test.js`.
 
 Wait until it prints something like:

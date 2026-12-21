@@ -368,7 +368,7 @@ Future<void> _waitAsync<T>(String label, void Function(void Function(T?, String?
 
 #### 关键设计细节
 
-1. **`pubspec.yaml` 的 `path:` 用正斜杠**（`D:/CoreLibrary/...`），避免 Dart 的 path parser 对 `\` 敏感。
+1. **`pubspec.yaml` 的 `path:` 用正斜杠**（`<core-lib>/...`），避免 Dart 的 path parser 对 `\` 敏感。
 
 2. **`package name` 转小写 + 只保留 `[a-z0-9_]`**（Dart 规范）：
    ```powershell
@@ -421,30 +421,30 @@ Future<void> _waitAsync<T>(String label, void Function(void Function(T?, String?
 ### 4.1 setup（一次性）
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\tools\pascal_c_to_abi\ComplexTestUnit
-.\setup_dart_tests.ps1 -LingoFuseDart D:\CoreLibrary\LingoFuse\dart
+cd <core-lib>\LingoFuse\tools\pascal_c_to_abi\ComplexTestUnit
+.\setup_dart_tests.ps1 -LingoFuseDart <core-lib>\LingoFuse\dart
 ```
 
 期望输出：
 ```
 [info] Preconditions
-[ ok ] GenDir: D:\CoreLibrary\LingoFuse\tools\pascal_c_to_abi\ComplexTestUnit
-[ ok ] LingoFuseDart: D:\CoreLibrary\LingoFuse\dart
-[ ok ] lingofuse package found: D:\CoreLibrary\LingoFuse\dart
+[ ok ] GenDir: <core-lib>\LingoFuse\tools\pascal_c_to_abi\ComplexTestUnit
+[ ok ] LingoFuseDart: <core-lib>\LingoFuse\dart
+[ ok ] lingofuse package found: <core-lib>\LingoFuse\dart
 [ ok ] dart: Dart SDK version: 3.6.2 (stable) ...
 [info] Checking generated files
 [ ok ] UnitName: ComplexTestUnit
 [ ok ] 4 generated .dart files present
 [info] Locating lf_dart_bridge.dll
-[ ok ] bridge DLL: D:\CoreLibrary\LingoFuse\dart\bridge\lf_dart_bridge.dll
+[ ok ] bridge DLL: <core-lib>\LingoFuse\dart\bridge\lf_dart_bridge.dll
 [info] Locating LingoFuse64.dll (runtime)
-[ ok ] LingoFuse64.dll on PATH: D:\CoreLibrary\LingoFuse\Binary\LingoFuse64.dll
+[ ok ] LingoFuse64.dll on PATH: <core-lib>\LingoFuse\Binary\LingoFuse64.dll
 [info] Writing pubspec.yaml
 [ ok ] pubspec.yaml written: complextestunit_abi_tests
 [info] Running dart pub get in GenDir
 Resolving dependencies... (1.2s)
 + ffi 2.1.3
-+ lingofuse 0.1.0 from path D:\CoreLibrary\LingoFuse\dart
++ lingofuse 0.1.0 from path <core-lib>\LingoFuse\dart
 + path 1.9.1
 Changed 3 dependencies!
 [ ok ] dart pub get done
@@ -462,7 +462,7 @@ No issues found.
 
 **Terminal 1：service**
 ```powershell
-cd D:\CoreLibrary\LingoFuse\tools\pascal_c_to_abi\ComplexTestUnit
+cd <core-lib>\LingoFuse\tools\pascal_c_to_abi\ComplexTestUnit
 dart run ComplexTestUnit_abi_service_test.dart
 ```
 
@@ -476,7 +476,7 @@ dart run ComplexTestUnit_abi_service_test.dart
 
 **Terminal 2：call**
 ```powershell
-cd D:\CoreLibrary\LingoFuse\tools\pascal_c_to_abi\ComplexTestUnit
+cd <core-lib>\LingoFuse\tools\pascal_c_to_abi\ComplexTestUnit
 dart run ComplexTestUnit_abi_call_test.dart
 ```
 
@@ -524,7 +524,7 @@ Skip: 0
 ### 4.3 `-RunSmoke` 一键验证
 
 ```powershell
-.\setup_dart_tests.ps1 -LingoFuseDart D:\CoreLibrary\LingoFuse\dart -RunSmoke
+.\setup_dart_tests.ps1 -LingoFuseDart <core-lib>\LingoFuse\dart -RunSmoke
 ```
 
 setup 自动：
@@ -697,8 +697,8 @@ const String ABI_TARGET_APP = 'ComplexTestUnit_abi';
 ### 8.2 跑 setup
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\tools\pascal_c_to_abi\ComplexTestUnit
-.\setup_dart_tests.ps1 -LingoFuseDart D:\CoreLibrary\LingoFuse\dart
+cd <core-lib>\LingoFuse\tools\pascal_c_to_abi\ComplexTestUnit
+.\setup_dart_tests.ps1 -LingoFuseDart <core-lib>\LingoFuse\dart
 ```
 
 期望：`dart analyze` 显示 **`No issues found`**（16 个 warning 已消除）。
@@ -773,14 +773,14 @@ dart run ComplexTestUnit_abi_call_test.dart
 
 ## 十一、文件清单汇总
 
-- `D:\CoreLibrary\LingoFuse\tools\pascal_c_to_abi\ComplexTestUnit/pubspec.yaml` — （setup 创建）
-- `D:\CoreLibrary\LingoFuse\tools\pascal_c_to_abi\ComplexTestUnit/.dart_tool\package_config.json` — （dart pub get 创建）
-- `D:\CoreLibrary\LingoFuse\tools\pascal_c_to_abi\ComplexTestUnit/lf_dart_bridge.dll` — （setup 复制）
-- `D:\CoreLibrary\LingoFuse\tools\pascal_c_to_abi\ComplexTestUnit/ComplexTestUnit_abi_service.dart` — （service generator 生成）
-- `D:\CoreLibrary\LingoFuse\tools\pascal_c_to_abi\ComplexTestUnit/ComplexTestUnit_abi_call.dart` — （call generator 生成）
-- `D:\CoreLibrary\LingoFuse\tools\pascal_c_to_abi\ComplexTestUnit/ComplexTestUnit_abi_service_test.dart` — test generator 生成，service_test
-- `D:\CoreLibrary\LingoFuse\tools\pascal_c_to_abi\ComplexTestUnit/ComplexTestUnit_abi_call_test.dart` — （test generator 生成，call_test）
-- `D:\CoreLibrary\LingoFuse\tools\pascal_c_to_abi\ComplexTestUnit/setup_dart_tests.ps1` — （setup generator 生成）
+- `<core-lib>\LingoFuse\tools\pascal_c_to_abi\ComplexTestUnit\pubspec.yaml` — （setup 创建）
+- `<core-lib>\LingoFuse\tools\pascal_c_to_abi\ComplexTestUnit\.dart_tool\package_config.json` — （dart pub get 创建）
+- `<core-lib>\LingoFuse\tools\pascal_c_to_abi\ComplexTestUnit\lf_dart_bridge.dll` — （setup 复制）
+- `<core-lib>\LingoFuse\tools\pascal_c_to_abi\ComplexTestUnit\ComplexTestUnit_abi_service.dart` — （service generator 生成）
+- `<core-lib>\LingoFuse\tools\pascal_c_to_abi\ComplexTestUnit\ComplexTestUnit_abi_call.dart` — （call generator 生成）
+- `<core-lib>\LingoFuse\tools\pascal_c_to_abi\ComplexTestUnit\ComplexTestUnit_abi_service_test.dart` — test generator 生成，service_test
+- `<core-lib>\LingoFuse\tools\pascal_c_to_abi\ComplexTestUnit\ComplexTestUnit_abi_call_test.dart` — （test generator 生成，call_test）
+- `<core-lib>\LingoFuse\tools\pascal_c_to_abi\ComplexTestUnit\setup_dart_tests.ps1` — （setup generator 生成）
 
 ---
 

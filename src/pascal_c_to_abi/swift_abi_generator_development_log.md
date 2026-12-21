@@ -391,7 +391,7 @@ let package = Package(
         .executable(name: "CallTest",       targets: ["CallTest"]),
     ],
     dependencies: [
-        .package(path: "D:/CoreLibrary/LingoFuse/swift"),
+        .package(path: "<core-lib>/LingoFuse/swift"),
     ],
     targets: [
         .target(
@@ -477,14 +477,14 @@ Swift 的 `writeInt32` 底层调用 `LF_WriteInt32`，C ABI 层用 `Move(Value, 
 
 ```
 error: 'complextestunit': unknown package 'LingoFuse' in dependencies of target 'ComplexTestUnit_abi_service';
-       valid packages are: 'swift' (at 'D:\CoreLibrary\LingoFuse\swift')
+       valid packages are: 'swift' (at '<core-lib>\LingoFuse\swift')
 ```
 
 **根因**：
 
 Swift Package Manager 对 `.package(path:)` 注册的包计算 **identity** 的规则是：**路径最后一段的小写形式**。
 
-对于 `D:\CoreLibrary\LingoFuse\swift`：
+对于 `<core-lib>\LingoFuse\swift`：
 - 最后一段是 `swift`
 - identity = `swift`
 
@@ -969,7 +969,7 @@ setup_swift_tests.ps1
 ### 5.2 环境搭建
 
 ```
-.\setup_swift_tests.ps1 -LingofuseDir D:\CoreLibrary\LingoFuse\swift
+.\setup_swift_tests.ps1 -LingofuseDir <core-lib>\LingoFuse\swift
 ```
 
 脚本流程：

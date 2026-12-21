@@ -257,7 +257,7 @@ end module
 **症状**：
 
 ```
-D:\...\ComplexTestUnit_abi_service.f90:17:53:
+<workspace>\ComplexTestUnit_abi_service.f90:17:53:
    17 |   function internal_call_NoParamFunc(uid, p2p_name, ) result(ret)
       |                                                     1
 Error: Expected formal argument list in function definition at (1)
@@ -281,14 +281,14 @@ else
 **症状**：
 
 ```
-PS D:\...\ComplexTestUnit> .\setup_fortran_tests.ps1 -LingoFuseDir D:\CoreLibrary\LingoFuse\fortran
+PS <workspace>\ComplexTestUnit> .\setup_fortran_tests.ps1 -LingoFuseDir <core-lib>\LingoFuse\fortran
 [fail] Missing LingoFuse bridge source file(s) in LingoFuseDir:
-        D:\CoreLibrary\LingoFuse\fortran\LingoFuse.h
-        D:\CoreLibrary\LingoFuse\fortran\LingoFuse.c
+        <core-lib>\LingoFuse\fortran\LingoFuse.h
+        <core-lib>\LingoFuse\fortran\LingoFuse.c
         ...
 ```
 
-**根因**：用户希望 `-LingoFuseDir` 可以指向 `D:\CoreLibrary\LingoFuse\fortran`（Fortran 绑定根目录），桥接源文件实际在 `fortran\c_ext\` 子目录。第一版 setup 脚本只在传入目录的**顶层**查找 5 个桥接文件。
+**根因**：用户希望 `-LingoFuseDir` 可以指向 `<core-lib>\LingoFuse\fortran`（Fortran 绑定根目录），桥接源文件实际在 `fortran\c_ext\` 子目录。第一版 setup 脚本只在传入目录的**顶层**查找 5 个桥接文件。
 
 **修复**：`EmitValidation` 探测三个候选目录：
 
@@ -309,7 +309,7 @@ $probeDirs = @(
 **症状**：
 
 ```
-D:\...\ComplexTestUnit_abi_service_test.f90:8:34:
+<workspace>\ComplexTestUnit_abi_service_test.f90:8:34:
     4 |   use ComplexTestUnit_abi_service
       |      2
 ......
@@ -338,11 +338,11 @@ Error: Symbol 'default_app_name' at (1) conflicts with symbol from module
 **症状**：
 
 ```
-D:\...\ComplexTestUnit_abi_call_test.f90:158:39:
+<workspace>\ComplexTestUnit_abi_call_test.f90:158:39:
   158 |   call test_NoParamProc(g_pass, g_fail)
       |                                       1
 Error: Unexpected CALL statement in CONTAINS section at (1)
-D:\...\ComplexTestUnit_abi_call_test.f90:160:8:
+<workspace>\ComplexTestUnit_abi_call_test.f90:160:8:
   160 | contains
       |        1
 Error: Unexpected CONTAINS statement in CONTAINS section at (1)
@@ -510,13 +510,13 @@ setup_fortran_tests.ps1
 ### 7.2 编译 Fortran 代码
 
 ```powershell
-.\setup_fortran_tests.ps1 -LingoFuseDir D:\CoreLibrary\LingoFuse\fortran
+.\setup_fortran_tests.ps1 -LingoFuseDir <core-lib>\LingoFuse\fortran
 ```
 
 `-LingoFuseDir` 可以是：
 
-- **Fortran 绑定根目录**（如 `D:\CoreLibrary\LingoFuse\fortran`）——脚本会自动探测 `c_ext\` 子目录。
-- **桥接目录本身**（如 `D:\CoreLibrary\LingoFuse\fortran\c_ext`）——向后兼容。
+- **Fortran 绑定根目录**（如 `<core-lib>\LingoFuse\fortran`）——脚本会自动探测 `c_ext\` 子目录。
+- **桥接目录本身**（如 `<core-lib>\LingoFuse\fortran\c_ext`）——向后兼容。
 
 脚本会：
 
@@ -532,7 +532,7 @@ setup_fortran_tests.ps1
 **自动模式**（推荐）：
 
 ```powershell
-.\setup_fortran_tests.ps1 -LingoFuseDir D:\CoreLibrary\LingoFuse\fortran -RunSmoke
+.\setup_fortran_tests.ps1 -LingoFuseDir <core-lib>\LingoFuse\fortran -RunSmoke
 ```
 
 脚本会自动启动 service、等 `[READY]`、启动 call、收集 exit code、打印日志。

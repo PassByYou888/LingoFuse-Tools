@@ -658,7 +658,7 @@ If a check fails, the function is skipped and `Log` records it.
 
 ### Pitfall 10: the RuntimeDir check was too strict
 
-**Symptom**: `-RuntimeDir D:\CoreLibrary\LingoFuse\r` reported `LingoFuse64.dll not found in: D:\CoreLibrary\LingoFuse\r`.
+**Symptom**: `-RuntimeDir <core-lib>\LingoFuse\r` reported `LingoFuse64.dll not found in: <core-lib>\LingoFuse\r`.
 
 **Root cause**: the script rigidly required `LingoFuse64.dll` in the root of `RuntimeDir`, but the DLL was actually in the `Binary` subdirectory.
 
@@ -728,11 +728,11 @@ All 168 Pascal client tests pass, including:
 
 ```powershell
 # Terminal 1: R service
-$env:LINGOFUSE_RUNTIME = "D:\CoreLibrary\LingoFuse\Binary"
+$env:LINGOFUSE_RUNTIME = "<core-lib>\LingoFuse\Binary"
 Rscript --vanilla ComplexTestUnit_abi_service_test.R
 
 # Terminal 2: R call test
-$env:LINGOFUSE_RUNTIME = "D:\CoreLibrary\LingoFuse\Binary"
+$env:LINGOFUSE_RUNTIME = "<core-lib>\LingoFuse\Binary"
 Rscript --vanilla ComplexTestUnit_abi_call_test.R
 ```
 
@@ -764,13 +764,13 @@ Rscript --vanilla ComplexTestUnit_abi_call_test.R
 
 ```powershell
 # Generate R code (default target language = 'r', inferred from the .r extension)
-code_decl_to_abi ComplexTestUnit.pas D:\output\ComplexTestUnit.r
+code_decl_to_abi ComplexTestUnit.pas <output>\ComplexTestUnit.r
 
 # Or specify explicitly
-code_decl_to_abi --lang r ComplexTestUnit.pas D:\output\
+code_decl_to_abi --lang r ComplexTestUnit.pas <output>\
 ```
 
-Output (in `D:\output\`):
+Output (in `<output>\`):
 
 ```
 ComplexTestUnit_abi_service.R
@@ -784,32 +784,32 @@ setup_R_tests.ps1
 
 ```powershell
 # Terminal 1: R service
-cd D:\output
-$env:LINGOFUSE_RUNTIME = "D:\CoreLibrary\LingoFuse\Binary"
+cd <output>
+$env:LINGOFUSE_RUNTIME = "<core-lib>\LingoFuse\Binary"
 $env:ABI_SERVICE_TIMEOUT = "30"
 Rscript --vanilla ComplexTestUnit_abi_service_test.R
 
 # Terminal 2: R call test
-cd D:\output
-$env:LINGOFUSE_RUNTIME = "D:\CoreLibrary\LingoFuse\Binary"
+cd <output>
+$env:LINGOFUSE_RUNTIME = "<core-lib>\LingoFuse\Binary"
 Rscript --vanilla ComplexTestUnit_abi_call_test.R
 ```
 
 ### 9.3 Run automatically with the setup script
 
 ```powershell
-cd D:\output
-.\setup_R_tests.ps1 -RuntimeDir D:\CoreLibrary\LingoFuse\Binary -RunSmoke
+cd <output>
+.\setup_R_tests.ps1 -RuntimeDir <core-lib>\LingoFuse\Binary -RunSmoke
 ```
 
 Expected output:
 
 ```
-[ ok ] GenDir: D:\output
-[info] LingoFuse64.dll not in D:\CoreLibrary\LingoFuse\Binary directly; searching common subdirectories ...
-[info] LingoFuse64.dll auto-detected at: D:\CoreLibrary\LingoFuse\Binary
-[ ok ] RuntimeDir: D:\CoreLibrary\LingoFuse\Binary
-[ ok ] Rscript: C:\Program Files\R\R-4.6.1\bin\Rscript.exe
+[ ok ] GenDir: <output>
+[info] LingoFuse64.dll not in <core-lib>\LingoFuse\Binary directly; searching common subdirectories ...
+[info] LingoFuse64.dll auto-detected at: <core-lib>\LingoFuse\Binary
+[ ok ] RuntimeDir: <core-lib>\LingoFuse\Binary
+[ ok ] Rscript: <ProgramFiles>\R\R-4.6.1\bin\Rscript.exe
 [ ok ] lingofuse API surface is complete.
 [ ok ] UnitName: ComplexTestUnit
 [ ok ] All four generated .R files present.
@@ -830,11 +830,11 @@ Smoke test passed. Environment is ready.
 ```powershell
 # Assuming you already have a Pascal-compiled test_service.exe
 # 1. Start the Pascal service
-Start-Process test_service.exe -ArgumentList "D:\CoreLibrary\LingoFuse\Binary"
+Start-Process test_service.exe -ArgumentList "<core-lib>\LingoFuse\Binary"
 
 # 2. Run the R call test
-cd D:\output
-$env:LINGOFUSE_RUNTIME = "D:\CoreLibrary\LingoFuse\Binary"
+cd <output>
+$env:LINGOFUSE_RUNTIME = "<core-lib>\LingoFuse\Binary"
 Rscript --vanilla ComplexTestUnit_abi_call_test.R
 ```
 
@@ -951,8 +951,8 @@ Confirm that the `lingofuse` package is installed and contains the required func
 **Step 3: verify the runtime**
 
 ```powershell
-$env:LINGOFUSE_RUNTIME = "D:\CoreLibrary\LingoFuse\Binary"
-Rscript --vanilla -e "library(lingofuse); lf_load('D:/CoreLibrary/LingoFuse/Binary'); cat(lf_is_loaded(), '\n')"
+$env:LINGOFUSE_RUNTIME = "<core-lib>\LingoFuse\Binary"
+Rscript --vanilla -e "library(lingofuse); lf_load('<core-lib>/LingoFuse/Binary'); cat(lf_is_loaded(), '\n')"
 ```
 
 It should print `TRUE`.

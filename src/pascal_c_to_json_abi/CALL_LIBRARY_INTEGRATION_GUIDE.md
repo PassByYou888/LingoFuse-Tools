@@ -337,7 +337,7 @@ Add_Async(1, 2,
   begin
     WriteLn('Add result: ', R);
   end,
-  procedure(E: Exception)
+  procedure(<workspace> Exception)
   begin
     WriteLn('Add error: ', E.Message);
   end);
@@ -1332,7 +1332,7 @@ Add_Async(1, 2,
   begin
     WriteLn('Add = ', R);
   end,
-  procedure(E: Exception)
+  procedure(<workspace> Exception)
   begin
     WriteLn('Add failed: ', E.Message);
   end);
@@ -2101,7 +2101,7 @@ source("<Unit>_http_json_call.R")
 
 ```r
 # 1. 设置 LingoFuse 运行时目录（可选，若默认探测失败）
-LF_CLIENT_RUNTIME_DIR <- "C:/LingoFuse/Binary"
+LF_CLIENT_RUNTIME_DIR <- "<workspace>/Binary"
 
 # 2. 配置 Base URL（默认已是 http://127.0.0.1:8081/<Unit>）
 HTTP_CALL_BASE_URL <- "http://127.0.0.1:8081/<Unit>"

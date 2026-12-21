@@ -658,7 +658,7 @@ R 只有 64-bit `double`。`extended` 按 `double` 传输，损失 16-bit 精度
 
 ### 坑 10：RuntimeDir 检查过于严格
 
-**现象**：`-RuntimeDir D:\CoreLibrary\LingoFuse\r` 报 `LingoFuse64.dll not found in: D:\CoreLibrary\LingoFuse\r`。
+**现象**：`-RuntimeDir <core-lib>\LingoFuse\r` 报 `LingoFuse64.dll not found in: <core-lib>\LingoFuse\r`。
 
 **根因**：脚本死板地要求 `RuntimeDir` 根目录有 `LingoFuse64.dll`，但实际 DLL 在 `Binary` 子目录里。
 
@@ -728,11 +728,11 @@ Pascal client 全部 168 个测试通过，包括：
 
 ```powershell
 # Terminal 1: R service
-$env:LINGOFUSE_RUNTIME = "D:\CoreLibrary\LingoFuse\Binary"
+$env:LINGOFUSE_RUNTIME = "<core-lib>\LingoFuse\Binary"
 Rscript --vanilla ComplexTestUnit_abi_service_test.R
 
 # Terminal 2: R call test
-$env:LINGOFUSE_RUNTIME = "D:\CoreLibrary\LingoFuse\Binary"
+$env:LINGOFUSE_RUNTIME = "<core-lib>\LingoFuse\Binary"
 Rscript --vanilla ComplexTestUnit_abi_call_test.R
 ```
 
@@ -764,13 +764,13 @@ Rscript --vanilla ComplexTestUnit_abi_call_test.R
 
 ```powershell
 # 生成 R 代码（默认 target language = 'r'，从 .r 扩展名推断）
-code_decl_to_abi ComplexTestUnit.pas D:\output\ComplexTestUnit.r
+code_decl_to_abi ComplexTestUnit.pas <output>\ComplexTestUnit.r
 
 # 或显式指定
-code_decl_to_abi --lang r ComplexTestUnit.pas D:\output\
+code_decl_to_abi --lang r ComplexTestUnit.pas <output>\
 ```
 
-输出（在 `D:\output\` 目录下）：
+输出（在 `<output>\` 目录下）：
 
 ```
 ComplexTestUnit_abi_service.R
@@ -784,32 +784,32 @@ setup_R_tests.ps1
 
 ```powershell
 # Terminal 1: R service
-cd D:\output
-$env:LINGOFUSE_RUNTIME = "D:\CoreLibrary\LingoFuse\Binary"
+cd <output>
+$env:LINGOFUSE_RUNTIME = "<core-lib>\LingoFuse\Binary"
 $env:ABI_SERVICE_TIMEOUT = "30"
 Rscript --vanilla ComplexTestUnit_abi_service_test.R
 
 # Terminal 2: R call test
-cd D:\output
-$env:LINGOFUSE_RUNTIME = "D:\CoreLibrary\LingoFuse\Binary"
+cd <output>
+$env:LINGOFUSE_RUNTIME = "<core-lib>\LingoFuse\Binary"
 Rscript --vanilla ComplexTestUnit_abi_call_test.R
 ```
 
 ### 9.3 用 setup 脚本自动跑
 
 ```powershell
-cd D:\output
-.\setup_R_tests.ps1 -RuntimeDir D:\CoreLibrary\LingoFuse\Binary -RunSmoke
+cd <output>
+.\setup_R_tests.ps1 -RuntimeDir <core-lib>\LingoFuse\Binary -RunSmoke
 ```
 
 预期输出：
 
 ```
-[ ok ] GenDir: D:\output
-[info] LingoFuse64.dll not in D:\CoreLibrary\LingoFuse\Binary directly; searching common subdirectories ...
-[info] LingoFuse64.dll auto-detected at: D:\CoreLibrary\LingoFuse\Binary
-[ ok ] RuntimeDir: D:\CoreLibrary\LingoFuse\Binary
-[ ok ] Rscript: C:\Program Files\R\R-4.6.1\bin\Rscript.exe
+[ ok ] GenDir: <output>
+[info] LingoFuse64.dll not in <core-lib>\LingoFuse\Binary directly; searching common subdirectories ...
+[info] LingoFuse64.dll auto-detected at: <core-lib>\LingoFuse\Binary
+[ ok ] RuntimeDir: <core-lib>\LingoFuse\Binary
+[ ok ] Rscript: <ProgramFiles>\R\R-4.6.1\bin\Rscript.exe
 [ ok ] lingofuse API surface is complete.
 [ ok ] UnitName: ComplexTestUnit
 [ ok ] All four generated .R files present.
@@ -830,11 +830,11 @@ Smoke test passed. Environment is ready.
 ```powershell
 # 假设你已有 Pascal 编译的 test_service.exe
 # 1. 启动 Pascal service
-Start-Process test_service.exe -ArgumentList "D:\CoreLibrary\LingoFuse\Binary"
+Start-Process test_service.exe -ArgumentList "<core-lib>\LingoFuse\Binary"
 
 # 2. 跑 R call test
-cd D:\output
-$env:LINGOFUSE_RUNTIME = "D:\CoreLibrary\LingoFuse\Binary"
+cd <output>
+$env:LINGOFUSE_RUNTIME = "<core-lib>\LingoFuse\Binary"
 Rscript --vanilla ComplexTestUnit_abi_call_test.R
 ```
 
@@ -951,8 +951,8 @@ Rscript --vanilla -e "ls(asNamespace('lingofuse'))"
 **Step 3：验证运行时**
 
 ```powershell
-$env:LINGOFUSE_RUNTIME = "D:\CoreLibrary\LingoFuse\Binary"
-Rscript --vanilla -e "library(lingofuse); lf_load('D:/CoreLibrary/LingoFuse/Binary'); cat(lf_is_loaded(), '\n')"
+$env:LINGOFUSE_RUNTIME = "<core-lib>\LingoFuse\Binary"
+Rscript --vanilla -e "library(lingofuse); lf_load('<core-lib>/LingoFuse/Binary'); cat(lf_is_loaded(), '\n')"
 ```
 
 应该输出 `TRUE`。
