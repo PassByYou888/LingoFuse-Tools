@@ -115,9 +115,15 @@
 
 **Call 库直接向桥接程序的 HTTP 端口 POST。**
 
-```
-Call 库  ──HTTP POST──▶  bridge.py :8081  ──LF_Call──▶  Service
-Call 库  ◀─HTTP 响应──    bridge.py :8081  ◀─LF 返回───  Service
+```mermaid
+sequenceDiagram
+    participant C as Call 库
+    participant B as bridge.py :8081
+    participant S as Service
+    C->>B: HTTP POST
+    B->>S: LF_Call
+    S-->>B: LF 返回
+    B-->>C: HTTP 响应
 ```
 
 **特点**：
@@ -151,9 +157,15 @@ Call 库  ◀─HTTP 响应──    bridge.py :8081  ◀─LF 返回───  
 
 **Call 库通过 LingoFuse C ABI 直接调用桥接程序的 `__lf_outbound_post__` API，桥接程序收到后再转发 HTTP。**
 
-```
-Call 库  ──LF_Call──▶  bridge.py  ──HTTP POST──▶  Service
-Call 库  ◀─LF 返回──   bridge.py  ◀─HTTP 响应───  Service
+```mermaid
+sequenceDiagram
+    participant C as Call 库
+    participant B as bridge.py :8081
+    participant S as Service
+    C->>B: LF_Call
+    B->>S: HTTP POST
+    S-->>B: HTTP 响应
+    B-->>C: LF 返回
 ```
 
 **特点**：

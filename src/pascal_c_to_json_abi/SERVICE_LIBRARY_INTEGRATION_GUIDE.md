@@ -135,31 +135,13 @@
 
 ### 2.1 完整拓扑
 
-```
-       ┌──────────────────────────────────────────────────┐
-       │  Service 进程                                     │
-       │  ─ 监听 ipc:<Unit>_http_json（prepareService）    │
-       │  ─ 创建 App（LF_CreateAppEx）                     │
-       │  ─ 注册 API（LF_RegisterCallEx）                  │
-       │  ─ 作为 client 连到同一端点（prepareClient）      │
-       │  ─ 启动 mesh（prepareDone）                       │
-       └──────────────────────────────────────────────────┘
-                          ▲
-                          │ LF_Call（mesh 内部）
-                          │
-       ┌──────────────────────────────────────────────────┐
-       │  Bridge 进程（bridge.py）                         │
-       │  ─ 以 client 身份连到同一端点                    │
-       │  ─ 注册 __lf_outbound_post__ 转发 API            │
-       └──────────────────────────────────────────────────┘
-                          ▲
-                          │ HTTP POST
-                          │
-       ┌──────────────────────────────────────────────────┐
-       │  Call 进程（任意语言）                            │
-       │  ─ 直接 HTTP POST 到 bridge:8081                 │
-       │  ─ 或通过 LingoFuse 调 __lf_outbound_post__       │
-       └──────────────────────────────────────────────────┘
+```mermaid
+flowchart BT
+    Call["Call 进程（任意语言）<br/>直接 HTTP POST 到 bridge:8081<br/>或通过 LingoFuse 调 __lf_outbound_post__"]
+    Bridge["Bridge 进程（bridge.py）<br/>以 client 身份连到同一端点<br/>注册 __lf_outbound_post__ 转发 API"]
+    Service["Service 进程<br/>监听 ipc:&lt;Unit&gt;_http_json（prepareService）<br/>创建 App（LF_CreateAppEx）<br/>注册 API（LF_RegisterCallEx）<br/>作为 client 连到同一端点（prepareClient）<br/>启动 mesh（prepareDone）"]
+    Call -->|"HTTP POST"| Bridge
+    Bridge -->|"LF_Call（mesh 内部）"| Service
 ```
 
 ### 2.2 三个关键事实
@@ -213,24 +195,10 @@ ipc:<UnitName>_http_json
 
 所有 17 种语言的 Service 侧都遵循同一个初始化模式：
 
-```
-第 1 步：prepareService(endpoint, endpoint)
-    ─ 监听 mesh 端点
-    ─ 成为 beacon
-
-第 2 步：创建 App + 注册 API
-    ─ App = LF_CreateAppEx(name, desc)
-    ─ for each API: LF_RegisterCallEx(App, api_name, desc, trigger, callback)
-    ─ 或语言绑定的等价物
-
-第 3 步：prepareClient(endpoint, App)
-    ─ 也作为 client 连到同一端点
-    ─ 这样其他 mesh 节点能路由到它
-
-第 4 步：prepareDone()
-    ─ 启动 mesh 事件循环
-    ─ 返回 1 表示首次启动成功
-```
+1. `prepareService(endpoint, endpoint)`：监听 mesh 端点，成为 beacon。
+2. 创建 App + 注册 API：`App = LF_CreateAppEx(name, desc)`；对每个 API 调用 `LF_RegisterCallEx(App, api_name, desc, trigger, callback)`，或使用语言绑定的等价物。
+3. `prepareClient(endpoint, App)`：也作为 client 连到同一端点，这样其他 mesh 节点能路由到它。
+4. `prepareDone()`：启动 mesh 事件循环，返回 `1` 表示首次启动成功。
 
 **为什么需要 `prepareClient` 而不是只 `prepareService`？** 因为 LingoFuse 的路由模型要求"被调用的 App 必须作为 client 在 mesh 上可见"。`prepareService` 只是"监听端口"，`prepareClient` 才是"加入 mesh"。两者用同一个 endpoint，就形成"自我连接"。
 
@@ -245,11 +213,9 @@ ipc:<UnitName>_http_json
 
 ### 3.2 关闭顺序
 
-```
-第 1 步：exitMainThread()       ─ 停止 mesh 事件循环
-第 2 步：FreeApp(app)           ─ 释放 App（自动注销 API）
-第 3 步：shutdown()             ─ 释放 LingoFuse 原生库
-```
+1. `exitMainThread()` — 停止 mesh 事件循环。
+2. `FreeApp(app)` — 释放 App（自动注销 API）。
+3. `shutdown()` — 释放 LingoFuse 原生库。
 
 **顺序不可颠倒**：先停 mesh，再注销 API，最后释放库。
 
@@ -2326,9 +2292,7 @@ quit(save = "no", status = 0)
 
 **架构示例**：
 
-```
-浏览器 JS（Call）──HTTP──▶ bridge.py ──LF_Call──▶ Python Service
-```
+浏览器 JS（Call）通过 HTTP 调用 `bridge.py`，`bridge.py` 再以 `LF_Call` 调用 Python Service。
 
 **不是**：
 

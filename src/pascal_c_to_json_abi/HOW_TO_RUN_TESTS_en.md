@@ -48,27 +48,13 @@
 
 An end-to-end test in any language follows the same three-process model:
 
-```
-┌──────────────────────────────────────────────────────────────┐
-│ Terminal 1: service side                                       │
-│   start the generated service (Pascal / Python / C++ / C# / Rust / ...) │
-│   listens on ipc:<UnitName>_http_json                          │
-└──────────────────────────────────────────────────────────────┘
-                            ▲
-                            │ LF_Call
-┌──────────────────────────────────────────────────────────────┐
-│ Terminal 2: bridge program                                     │
-│   python3 bridge.py --endpoint ipc:<UnitName>_http_json \      │
-│                     --port 8081 --no-precheck                  │
-│   must stay resident in the foreground                         │
-└──────────────────────────────────────────────────────────────┘
-                            ▲
-                            │ HTTP POST
-┌──────────────────────────────────────────────────────────────┐
-│ Terminal 3: call side (test driver)                             │
-│   run the generated call-side test driver                      │
-│   prints OK / FAILED, final exit code 0 or 1                   │
-└──────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart BT
+    Call["Terminal 3: call side (test driver)<br/>run the generated call-side test driver<br/>prints OK / FAILED, final exit code 0 or 1"]
+    Bridge["Terminal 2: bridge program<br/>python3 bridge.py --endpoint ipc:&lt;UnitName&gt;_http_json --port 8081 --no-precheck<br/>must stay resident in the foreground"]
+    Service["Terminal 1: service side<br/>start the generated service (Pascal / Python / C++ / C# / Rust / ...)<br/>listens on ipc:&lt;UnitName&gt;_http_json"]
+    Call -->|"HTTP POST"| Bridge
+    Bridge -->|"LF_Call"| Service
 ```
 
 **The startup order must be followed strictly**: service → bridge → call side.

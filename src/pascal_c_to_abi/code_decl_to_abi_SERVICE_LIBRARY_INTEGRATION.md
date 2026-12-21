@@ -55,21 +55,17 @@ Service 库负责**被动响应**调用方：
 
 ### 1.2 生命周期（跨语言一致）
 
-```
-┌──────────────────────────────────────────────────────────────┐
-│  1. LF_ResetPrepare()                                        │
-│  2. LF_PrepareService(listenAddr, physicsAddr)               │
-│  3. LF_CreateApp(DEFAULT_APP_NAME, DEFAULT_APP_DESC)         │
-│  4. Register_All_ABI_APIs(App)      ← 用户 API 注册          │
-│  5. LF_RegisterCall / Notify (辅助 API，可选)                │
-│  6. LF_PrepareClient(endpoint, App)                          │
-│  7. LF_PrepareDone()                                         │
-│  8. (事件循环)                                                │
-│  9. LF_ExitMainThread()                                      │
-│ 10. LF_FreeApp(App)                                          │
-│ 11. LF_Shutdown()                                            │
-└──────────────────────────────────────────────────────────────┘
-```
+1. `LF_ResetPrepare()`
+2. `LF_PrepareService(listenAddr, physicsAddr)`
+3. `LF_CreateApp(DEFAULT_APP_NAME, DEFAULT_APP_DESC)`
+4. `Register_All_ABI_APIs(App)` — 用户 API 注册
+5. `LF_RegisterCall` / `Notify` — 辅助 API，可选
+6. `LF_PrepareClient(endpoint, App)`
+7. `LF_PrepareDone()`
+8. 事件循环
+9. `LF_ExitMainThread()`
+10. `LF_FreeApp(App)`
+11. `LF_Shutdown()`
 
 **第 4 步是核心**：`Register_All_ABI_APIs` 由生成器提供，负责把源 unit 中所有 routine 注册为 LingoFuse API。它内部会遍历所有 API 调用 `LF_RegisterCall`（有返回值）或 `LF_RegisterNotify`（无返回值）。
 

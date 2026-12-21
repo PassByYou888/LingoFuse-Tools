@@ -55,21 +55,17 @@ The Service library responds **passively** to the caller:
 
 ### 1.2 Lifecycle (consistent across languages)
 
-```
-┌──────────────────────────────────────────────────────────────┐
-│  1. LF_ResetPrepare()                                        │
-│  2. LF_PrepareService(listenAddr, physicsAddr)               │
-│  3. LF_CreateApp(DEFAULT_APP_NAME, DEFAULT_APP_DESC)         │
-│  4. Register_All_ABI_APIs(App)      ← user API registration  │
-│  5. LF_RegisterCall / Notify (helper APIs, optional)         │
-│  6. LF_PrepareClient(endpoint, App)                          │
-│  7. LF_PrepareDone()                                         │
-│  8. (event loop)                                             │
-│  9. LF_ExitMainThread()                                      │
-│ 10. LF_FreeApp(App)                                          │
-│ 11. LF_Shutdown()                                            │
-└──────────────────────────────────────────────────────────────┘
-```
+1. `LF_ResetPrepare()`
+2. `LF_PrepareService(listenAddr, physicsAddr)`
+3. `LF_CreateApp(DEFAULT_APP_NAME, DEFAULT_APP_DESC)`
+4. `Register_All_ABI_APIs(App)` — user API registration
+5. `LF_RegisterCall` / `Notify` — helper APIs, optional
+6. `LF_PrepareClient(endpoint, App)`
+7. `LF_PrepareDone()`
+8. Event loop
+9. `LF_ExitMainThread()`
+10. `LF_FreeApp(App)`
+11. `LF_Shutdown()`
 
 **Step 4 is the core**: `Register_All_ABI_APIs` is provided by the generator and registers every routine in the source unit as a LingoFuse API. Internally it walks all APIs and calls `LF_RegisterCall` (for those with a return value) or `LF_RegisterNotify` (for those without).
 

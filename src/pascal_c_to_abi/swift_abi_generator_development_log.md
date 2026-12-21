@@ -42,31 +42,12 @@
 
 ### 1.1 三层结构
 
-```
-┌──────────────────────────────────────────┐
-│  生成器层（.pas）                          │
-│  swift_abi_service_generator_tool.pas    │
-│  swift_abi_call_generator_tool.pas       │
-│  swift_abi_test_generator_tool.pas       │
-│  swift_abi_test_setup_generator_tool.pas │
-└──────────────────────────────────────────┘
-               ↓ 生成
-┌──────────────────────────────────────────┐
-│  Swift 产物                               │
-│  <unit>_abi_service.swift                │
-│  <unit>_abi_call.swift                   │
-│  <unit>_abi_service_test.swift           │
-│  <unit>_abi_call_test.swift              │
-│  setup_swift_tests.ps1（运行时生成        │
-│    Package.swift）                        │
-└──────────────────────────────────────────┘
-               ↓ 编译/运行
-┌──────────────────────────────────────────┐
-│  Swift 运行时                             │
-│  LingoFuse 绑定（Sources/LingoFuse/*.swift）│
-│  C ABI 层（CLingoFuse）                   │
-│  LingoFuse 原生库（LingoFuse64.dll）      │
-└──────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    G["生成器层（.pas）<br/>swift_abi_service_generator_tool.pas<br/>swift_abi_call_generator_tool.pas<br/>swift_abi_test_generator_tool.pas<br/>swift_abi_test_setup_generator_tool.pas"]
+    A["Swift 产物<br/>*_abi_service.swift / *_abi_call.swift<br/>*_abi_service_test.swift / *_abi_call_test.swift<br/>setup_swift_tests.ps1（运行时生成 Package.swift）"]
+    R["Swift 运行时<br/>LingoFuse 绑定（Sources/LingoFuse/*.swift）<br/>C ABI 层（CLingoFuse）<br/>LingoFuse 原生库（LingoFuse64.dll）"]
+    G -->|生成| A -->|编译/运行| R
 ```
 
 ### 1.2 生成器注册机制
@@ -90,21 +71,18 @@ RegisterGenerator(
 
 `setup_swift_tests.ps1` 将生成产物整理到 SPM 强制目录结构：
 
-```
-<out_dir>/
-├── Package.swift
-├── setup_swift_tests.ps1
-├── Sources/
-│   ├── <unit>_abi_service/
-│   │   └── <unit>_abi_service.swift    ← 模块名 = target name
-│   ├── <unit>_abi_call/
-│   │   └── <unit>_abi_call.swift       ← 模块名 = target name
-│   ├── ServiceTest/
-│   │   └── main.swift                  ← 可执行入口
-│   └── CallTest/
-│       └── main.swift                  ← 可执行入口
-└── .build/（swift build 生成）
-```
+- `<out_dir>/Package.swift`
+- `<out_dir>/setup_swift_tests.ps1`
+- `<out_dir>/Sources`
+- `<out_dir>/Sources/<unit>_abi_service`
+- `<out_dir>/Sources/<unit>_abi_service/<unit>_abi_service.swift` — 模块名 = target name
+- `<out_dir>/Sources/<unit>_abi_call`
+- `<out_dir>/Sources/<unit>_abi_call/<unit>_abi_call.swift` — 模块名 = target name
+- `<out_dir>/Sources/ServiceTest`
+- `<out_dir>/Sources/ServiceTest/main.swift` — 可执行入口
+- `<out_dir>/Sources/CallTest`
+- `<out_dir>/Sources/CallTest/main.swift` — 可执行入口
+- `<out_dir>/.build/` — swift build 生成
 
 **关键点**：`<unit>_abi_service.swift` 里的 enum 名为 `<Unit>ABIService`（如 `ComplexTestUnitABIService`），但**模块名**（`import` 引用的名字）是 `<unit>_abi_service`（target name）。**两者不同**。
 

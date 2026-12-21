@@ -269,9 +269,15 @@ The English original v3's "read the `.md`" rule has been retired. **This version
 
 Its only job is: **translate an HTTP request into an internal LingoFuse call, and translate the return value back into an HTTP response.**
 
-```
-HTTP client  ──HTTP POST──▶  bridge.py / bridge.exe  ──LF_Call──▶  service
-HTTP client  ◀─HTTP response── bridge.py / bridge.exe ◀──LF return── service
+```mermaid
+sequenceDiagram
+    participant C as HTTP client
+    participant B as bridge.py / bridge.exe
+    participant S as service
+    C->>B: HTTP POST
+    B->>S: LF_Call
+    S-->>B: LF return
+    B-->>C: HTTP response
 ```
 
 ### 2.2 Why it must always be running
@@ -336,23 +342,10 @@ Terminal 3 (caller):   start the generated caller, or double-click the HTML test
 
 ### 2.5 How the three processes depend on each other
 
-```
-         ┌─────────────────┐
-         │  Service process │  ← must be online
-         │  (Service)       │
-         └────────┬────────┘
-                  │ LF_Call
-                  ▼
-         ┌─────────────────┐
-         │  Bridge process  │  ← must be online, resident in the foreground
-         │  (bridge.py)     │
-         └────────┬────────┘
-                  │ HTTP POST
-                  ▼
-         ┌─────────────────┐
-         │  Caller process  │  ← started on demand
-         │  (Call)          │
-         └─────────────────┘
+```mermaid
+flowchart BT
+    Call["Call process (started on demand)"] -->|"HTTP POST"| Bridge["Bridge process (must be online, in the foreground, always running)"]
+    Bridge -->|"LF_Call"| Service["Service process (must be online)"]
 ```
 
 **None of the three can be missing**:
@@ -1616,23 +1609,9 @@ So for an Agent to call this tool, the following must hold:
 
 ### 7.3 The three-step workflow
 
-```
-┌──────────────────────────────────────────────────────────────┐
-│  1.  CodeDeclToJsonAbi_Generate(Source, Language)            │
-│      → {"status":"ok","unit_name":"...","count":20,          │
-│         "files":[...]}                                       │
-├──────────────────────────────────────────────────────────────┤
-│  2.  CodeDeclToJsonAbi_ListFiles()                           │
-│      → {"status":"ok","count":20,"files":[...]}              │
-├──────────────────────────────────────────────────────────────┤
-│  3.  CodeDeclToJsonAbi_GetFile("Calculator_http_json_         │
-│                                service_unit.pas")             │
-│      → {"status":"ok","name":"...","text":"..."}             │
-│                                                              │
-│      (repeat GetFile for the files you need. No second       │
-│       Generate call is required.)                            │
-└──────────────────────────────────────────────────────────────┘
-```
+1. `CodeDeclToJsonAbi_Generate(Source, Language)` → `{"status":"ok","unit_name":"...","count":20,"files":[...]}`
+2. `CodeDeclToJsonAbi_ListFiles()` → `{"status":"ok","count":20,"files":[...]}`
+3. `CodeDeclToJsonAbi_GetFile("Calculator_http_json_service_unit.pas")` → `{"status":"ok","name":"...","text":"..."}`; repeat `GetFile` for each required file; no need to call `Generate` again.
 
 ### 7.4 Tool 1 — `CodeDeclToJsonAbi_Generate`
 
@@ -2356,9 +2335,15 @@ For a source unit whose parsed name is `<U>`:
 
 **Every generated caller side (Pascal / Python / C++ / C# / JavaScript / Node.js / TypeScript / PHP / Rust / Go / Java / Delphi / Dart / Swift / Ruby / Zig / Erlang / Fortran / Julia / R) talks to the backend through the bridge program:**
 
-```
-caller ──HTTP POST──▶ bridge.py / bridge.exe ──LF_Call──▶ service
-caller ◀─HTTP resp──  bridge.py / bridge.exe ◀─LF ret───  service
+```mermaid
+sequenceDiagram
+    participant C as caller
+    participant B as bridge.py / bridge.exe
+    participant S as service
+    C->>B: HTTP POST
+    B->>S: LF_Call
+    S-->>B: LF ret
+    B-->>C: HTTP resp
 ```
 
 **When starting the bridge program, specify the same endpoint as the service, for example:**
@@ -2580,14 +2565,10 @@ Troubleshooting steps:
 
 The service, the bridge program and the caller side are **three independent processes**, and all three are needed:
 
-```
-Service process (must be online)
-     ▲
-     │ LF_Call
-Bridge process (must be online, in the foreground, always running)
-     ▲
-     │ HTTP POST
-Caller process (started on demand)
+```mermaid
+flowchart BT
+    Call["Caller process (started on demand)"] -->|"HTTP POST"| Bridge["Bridge process (must be online, in the foreground, always running)"]
+    Bridge -->|"LF_Call"| Service["Service process (must be online)"]
 ```
 
 - service only, no bridge → the caller reports `Network error`.
@@ -3398,29 +3379,26 @@ end.
 
 **The artifact directory**:
 
-```
-<exe>/Calculator/
-├── Calculator_http_json_service_unit.pas
-├── Calculator_http_json_call_unit.pas
-├── Calculator_http_json_service_main_test___.pas
-├── Calculator_http_json_call_main_test___.pas
-├── Calculator_http_json_call.js
-├── Calculator_http_json_call_test.html
-├── Calculator_http_json_service.py
-├── Calculator_http_json_call.py
-├── Calculator_http_json_service_main_test___.py
-├── Calculator_http_json_call_main_test___.py
-├── Calculator_http_json_service.cs
-├── Calculator_http_json_call.cs
-├── Calculator_http_json_service_main_test___.cs
-├── Calculator_http_json_call_main_test___.cs
-├── Calculator_http_json_service.hpp
-├── Calculator_http_json_service.cpp
-├── Calculator_http_json_call.hpp
-├── Calculator_http_json_call.cpp
-├── CMakeLists.txt
-└── test_main___.cpp
-```
+- `<exe>/Calculator/Calculator_http_json_service_unit.pas`
+- `<exe>/Calculator/Calculator_http_json_call_unit.pas`
+- `<exe>/Calculator/Calculator_http_json_service_main_test___.pas`
+- `<exe>/Calculator/Calculator_http_json_call_main_test___.pas`
+- `<exe>/Calculator/Calculator_http_json_call.js`
+- `<exe>/Calculator/Calculator_http_json_call_test.html`
+- `<exe>/Calculator/Calculator_http_json_service.py`
+- `<exe>/Calculator/Calculator_http_json_call.py`
+- `<exe>/Calculator/Calculator_http_json_service_main_test___.py`
+- `<exe>/Calculator/Calculator_http_json_call_main_test___.py`
+- `<exe>/Calculator/Calculator_http_json_service.cs`
+- `<exe>/Calculator/Calculator_http_json_call.cs`
+- `<exe>/Calculator/Calculator_http_json_service_main_test___.cs`
+- `<exe>/Calculator/Calculator_http_json_call_main_test___.cs`
+- `<exe>/Calculator/Calculator_http_json_service.hpp`
+- `<exe>/Calculator/Calculator_http_json_service.cpp`
+- `<exe>/Calculator/Calculator_http_json_call.hpp`
+- `<exe>/Calculator/Calculator_http_json_call.cpp`
+- `<exe>/Calculator/CMakeLists.txt`
+- `<exe>/Calculator/test_main___.cpp`
 
 ### 15.3 Reading the contracts from the artifacts
 

@@ -269,9 +269,15 @@
 
 它唯一的职责是：**把 HTTP 请求翻译成 LingoFuse 内部调用，再把返回值翻译成 HTTP 响应。**
 
-```
-HTTP 客户端  ──HTTP POST──▶  bridge.py / bridge.exe  ──LF_Call──▶  服务
-HTTP 客户端  ◀─HTTP 响应──   bridge.py / bridge.exe  ◀─LF 返回───  服务
+```mermaid
+sequenceDiagram
+    participant C as HTTP 客户端
+    participant B as bridge.py / bridge.exe
+    participant S as 服务
+    C->>B: HTTP POST
+    B->>S: LF_Call
+    S-->>B: LF 返回
+    B-->>C: HTTP 响应
 ```
 
 ### 2.2 为什么它必须始终运行
@@ -337,23 +343,10 @@ HTTP 客户端  ◀─HTTP 响应──   bridge.py / bridge.exe  ◀─LF 返�
 
 ### 2.5 三种进程之间的依赖关系
 
-```
-         ┌─────────────────┐
-         │  服务进程        │  ← 必须在线
-         │  (Service)      │
-         └────────┬────────┘
-                  │ LF_Call
-                  ▼
-         ┌─────────────────┐
-         │  桥接程序进程    │  ← 必须在线，前台常驻
-         │  (bridge.py)    │
-         └────────┬────────┘
-                  │ HTTP POST
-                  ▼
-         ┌─────────────────┐
-         │  调用侧进程      │  ← 按需启动
-         │  (Call)         │
-         └─────────────────┘
+```mermaid
+flowchart BT
+    Call["调用侧进程（按需启动）"] -->|"HTTP POST"| Bridge["桥接程序进程（必须在线、前台、始终运行）"]
+    Bridge -->|"LF_Call"| Service["服务进程（必须在线）"]
 ```
 
 **三者缺一不可**：
@@ -1617,22 +1610,9 @@ java --enable-native-access=ALL-UNNAMED -cp .:lingofuse.jar:jackson-databind.jar
 
 ### 7.3 三步工作流
 
-```
-┌──────────────────────────────────────────────────────────────┐
-│  1.  CodeDeclToJsonAbi_Generate(Source, Language)            │
-│      → {"status":"ok","unit_name":"...","count":20,          │
-│         "files":[...]}                                       │
-├──────────────────────────────────────────────────────────────┤
-│  2.  CodeDeclToJsonAbi_ListFiles()                           │
-│      → {"status":"ok","count":20,"files":[...]}              │
-├──────────────────────────────────────────────────────────────┤
-│  3.  CodeDeclToJsonAbi_GetFile("Calculator_http_json_         │
-│                                service_unit.pas")             │
-│      → {"status":"ok","name":"...","text":"..."}             │
-│                                                              │
-│      （对需要的文件重复 GetFile。不需要再次调用 Generate。）  │
-└──────────────────────────────────────────────────────────────┘
-```
+1. `CodeDeclToJsonAbi_Generate(Source, Language)` → `{"status":"ok","unit_name":"...","count":20,"files":[...]}`
+2. `CodeDeclToJsonAbi_ListFiles()` → `{"status":"ok","count":20,"files":[...]}`
+3. `CodeDeclToJsonAbi_GetFile("Calculator_http_json_service_unit.pas")` → `{"status":"ok","name":"...","text":"..."}`；对需要的文件重复 `GetFile`，不需要再次调用 `Generate`。
 
 ### 7.4 工具 1 — `CodeDeclToJsonAbi_Generate`
 
@@ -2356,9 +2336,15 @@ initialization
 
 **每个生成的调用侧（Pascal / Python / C++ / C# / JavaScript / Node.js / TypeScript / PHP / Rust / Go / Java / Delphi / Dart / Swift / Ruby / Zig / Erlang / Fortran / Julia / R）都通过桥接程序与后端通信：**
 
-```
-caller ──HTTP POST──▶ bridge.py / bridge.exe ──LF_Call──▶ service
-caller ◀─HTTP resp──  bridge.py / bridge.exe ◀─LF ret───  service
+```mermaid
+sequenceDiagram
+    participant C as caller
+    participant B as bridge.py / bridge.exe
+    participant S as service
+    C->>B: HTTP POST
+    B->>S: LF_Call
+    S-->>B: LF ret
+    B-->>C: HTTP resp
 ```
 
 **启动桥接程序时，要指定与服务一致的 endpoint，例如：**
@@ -2580,14 +2566,10 @@ Beacon 服务（默认 `agent_main_app`）不在线，或它的端点与本工�
 
 服务、桥接程序、调用侧是**三个独立进程**，三者都需要：
 
-```
-服务进程（必须在线）
-     ▲
-     │ LF_Call
-桥接程序进程（必须在线、前台、始终运行）
-     ▲
-     │ HTTP POST
-调用侧进程（按需启动）
+```mermaid
+flowchart BT
+    Call["调用侧进程（按需启动）"] -->|"HTTP POST"| Bridge["桥接程序进程（必须在线、前台、始终运行）"]
+    Bridge -->|"LF_Call"| Service["服务进程（必须在线）"]
 ```
 
 - 只有服务、没有桥接 → 调用侧报 `Network error`。
@@ -3398,29 +3380,26 @@ end.
 
 **产物目录**：
 
-```
-<exe>/Calculator/
-├── Calculator_http_json_service_unit.pas
-├── Calculator_http_json_call_unit.pas
-├── Calculator_http_json_service_main_test___.pas
-├── Calculator_http_json_call_main_test___.pas
-├── Calculator_http_json_call.js
-├── Calculator_http_json_call_test.html
-├── Calculator_http_json_service.py
-├── Calculator_http_json_call.py
-├── Calculator_http_json_service_main_test___.py
-├── Calculator_http_json_call_main_test___.py
-├── Calculator_http_json_service.cs
-├── Calculator_http_json_call.cs
-├── Calculator_http_json_service_main_test___.cs
-├── Calculator_http_json_call_main_test___.cs
-├── Calculator_http_json_service.hpp
-├── Calculator_http_json_service.cpp
-├── Calculator_http_json_call.hpp
-├── Calculator_http_json_call.cpp
-├── CMakeLists.txt
-└── test_main___.cpp
-```
+- `<exe>/Calculator/Calculator_http_json_service_unit.pas`
+- `<exe>/Calculator/Calculator_http_json_call_unit.pas`
+- `<exe>/Calculator/Calculator_http_json_service_main_test___.pas`
+- `<exe>/Calculator/Calculator_http_json_call_main_test___.pas`
+- `<exe>/Calculator/Calculator_http_json_call.js`
+- `<exe>/Calculator/Calculator_http_json_call_test.html`
+- `<exe>/Calculator/Calculator_http_json_service.py`
+- `<exe>/Calculator/Calculator_http_json_call.py`
+- `<exe>/Calculator/Calculator_http_json_service_main_test___.py`
+- `<exe>/Calculator/Calculator_http_json_call_main_test___.py`
+- `<exe>/Calculator/Calculator_http_json_service.cs`
+- `<exe>/Calculator/Calculator_http_json_call.cs`
+- `<exe>/Calculator/Calculator_http_json_service_main_test___.cs`
+- `<exe>/Calculator/Calculator_http_json_call_main_test___.cs`
+- `<exe>/Calculator/Calculator_http_json_service.hpp`
+- `<exe>/Calculator/Calculator_http_json_service.cpp`
+- `<exe>/Calculator/Calculator_http_json_call.hpp`
+- `<exe>/Calculator/Calculator_http_json_call.cpp`
+- `<exe>/Calculator/CMakeLists.txt`
+- `<exe>/Calculator/test_main___.cpp`
 
 ### 15.3 从产物读契约
 

@@ -28,11 +28,11 @@ LingoFuse-Tools does exactly one thing: **turn the "interface" from something yo
 
 This repository is not "one generator" but **three parallel projection lines**. They share the same parser, the same intermediate model (LV1), and the same type whitelist. The only differences are **which protocol ships the request to the other side** and **what the product set looks like**.
 
-| Tool | Protocol | Positioning in one sentence |
-|---|---|---|
-| **`code_decl_to_abi`** | LingoFuse binary ABI | When both ends are LingoFuse native, take the shortest path: fixed-width binary, zero JSON parsing, zero text encoding |
-| **`code_decl_to_json_abi`** | HTTP + JSON (via `bridge.py`) | When one end is a browser, an external HTTP client, or a language without a LingoFuse binding, "lend out" LingoFuse's mesh capabilities over HTTP |
-| **`code_decl_to_mcp`** | MCP (Model Context Protocol) | Turn functions directly into tools an AI Agent can discover; the Agent does not need to know LingoFuse, only MCP |
+**`code_decl_to_abi`**: Protocol: LingoFuse binary ABI; Positioning in one sentence: When both ends are LingoFuse native, take the shortest path: fixed-width binary, zero JSON parsing, zero text encoding.
+
+**`code_decl_to_json_abi`**: Protocol: HTTP + JSON (via `bridge.py`); Positioning in one sentence: When one end is a browser, an external HTTP client, or a language without a LingoFuse binding, "lend out" LingoFuse's mesh capabilities over HTTP.
+
+**`code_decl_to_mcp`**: Protocol: MCP (Model Context Protocol); Positioning in one sentence: Turn functions directly into tools an AI Agent can discover; the Agent does not need to know LingoFuse, only MCP.
 
 **The selection rule compresses into one sentence**: if the other side **can** load the LingoFuse runtime, prefer ABI; if it **cannot**, use JSON ABI; if the other side is an **Agent**, use MCP.
 
@@ -46,58 +46,75 @@ All three tables below **rely solely on the generator files in the repository's 
 
 ### `code_decl_to_abi` — the binary ABI line
 
-| Target language | Service | Call | Test | Setup |
-|---|:---:|:---:|:---:|:---:|
-| Pascal | ✅ | ✅ | ✅ | — |
-| Python | ✅ | ✅ | ✅ | — |
-| C++ | ✅ | ✅ | ✅ | — (handled by `CMakeLists.txt`) |
-| C# | ✅ | ✅ | ✅ | — |
-| Rust | ✅ | ✅ | ✅ | ✅ |
-| Go | ✅ | ✅ | ✅ | ✅ |
-| Java | ✅ | ✅ | ✅ | ✅ |
-| Node.js | ✅ | ✅ | ✅ | ✅ |
-| TypeScript | ✅ | ✅ | ✅ | ✅ |
-| Erlang | ✅ | ✅ | ✅ | ✅ |
-| Julia | ✅ | ✅ | ✅ | ✅ |
-| Zig | ✅ | ✅ | ✅ | ✅ |
-| Swift | ✅ | ✅ | ✅ | ✅ |
-| Ruby | ✅ | ✅ | ✅ | ✅ |
-| Fortran | ✅ | ✅ | ✅ | ✅ |
-| Dart | ✅ | ✅ | ✅ | ✅ |
-| R | ✅ | ✅ | ✅ | ✅ |
+**Pascal**: ✅ Service, Call, Test; Setup: —.
+
+**Python**: ✅ Service, Call, Test; Setup: —.
+
+**C++**: ✅ Service, Call, Test; Setup: — (handled by `CMakeLists.txt`).
+
+**C#**: ✅ Service, Call, Test; Setup: —.
+
+**Rust**: ✅ Service, Call, Test, Setup.
+
+**Go**: ✅ Service, Call, Test, Setup.
+
+**Java**: ✅ Service, Call, Test, Setup.
+
+**Node.js**: ✅ Service, Call, Test, Setup.
+
+**TypeScript**: ✅ Service, Call, Test, Setup.
+
+**Erlang**: ✅ Service, Call, Test, Setup.
+
+**Julia**: ✅ Service, Call, Test, Setup.
+
+**Zig**: ✅ Service, Call, Test, Setup.
+
+**Swift**: ✅ Service, Call, Test, Setup.
+
+**Ruby**: ✅ Service, Call, Test, Setup.
+
+**Fortran**: ✅ Service, Call, Test, Setup.
+
+**Dart**: ✅ Service, Call, Test, Setup.
+
+**R**: ✅ Service, Call, Test, Setup.
 
 **17 target languages, all with both Service and Call generation capability.**
 
 ### `code_decl_to_json_abi` — the HTTP/JSON line
 
-| Target language | Service | Call | Notes |
-|---|:---:|:---:|---|
-| Pascal / Python / C++ / C# / Rust / Go / Java / Node.js / TypeScript / Erlang / Julia / Zig / Swift / Ruby / Fortran / Dart / R | ✅ | ✅ | 17 languages, consistent with the ABI line |
-| **JavaScript (browser)** | ❌ | ✅ | **Call side only** |
-| **PHP** | ❌ | ✅ | **Call side only** |
-| **Delphi** | ❌ | ✅ | **Call side only** |
+**Pascal / Python / C++ / C# / Rust / Go / Java / Node.js / TypeScript / Erlang / Julia / Zig / Swift / Ruby / Fortran / Dart / R**: ✅ Service, Call; Notes: 17 languages, consistent with the ABI line.
+
+**JavaScript (browser)**: ❌ Service; ✅ Call; Notes: **Call side only**.
+
+**PHP**: ❌ Service; ✅ Call; Notes: **Call side only**.
+
+**Delphi**: ❌ Service; ✅ Call; Notes: **Call side only**.
 
 **The JSON line covers 20 target languages, of which 3 (JS / PHP / Delphi) have only the Call side.**
 
 ### `code_decl_to_mcp` — the MCP line
 
-| Target language | Generator |
-|---|---|
-| Pascal | `pas_mcp_generator_tool` |
-| Python | `py_mcp_generator_tool` |
-| C++ | `cpp_mcp_generator_tool` |
-| C# | `csharp_mcp_generator_tool` |
+**Pascal**: Generator: `pas_mcp_generator_tool`.
+
+**Python**: Generator: `py_mcp_generator_tool`.
+
+**C++**: Generator: `cpp_mcp_generator_tool`.
+
+**C#**: Generator: `csharp_mcp_generator_tool`.
 
 **The MCP line currently delivers 4 languages.** There is also `cmake_for_cpp_mcp_generator_tool`, which generates the CMake build script for the C++ side.
 
 ### Summary
 
-| Tool line | Service languages | Call languages | Total languages involved |
-|---|:---:|:---:|:---:|
-| `code_decl_to_abi` | 17 | 17 | **17** |
-| `code_decl_to_json_abi` | 17 | 20 | **20** |
-| `code_decl_to_mcp` | 4 | 4 | **4** |
-| **Total across the three lines (deduplicated)** | — | — | **20** |
+**`code_decl_to_abi`**: Service languages: 17; Call languages: 17; Total languages involved: **17**.
+
+**`code_decl_to_json_abi`**: Service languages: 17; Call languages: 20; Total languages involved: **20**.
+
+**`code_decl_to_mcp`**: Service languages: 4; Call languages: 4; Total languages involved: **4**.
+
+**Total across the three lines (deduplicated)**: Service languages: —; Call languages: —; Total languages involved: **20**.
 
 > **Delphi, PHP and JavaScript (browser) appear only on the JSON line, and only on the Call side.** They have no Service generation capability, and no ABI / MCP generators.
 
@@ -135,12 +152,13 @@ This difference has three engineering consequences:
 
 All three tools share the same front-end shapes. There is no split of "this tool has a GUI but that one only has a CLI".
 
-| Capability | Concrete form |
-|---|---|
-| **GUI** | A five-tab wizard: Welcome → Source Code → Source ↔ JSON → JSON ↔ Model → Final Source. At every step you can manually inspect/correct the intermediate JSON — it is not a black box |
-| **CLI** | File to file, no UI, with clear exit-code semantics (0 success / 1 bad arguments / 2 parse failure / 3 generation failure / 4 I/O error) |
-| **MCP** | After the GUI starts, it automatically registers as an MCP tool provider. `code_decl_to_abi` exposes 31 tools, `code_decl_to_json_abi` 3, and `code_decl_to_mcp` 11 — the counts differ because workflow granularity differs, not because capability differs |
-| **Programmatic interface** | Every generator is an independent Pascal unit exporting a `GenerateXxxCode(Model)` function. You can bypass all front ends and call it directly from your own Pascal program |
+**GUI**: Concrete form: A five-tab wizard: Welcome → Source Code → Source ↔ JSON → JSON ↔ Model → Final Source. At every step you can manually inspect/correct the intermediate JSON — it is not a black box.
+
+**CLI**: Concrete form: File to file, no UI, with clear exit-code semantics (0 success / 1 bad arguments / 2 parse failure / 3 generation failure / 4 I/O error).
+
+**MCP**: Concrete form: After the GUI starts, it automatically registers as an MCP tool provider. `code_decl_to_abi` exposes 31 tools, `code_decl_to_json_abi` 3, and `code_decl_to_mcp` 11 — the counts differ because workflow granularity differs, not because capability differs.
+
+**Programmatic interface**: Concrete form: Every generator is an independent Pascal unit exporting a `GenerateXxxCode(Model)` function. You can bypass all front ends and call it directly from your own Pascal program.
 
 **The output of GUI / CLI / MCP is byte-identical.** The `internal_call_*` functions of the MCP layer literally call the GUI's button handlers; there is no "the MCP path quietly does something different".
 
@@ -191,23 +209,20 @@ Every tool ships with a knowledge base whose content is not "a tutorial written 
 
 ## Repository structure (quick look)
 
-```
-src/
-├── pascal_c_to_abi/          <- code_decl_to_abi (binary ABI)
-│   ├── code_decl_to_abi.lpr  <- main program (CLI/GUI dispatch)
-│   ├── code_decl_to_abi_frm.pas
-│   ├── code_decl_to_abi_cmdline.pas
-│   ├── *_abi_*_generator_tool.pas   <- generators for 17 languages
-│   └── *_rule.md / *Knowledge*.md    <- input contracts + pitfall library
-├── pascal_c_to_json_abi/     <- code_decl_to_json_abi (HTTP/JSON)
-│   ├── http_bridge_setup_generator_tool.pas   <- bridge startup script
-│   └── http_*_abi_*_generator_tool.pas        <- generators for 20 languages
-├── pascal_c_to_mcp/          <- code_decl_to_mcp (MCP)
-│   ├── *_mcp_generator_tool.pas     <- generators for 4 languages
-│   └── MCP_API_Contract.md
-├── common/                   <- shared foundation (lingofuse_import / helper)
-└── zCore/                    <- Z framework submodule
-```
+- `src/pascal_c_to_abi` — <- code_decl_to_abi (binary ABI)
+- `src/pascal_c_to_abi/code_decl_to_abi.lpr` — <- main program (CLI/GUI dispatch)
+- `src/pascal_c_to_abi/code_decl_to_abi_frm.pas`
+- `src/pascal_c_to_abi/code_decl_to_abi_cmdline.pas`
+- `src/pascal_c_to_abi/*_abi_*_generator_tool.pas` — <- generators for 17 languages
+- `src/pascal_c_to_abi/*_rule.md / *Knowledge*.md` — <- input contracts + pitfall library
+- `src/pascal_c_to_json_abi` — <- code_decl_to_json_abi (HTTP/JSON)
+- `src/pascal_c_to_json_abi/http_bridge_setup_generator_tool.pas` — <- bridge startup script
+- `src/pascal_c_to_json_abi/http_*_abi_*_generator_tool.pas` — <- generators for 20 languages
+- `src/pascal_c_to_mcp` — <- code_decl_to_mcp (MCP)
+- `src/pascal_c_to_mcp/*_mcp_generator_tool.pas` — <- generators for 4 languages
+- `src/pascal_c_to_mcp/MCP_API_Contract.md`
+- `src/common` — <- shared foundation (lingofuse_import / helper)
+- `src/zCore` — <- Z framework submodule
 
 In every tool directory, **generator units sit side by side with knowledge bases** — deliberately: reading generator behavior and reading contract documentation happen in the same field of view, so there is no break of the kind "the code is here, the documentation is in another repository".
 
@@ -231,12 +246,8 @@ In every tool directory, **generator units sit side by side with knowledge bases
 
 ---
 
-## License
+## Copyright and license
 
-**MIT** — take it, modify it, sell it; no need to thank me.
+The generator source, templates, scripts and documentation in this repository were written by Lao Zhang (PassByYou888 / LingoFuse Team) and are released under the **MIT License** in [`LICENSE`](LICENSE) (Copyright (c) 2026 Lao Zhang). Keep the copyright and license notices when redistributing.
 
-Like the main LingoFuse repository, **sharing is itself the purpose** here.
-
----
-
-*Open an Issue if you have questions. For urgent matters, add me on QQ (600585).*
+No third-party source code, binary libraries or model weights are bundled in this repository. FPC / Lazarus, Delphi, the target-language compilers and runtimes, and the LingoFuse native library are external dependencies governed by their own licenses. Third-party models mentioned in the docs (including NVIDIA Nemotron) are not included and remain subject to the model publisher's license. Links to external projects such as `zIPC` are for ecosystem reference only and do not change their licenses.

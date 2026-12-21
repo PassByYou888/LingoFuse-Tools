@@ -115,9 +115,15 @@ The Call library in each language exposes:
 
 **The Call library POSTs directly to the bridge program's HTTP port.**
 
-```
-Call library  ──HTTP POST──▶  bridge.py :8081  ──LF_Call──▶  Service
-Call library  ◀─HTTP response──  bridge.py :8081  ◀─LF return──  Service
+```mermaid
+sequenceDiagram
+    participant C as Call library
+    participant B as bridge.py :8081
+    participant S as Service
+    C->>B: HTTP POST
+    B->>S: LF_Call
+    S-->>B: LF return
+    B-->>C: HTTP response
 ```
 
 **Characteristics**:
@@ -151,9 +157,15 @@ Call library  ◀─HTTP response──  bridge.py :8081  ◀─LF return── 
 
 **The Call library calls the bridge program's `__lf_outbound_post__` API directly through the LingoFuse C ABI, and the bridge program forwards it over HTTP.**
 
-```
-Call library  ──LF_Call──▶  bridge.py  ──HTTP POST──▶  Service
-Call library  ◀─LF return──  bridge.py  ◀─HTTP response──  Service
+```mermaid
+sequenceDiagram
+    participant C as Call library
+    participant B as bridge.py :8081
+    participant S as Service
+    C->>B: LF_Call
+    B->>S: HTTP POST
+    S-->>B: HTTP response
+    B-->>C: LF return
 ```
 
 **Characteristics**:

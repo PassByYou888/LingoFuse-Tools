@@ -135,33 +135,13 @@ The Service library in each language provides:
 
 ### 2.1 Complete topology
 
-```
-       ┌──────────────────────────────────────────────────┐
-       │  Service process                                  │
-       │  ─ listens on ipc:<Unit>_http_json (prepareService)│
-       │  ─ creates the App (LF_CreateAppEx)               │
-       │  ─ registers the APIs (LF_RegisterCallEx)         │
-       │  ─ connects to the same endpoint as a client      │
-       │    (prepareClient)                                │
-       │  ─ starts the mesh (prepareDone)                  │
-       └──────────────────────────────────────────────────┘
-                          ▲
-                          │ LF_Call (inside the mesh)
-                          │
-       ┌──────────────────────────────────────────────────┐
-       │  Bridge process (bridge.py)                       │
-       │  ─ connects to the same endpoint as a client      │
-       │  ─ registers the __lf_outbound_post__ forwarding  │
-       │    API                                            │
-       └──────────────────────────────────────────────────┘
-                          ▲
-                          │ HTTP POST
-                          │
-       ┌──────────────────────────────────────────────────┐
-       │  Call process (any language)                      │
-       │  ─ HTTP POSTs directly to bridge:8081             │
-       │  ─ or calls __lf_outbound_post__ through LingoFuse│
-       └──────────────────────────────────────────────────┘
+```mermaid
+flowchart BT
+    Call["Call process (any language)<br/>HTTP POSTs directly to bridge:8081<br/>or calls __lf_outbound_post__ through LingoFuse"]
+    Bridge["Bridge process (bridge.py)<br/>connects to the same endpoint as a client<br/>registers the __lf_outbound_post__ forwarding API"]
+    Service["Service process<br/>listens on ipc:&lt;Unit&gt;_http_json (prepareService)<br/>creates the App (LF_CreateAppEx)<br/>registers the APIs (LF_RegisterCallEx)<br/>connects to the same endpoint as a client (prepareClient)<br/>starts the mesh (prepareDone)"]
+    Call -->|"HTTP POST"| Bridge
+    Bridge -->|"LF_Call (inside the mesh)"| Service
 ```
 
 ### 2.2 Three key facts
@@ -215,24 +195,10 @@ ipc:<UnitName>_http_json
 
 All 17 languages' service sides follow the same initialization pattern:
 
-```
-Step 1: prepareService(endpoint, endpoint)
-    ─ listen on the mesh endpoint
-    ─ become a beacon
-
-Step 2: create the App + register the APIs
-    ─ App = LF_CreateAppEx(name, desc)
-    ─ for each API: LF_RegisterCallEx(App, api_name, desc, trigger, callback)
-    ─ or the language binding's equivalent
-
-Step 3: prepareClient(endpoint, App)
-    ─ also connect to the same endpoint as a client
-    ─ so other mesh nodes can route to it
-
-Step 4: prepareDone()
-    ─ start the mesh event loop
-    ─ returns 1 on a successful first start
-```
+1. `prepareService(endpoint, endpoint)`: listen on the mesh endpoint and become a beacon.
+2. Create the App + register the APIs: `App = LF_CreateAppEx(name, desc)`; for each API call `LF_RegisterCallEx(App, api_name, desc, trigger, callback)`, or the language binding's equivalent.
+3. `prepareClient(endpoint, App)`: also connect to the same endpoint as a client so other mesh nodes can route to it.
+4. `prepareDone()`: start the mesh event loop; returns `1` on a successful first start.
 
 **Why `prepareClient` in addition to `prepareService`?** Because LingoFuse's routing model requires that "the App being called must be visible on the mesh as a client". `prepareService` only "opens the port"; `prepareClient` is what "joins the mesh". Using the same endpoint for both creates a "self-connection".
 
@@ -247,11 +213,9 @@ Step 4: prepareDone()
 
 ### 3.2 Shutdown order
 
-```
-Step 1: exitMainThread()       ─ stop the mesh event loop
-Step 2: FreeApp(app)           ─ release the App (which unregisters the APIs)
-Step 3: shutdown()             ─ release the LingoFuse native library
-```
+1. `exitMainThread()` — stop the mesh event loop.
+2. `FreeApp(app)` — release the App (which unregisters the APIs).
+3. `shutdown()` — release the LingoFuse native library.
 
 **The order cannot be reversed**: stop the mesh, then unregister the APIs, then release the library.
 
@@ -2332,9 +2296,7 @@ The following three languages **have no service side** and can only be Call:
 
 **Architecture example**:
 
-```
-browser JS (Call) ──HTTP──▶ bridge.py ──LF_Call──▶ Python Service
-```
+Browser JS (Call) calls `bridge.py` over HTTP, and `bridge.py` calls the Python Service via `LF_Call`.
 
 **Not**:
 

@@ -178,18 +178,14 @@ aesthetically reformatting arbitrary Pascal.
 
 ### 1.3 The Design Philosophy — "One Model, One Truth"
 
-```
-                ┌──────────────────────┐
-                │  TPascal_Func_Model  │
-                │     (the model)      │
-                └──────────┬───────────┘
-                           │
-        ┌──────────┬───────┼───────┬──────────┐
-        ▼          ▼       ▼       ▼          ▼
-   Pascal gen  Python gen  C++ gen  JS gen  CMake gen
-        │          │       │       │          │
-        ▼          ▼       ▼       ▼          ▼
-    code+md    code+md  code+md  code+md   cmake+cpp
+```mermaid
+flowchart TD
+    M["TPascal_Func_Model<br/>(the model)"]
+    M --> P["Pascal gen"] --> PM["code+md"]
+    M --> PY["Python gen"] --> PYM["code+md"]
+    M --> C["C++ gen"] --> CM["code+md"]
+    M --> J["JS gen"] --> JM["code+md"]
+    M --> K["CMake gen"] --> KM["cmake+cpp"]
 ```
 
 The **model** is the single source of truth. Code and documentation are both
@@ -397,14 +393,10 @@ file name to inspect.
 
 The pipeline has two intermediate JSON shapes:
 
-```
-Source text
-    │  (parse)
-    ▼
-LV0 JSON           — the raw parser output
-    │  (normalize)
-    ▼
-LV1 JSON           — the model; consumed by all generators
+```mermaid
+flowchart TD
+    S["Source text"] -->|parse| L0["LV0 JSON — the raw parser output"]
+    L0 -->|normalize| L1["LV1 JSON — the model; consumed by all generators"]
 ```
 
 Both are exposed in the GUI as editors. **They are not exposed as MCP tools.**
@@ -1570,25 +1562,9 @@ Common failure messages:
 
 ### 13.3 The Three-Tool Workflow
 
-```
-┌──────────────────────────────────────────────────────────────┐
-│  1.  Generate(Source, "pascal")                              │
-│      → {"status":"ok","count":19,"files":[...]}              │
-├──────────────────────────────────────────────────────────────┤
-│  2.  ListFiles()                                             │
-│      → {"status":"ok","count":19,"files":[...]}              │
-├──────────────────────────────────────────────────────────────┤
-│  3.  GetFile("MyUnit_http_json_service.py")                  │
-│      → {"status":"ok","name":"...","text":"..."}             │
-│                                                              │
-│      GetFile("MyUnit_http_json_service_python.md")           │
-│      GetFile("MyUnit_http_json_call.js")                     │
-│      GetFile("MyUnit_http_json_call_test.html")              │
-│      GetFile("CMakeLists.txt")                               │
-│      GetFile("test_main___.cpp")                             │
-│      ... (any number of GetFile calls)                       │
-└──────────────────────────────────────────────────────────────┘
-```
+1. `Generate(Source, "pascal")` → `{"status":"ok","count":19,"files":[...]}`
+2. `ListFiles()` → `{"status":"ok","count":19,"files":[...]}`
+3. `GetFile("MyUnit_http_json_service.py")` → `{"status":"ok","name":"...","text":"..."}`；可对 `MyUnit_http_json_service_python.md`、`MyUnit_http_json_call.js`、`MyUnit_http_json_call_test.html`、`CMakeLists.txt`、`test_main___.cpp` 等任意多个文件重复调用 `GetFile`。
 
 ### 13.4 Naming Rule Cheat Sheet (for Agents)
 
@@ -1659,29 +1635,14 @@ pipeline. They do not. They **delegate to the GUI**.
 
 ### 14.2 The Chain of Custody
 
-```
-MCP client
-    │  LingoFuse Call
-    ▼
-Callback_CodeDeclToJsonAbi_Generate (cdecl, worker thread)
-    │  internal_call_CodeDeclToJsonAbi_Generate
-    ▼
-internal_call_CodeDeclToJsonAbi_Generate
-    │  TCompute.Sync(Do_Sync___)
-    ▼
-Do_Sync___ (runs on the MAIN thread)
-    │  code_decl_to_abi_json_form.SourceCodeEditor.Text := Source;
-    │  code_decl_to_abi_json_form.ParseSourceToJsonClick(...);
-    │  code_decl_to_abi_json_form.NormalizeJsonToModelClick(...);
-    │  code_decl_to_abi_json_form.GenerateAllSourcesClick(...);
-    │  read code_decl_to_abi_json_form.final_source_file_ListView
-    ▼
-TCompute.Sync returns
-    │  internal_call_* returns the JSON string
-    ▼
-Callback_* writes the string to the output DataHandle
-    ▼
-LingoFuse returns to the MCP client
+```mermaid
+flowchart TD
+    A["MCP client"] -->|LingoFuse Call| B["Callback_CodeDeclToJsonAbi_Generate<br/>(cdecl, worker thread)"]
+    B -->|internal_call_CodeDeclToJsonAbi_Generate| C["internal_call_CodeDeclToJsonAbi_Generate"]
+    C -->|"TCompute.Sync(Do_Sync___)"| D["Do_Sync___ (runs on the MAIN thread)<br/>SourceCodeEditor.Text := Source<br/>ParseSourceToJsonClick(...)<br/>NormalizeJsonToModelClick(...)<br/>GenerateAllSourcesClick(...)<br/>read final_source_file_ListView"]
+    D --> E["TCompute.Sync returns<br/>internal_call_* returns the JSON string"]
+    E --> F["Callback_* writes the string to the output DataHandle"]
+    F --> G["LingoFuse returns to the MCP client"]
 ```
 
 Every arrow is written once. Adding a new tool is a mechanical operation:

@@ -415,16 +415,10 @@ When the input is a C header, `Translate_C_Typ_To_Pascal` converts each C commen
 
 ### 5.1 Data flow
 
-```
-Source code
-    ├── TTextParsing
-    │       ├── ttComment tokens (adjacent to declaration)
-    │       └── Function signature
-    │
-    ├── ExtractParamDescriptions  →  Params[i].Description
-    ├── GetFullDescription        →  tool description (200-char max)
-    └── Signature                 →  ReturnType, Params[i].Name, Params[i].PascalType
-```
+- 源文本解析（`TTextParsing`）：提取紧邻声明前的 `ttComment` tokens 与函数签名。
+- `ExtractParamDescriptions` → `Params[i].Description`。
+- `GetFullDescription` → 工具描述（最多 200 字符）。
+- `Signature` → `ReturnType`、`Params[i].Name`、`Params[i].PascalType`。
 
 ### 5.2 Parameter description extraction (indentation-aware state machine)
 

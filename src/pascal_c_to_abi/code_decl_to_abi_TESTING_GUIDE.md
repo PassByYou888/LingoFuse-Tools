@@ -47,12 +47,9 @@
 
 所有语言一致：
 
-```
-┌─────────────────────────────┐        ┌─────────────────────────────┐
-│  终端 1 — Service            │        │  终端 2 — Call               │
-│  监听 ipc:<Unit>_abi         │◄──────►│  连接 ipc:<Unit>_abi         │
-│  P2P 组: <Unit>_service_test_p2p    │        │  一次调用所有 API × 所有变体  │
-└─────────────────────────────┘        └─────────────────────────────┘
+```mermaid
+flowchart LR
+    T1["终端 1 — Service<br/>监听 ipc:&lt;Unit&gt;_abi<br/>P2P 组: &lt;Unit&gt;_service_test_p2p"] <-->|"ipc:&lt;Unit&gt;_abi"| T2["终端 2 — Call<br/>连接 ipc:&lt;Unit&gt;_abi<br/>调用所有 API × 所有变体"]
 ```
 
 **启动顺序严格**：先 service，后 call。若先启动 call，它会等待 target 服务上线（各语言等待时间不同，通常 10–30 秒），超时即 FAIL。

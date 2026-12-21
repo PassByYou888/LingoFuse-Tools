@@ -28,11 +28,11 @@ LingoFuse-Tools 做的事只有一件：**把“接口”从“维护物”变�
 
 仓库里不是“一个生成器”，而是**三条并行的投影线**。它们共享同一套解析器、同一套中间模型（LV1）、同一套类型白名单。区别只在**用什么协议把请求送到对面**，以及**产物集长什么样**。
 
-| 工具 | 协议 | 一句话定位 |
-|---|---|---|
-| **`code_decl_to_abi`** | LingoFuse 二进制 ABI | 两端都是 LingoFuse 原生时，走最短路径：定宽二进制、零 JSON 解析、零文本编码 |
-| **`code_decl_to_json_abi`** | HTTP + JSON（经 `bridge.py`） | 一端是浏览器、外部 HTTP 客户端，或某种没有 LingoFuse 绑定的语言时，用 HTTP 把 LingoFuse 的 mesh 能力“借”出去 |
-| **`code_decl_to_mcp`** | MCP（Model Context Protocol） | 把函数直接变成 AI Agent 可以发现的工具，不需要 Agent 懂 LingoFuse，只需要懂 MCP |
+**`code_decl_to_abi`**：协议：LingoFuse 二进制 ABI；一句话定位：两端都是 LingoFuse 原生时，走最短路径：定宽二进制、零 JSON 解析、零文本编码。
+
+**`code_decl_to_json_abi`**：协议：HTTP + JSON（经 `bridge.py`）；一句话定位：一端是浏览器、外部 HTTP 客户端，或某种没有 LingoFuse 绑定的语言时，用 HTTP 把 LingoFuse 的 mesh 能力“借”出去。
+
+**`code_decl_to_mcp`**：协议：MCP（Model Context Protocol）；一句话定位：把函数直接变成 AI Agent 可以发现的工具，不需要 Agent 懂 LingoFuse，只需要懂 MCP。
 
 **选择规则可以压缩成一句话**：如果对面**能**加载 LingoFuse 运行时，优先用 ABI；如果对面**不能**，用 JSON ABI；如果对面是 **Agent**，用 MCP。
 
@@ -46,58 +46,75 @@ LingoFuse-Tools 做的事只有一件：**把“接口”从“维护物”变�
 
 ### `code_decl_to_abi` — 二进制 ABI 线
 
-| 目标语言 | Service | Call | Test | Setup |
-|---|:---:|:---:|:---:|:---:|
-| Pascal | ✅ | ✅ | ✅ | — |
-| Python | ✅ | ✅ | ✅ | — |
-| C++ | ✅ | ✅ | ✅ | —（由 `CMakeLists.txt` 承担） |
-| C# | ✅ | ✅ | ✅ | — |
-| Rust | ✅ | ✅ | ✅ | ✅ |
-| Go | ✅ | ✅ | ✅ | ✅ |
-| Java | ✅ | ✅ | ✅ | ✅ |
-| Node.js | ✅ | ✅ | ✅ | ✅ |
-| TypeScript | ✅ | ✅ | ✅ | ✅ |
-| Erlang | ✅ | ✅ | ✅ | ✅ |
-| Julia | ✅ | ✅ | ✅ | ✅ |
-| Zig | ✅ | ✅ | ✅ | ✅ |
-| Swift | ✅ | ✅ | ✅ | ✅ |
-| Ruby | ✅ | ✅ | ✅ | ✅ |
-| Fortran | ✅ | ✅ | ✅ | ✅ |
-| Dart | ✅ | ✅ | ✅ | ✅ |
-| R | ✅ | ✅ | ✅ | ✅ |
+**Pascal**：✅ Service、Call、Test；Setup：—。
+
+**Python**：✅ Service、Call、Test；Setup：—。
+
+**C++**：✅ Service、Call、Test；Setup：—（由 `CMakeLists.txt` 承担）。
+
+**C#**：✅ Service、Call、Test；Setup：—。
+
+**Rust**：✅ Service、Call、Test、Setup。
+
+**Go**：✅ Service、Call、Test、Setup。
+
+**Java**：✅ Service、Call、Test、Setup。
+
+**Node.js**：✅ Service、Call、Test、Setup。
+
+**TypeScript**：✅ Service、Call、Test、Setup。
+
+**Erlang**：✅ Service、Call、Test、Setup。
+
+**Julia**：✅ Service、Call、Test、Setup。
+
+**Zig**：✅ Service、Call、Test、Setup。
+
+**Swift**：✅ Service、Call、Test、Setup。
+
+**Ruby**：✅ Service、Call、Test、Setup。
+
+**Fortran**：✅ Service、Call、Test、Setup。
+
+**Dart**：✅ Service、Call、Test、Setup。
+
+**R**：✅ Service、Call、Test、Setup。
 
 **17 种目标语言，全部同时具备 Service 与 Call 生成能力。**
 
 ### `code_decl_to_json_abi` — HTTP/JSON 线
 
-| 目标语言 | Service | Call | 备注 |
-|---|:---:|:---:|---|
-| Pascal / Python / C++ / C# / Rust / Go / Java / Node.js / TypeScript / Erlang / Julia / Zig / Swift / Ruby / Fortran / Dart / R | ✅ | ✅ | 17 种，与 ABI 线一致 |
-| **JavaScript（浏览器）** | ❌ | ✅ | **仅 Call 侧** |
-| **PHP** | ❌ | ✅ | **仅 Call 侧** |
-| **Delphi** | ❌ | ✅ | **仅 Call 侧** |
+**Pascal / Python / C++ / C# / Rust / Go / Java / Node.js / TypeScript / Erlang / Julia / Zig / Swift / Ruby / Fortran / Dart / R**：✅ Service、Call；备注：17 种，与 ABI 线一致。
+
+**JavaScript（浏览器）**：❌ Service；✅ Call；备注：**仅 Call 侧**。
+
+**PHP**：❌ Service；✅ Call；备注：**仅 Call 侧**。
+
+**Delphi**：❌ Service；✅ Call；备注：**仅 Call 侧**。
 
 **JSON 线覆盖 20 种目标语言，其中 3 种（JS / PHP / Delphi）只有 Call 侧。**
 
 ### `code_decl_to_mcp` — MCP 线
 
-| 目标语言 | 生成器 |
-|---|---|
-| Pascal | `pas_mcp_generator_tool` |
-| Python | `py_mcp_generator_tool` |
-| C++ | `cpp_mcp_generator_tool` |
-| C# | `csharp_mcp_generator_tool` |
+**Pascal**：生成器：`pas_mcp_generator_tool`。
+
+**Python**：生成器：`py_mcp_generator_tool`。
+
+**C++**：生成器：`cpp_mcp_generator_tool`。
+
+**C#**：生成器：`csharp_mcp_generator_tool`。
 
 **MCP 线当前交付 4 种语言。** 另有 `cmake_for_cpp_mcp_generator_tool` 为 C++ 侧生成 CMake 构建脚本。
 
 ### 汇总
 
-| 工具线 | Service 语言数 | Call 语言数 | 合计涉及语言数 |
-|---|:---:|:---:|:---:|
-| `code_decl_to_abi` | 17 | 17 | **17** |
-| `code_decl_to_json_abi` | 17 | 20 | **20** |
-| `code_decl_to_mcp` | 4 | 4 | **4** |
-| **三线去重合计** | — | — | **20** |
+**`code_decl_to_abi`**：Service 语言数：17；Call 语言数：17；合计涉及语言数：**17**。
+
+**`code_decl_to_json_abi`**：Service 语言数：17；Call 语言数：20；合计涉及语言数：**20**。
+
+**`code_decl_to_mcp`**：Service 语言数：4；Call 语言数：4；合计涉及语言数：**4**。
+
+**三线去重合计**：Service 语言数：—；Call 语言数：—；合计涉及语言数：**20**。
 
 > **Delphi、PHP、JavaScript（浏览器）只在 JSON 线出现，且只有 Call 侧。** 它们没有 Service 生成能力，也没有 ABI / MCP 生成器。
 
@@ -135,12 +152,13 @@ gRPC 的 `.proto` 是**接口定义**，生成的是**桩**。LingoFuse-Tools �
 
 三个工具**全部**共享同一套前端形态。没有“这个工具有 GUI 但那个只有 CLI”的分裂。
 
-| 能力 | 具体形态 |
-|---|---|
-| **GUI** | 五标签页向导：Welcome → Source Code → Source ↔ JSON → JSON ↔ Model → Final Source。每一步可以手工检查/修正中间 JSON，不是黑盒 |
-| **CLI** | 文件到文件，无 UI，退出码语义明确（0 成功 / 1 参数错 / 2 解析失败 / 3 生成失败 / 4 I/O 错） |
-| **MCP** | GUI 启动后自动注册为 MCP tool provider。`code_decl_to_abi` 暴露 31 个工具，`code_decl_to_json_abi` 3 个，`code_decl_to_mcp` 11 个——数量不同是因为工作流粒度不同，不是能力差异 |
-| **程序化接口** | 每个生成器都是独立的 Pascal 单元，导出 `GenerateXxxCode(Model)` 函数。你可以绕过所有前端，直接在自己的 Pascal 程序里调用 |
+**GUI**：具体形态：五标签页向导：Welcome → Source Code → Source ↔ JSON → JSON ↔ Model → Final Source。每一步可以手工检查/修正中间 JSON，不是黑盒。
+
+**CLI**：具体形态：文件到文件，无 UI，退出码语义明确（0 成功 / 1 参数错 / 2 解析失败 / 3 生成失败 / 4 I/O 错）。
+
+**MCP**：具体形态：GUI 启动后自动注册为 MCP tool provider。`code_decl_to_abi` 暴露 31 个工具，`code_decl_to_json_abi` 3 个，`code_decl_to_mcp` 11 个——数量不同是因为工作流粒度不同，不是能力差异。
+
+**程序化接口**：具体形态：每个生成器都是独立的 Pascal 单元，导出 `GenerateXxxCode(Model)` 函数。你可以绕过所有前端，直接在自己的 Pascal 程序里调用。
 
 **GUI / CLI / MCP 三者的输出是字节一致的。** MCP 层的 `internal_call_*` 内部就是调用 GUI 的按钮处理器，不存在“MCP 路径悄悄做了不一样的事”。
 
@@ -191,23 +209,20 @@ code_decl_to_mcp calculator.pas
 
 ## 仓库结构（速览）
 
-```
-src/
-├── pascal_c_to_abi/          ← code_decl_to_abi（二进制 ABI）
-│   ├── code_decl_to_abi.lpr  ← 主程序（CLI/GUI 分发）
-│   ├── code_decl_to_abi_frm.pas
-│   ├── code_decl_to_abi_cmdline.pas
-│   ├── *_abi_*_generator_tool.pas   ← 17 种语言的生成器
-│   └── *_rule.md / *Knowledge*.md    ← 输入契约 + 踩坑库
-├── pascal_c_to_json_abi/     ← code_decl_to_json_abi（HTTP/JSON）
-│   ├── http_bridge_setup_generator_tool.pas   ← bridge 启动脚本
-│   └── http_*_abi_*_generator_tool.pas        ← 20 种语言的生成器
-├── pascal_c_to_mcp/          ← code_decl_to_mcp（MCP）
-│   ├── *_mcp_generator_tool.pas     ← 4 种语言的生成器
-│   └── MCP_API_Contract.md
-├── common/                   ← 共享底层（lingofuse_import / helper）
-└── zCore/                    ← Z 框架子模块
-```
+- `src/pascal_c_to_abi` — code_decl_to_abi（二进制 ABI）
+- `src/pascal_c_to_abi/code_decl_to_abi.lpr` — 主程序（CLI/GUI 分发）
+- `src/pascal_c_to_abi/code_decl_to_abi_frm.pas`
+- `src/pascal_c_to_abi/code_decl_to_abi_cmdline.pas`
+- `src/pascal_c_to_abi/*_abi_*_generator_tool.pas` — 17 种语言的生成器
+- `src/pascal_c_to_abi/*_rule.md / *Knowledge*.md` — 输入契约 + 踩坑库
+- `src/pascal_c_to_json_abi` — code_decl_to_json_abi（HTTP/JSON）
+- `src/pascal_c_to_json_abi/http_bridge_setup_generator_tool.pas` — bridge 启动脚本
+- `src/pascal_c_to_json_abi/http_*_abi_*_generator_tool.pas` — 20 种语言的生成器
+- `src/pascal_c_to_mcp` — code_decl_to_mcp（MCP）
+- `src/pascal_c_to_mcp/*_mcp_generator_tool.pas` — 4 种语言的生成器
+- `src/pascal_c_to_mcp/MCP_API_Contract.md`
+- `src/common` — 共享底层（lingofuse_import / helper）
+- `src/zCore` — Z 框架子模块
 
 每个工具目录下**生成器单元和知识库并排**——这是刻意的：读生成器行为和读契约文档在同一个视野里，不会出现“代码在这里、文档在另一个仓库”的断裂。
 
@@ -231,12 +246,8 @@ src/
 
 ---
 
-## 许可证
+## 版权与授权协议
 
-**MIT** —— 拿去用，拿去改，拿去卖，都不用来谢我。
+本仓库的生成器源码、模板、脚本与文档由老张（PassByYou888 / LingoFuse Team）编写，按根目录 [`LICENSE`](LICENSE) 的 **MIT License** 发布（Copyright (c) 2026 老张）；再分发时保留版权声明与许可声明。
 
-这个仓库和 LingoFuse 主仓库一样，**分享本身就是目的**。
-
----
-
-*有问题提 Issue。急事加 Q（600585）。*
+本仓库不随仓打包第三方源码、二进制库或模型权重。生成器面向的 FPC / Lazarus、Delphi、各目标语言编译器与运行时，以及 LingoFuse 原生库均为外部依赖，分别适用其上游许可；文档中提到的第三方模型（包括 NVIDIA Nemotron 等）不包含在本仓库中，使用前请遵守对应模型发布方的许可。仓库中链接的 `zIPC` 等外部项目仅作生态说明，不改变各自许可。

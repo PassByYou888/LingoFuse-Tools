@@ -47,12 +47,9 @@
 
 Identical for all languages:
 
-```
-┌─────────────────────────────┐        ┌─────────────────────────────┐
-│  Terminal 1 — Service        │        │  Terminal 2 — Call           │
-│  listens on ipc:<Unit>_abi   │◄──────►│  connects to ipc:<Unit>_abi  │
-│  P2P group: <Unit>_service_test_p2p  │        │  calls every API × every variant │
-└─────────────────────────────┘        └─────────────────────────────┘
+```mermaid
+flowchart LR
+    T1["Terminal 1 — Service<br/>listens on ipc:&lt;Unit&gt;_abi<br/>P2P group: &lt;Unit&gt;_service_test_p2p"] <-->|"ipc:&lt;Unit&gt;_abi"| T2["Terminal 2 — Call<br/>connects to ipc:&lt;Unit&gt;_abi<br/>calls every API × every variant"]
 ```
 
 **Startup order is strict**: service first, then call. If the call is started first, it waits for the target service to come online (the wait differs per language, usually 10–30 seconds) and FAILs on timeout.

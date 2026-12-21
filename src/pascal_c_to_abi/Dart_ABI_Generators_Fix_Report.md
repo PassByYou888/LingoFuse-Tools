@@ -773,17 +773,14 @@ dart run ComplexTestUnit_abi_call_test.dart
 
 ## 十一、文件清单汇总
 
-```
-D:\CoreLibrary\LingoFuse\tools\pascal_c_to_abi\ComplexTestUnit\
-├── pubspec.yaml                          （setup 创建）
-├── .dart_tool\package_config.json        （dart pub get 创建）
-├── lf_dart_bridge.dll                    （setup 复制）
-├── ComplexTestUnit_abi_service.dart      （service generator 生成）
-├── ComplexTestUnit_abi_call.dart         （call generator 生成）
-├── ComplexTestUnit_abi_service_test.dart （test generator 生成，service_test）
-├── ComplexTestUnit_abi_call_test.dart    （test generator 生成，call_test）
-└── setup_dart_tests.ps1                  （setup generator 生成）
-```
+- `D:\CoreLibrary\LingoFuse\tools\pascal_c_to_abi\ComplexTestUnit/pubspec.yaml` — （setup 创建）
+- `D:\CoreLibrary\LingoFuse\tools\pascal_c_to_abi\ComplexTestUnit/.dart_tool\package_config.json` — （dart pub get 创建）
+- `D:\CoreLibrary\LingoFuse\tools\pascal_c_to_abi\ComplexTestUnit/lf_dart_bridge.dll` — （setup 复制）
+- `D:\CoreLibrary\LingoFuse\tools\pascal_c_to_abi\ComplexTestUnit/ComplexTestUnit_abi_service.dart` — （service generator 生成）
+- `D:\CoreLibrary\LingoFuse\tools\pascal_c_to_abi\ComplexTestUnit/ComplexTestUnit_abi_call.dart` — （call generator 生成）
+- `D:\CoreLibrary\LingoFuse\tools\pascal_c_to_abi\ComplexTestUnit/ComplexTestUnit_abi_service_test.dart` — test generator 生成，service_test
+- `D:\CoreLibrary\LingoFuse\tools\pascal_c_to_abi\ComplexTestUnit/ComplexTestUnit_abi_call_test.dart` — （test generator 生成，call_test）
+- `D:\CoreLibrary\LingoFuse\tools\pascal_c_to_abi\ComplexTestUnit/setup_dart_tests.ps1` — （setup generator 生成）
 
 ---
 

@@ -971,55 +971,52 @@ end;
 
 假设输入是 `Calculator.pas`，目标目录 `out/`，要求全部语言的 service 侧：
 
-```
-out/
-├── Calculator_abi_service_unit.pas       (Pascal service)
-├── Calculator_abi_service_test_unit.pas
-├── Calculator_abi_service.py             (Python service)
-├── Calculator_abi_service_test.py
-├── Calculator_abi_service.hpp            (C++ service)
-├── Calculator_abi_service.cpp
-├── Calculator_abi_service_main.cpp
-├── CMakeLists.txt
-├── Calculator_abi_service.cs             (C# service)
-├── Calculator_abi_service_test___.cs
-├── Calculator_abi_service.rs             (Rust service)
-├── Calculator_abi_service_test.rs
-├── setup_rust_tests.ps1
-├── Cargo.toml
-├── Calculator_abi_service.go             (Go service)
-├── setup_go_tests.ps1
-├── go.mod
-├── CalculatorAbiService.java             (Java service)
-├── pom.xml
-├── setup_java_tests.ps1
-├── run_java_service.ps1
-├── Calculator_abi_service.js             (Node.js service)
-├── setup_node_tests.ps1
-├── Calculator_abi_service.ts             (TypeScript service)
-├── setup_ts_tests.ps1
-├── Calculator_abi_service.erl            (Erlang service)
-├── setup_erlang_tests.ps1
-├── rebar.config
-├── Calculator_abi_service.jl             (Julia service)
-├── Project.toml
-├── setup_julia_tests.ps1
-├── run_julia_service.ps1
-├── Calculator_abi_service.zig            (Zig service)
-├── setup_zig_tests.ps1
-├── build.zig
-├── build.zig.zon
-├── Calculator_abi_service.swift          (Swift service)
-├── setup_swift_tests.ps1
-├── Calculator_abi_service.rb             (Ruby service)
-├── setup_ruby_tests.ps1
-├── Calculator_abi_service.f90            (Fortran service)
-├── setup_fortran_tests.ps1
-├── Calculator_abi_service.dart           (Dart service)
-├── setup_dart_tests.ps1
-├── Calculator_abi_service.R              (R service)
-└── setup_R_tests.ps1
-```
+- `out/Calculator_abi_service_unit.pas` — (Pascal service)
+- `out/Calculator_abi_service_test_unit.pas`
+- `out/Calculator_abi_service.py` — (Python service)
+- `out/Calculator_abi_service_test.py`
+- `out/Calculator_abi_service.hpp` — (C++ service)
+- `out/Calculator_abi_service.cpp`
+- `out/Calculator_abi_service_main.cpp`
+- `out/CMakeLists.txt`
+- `out/Calculator_abi_service.cs` — (C# service)
+- `out/Calculator_abi_service_test___.cs`
+- `out/Calculator_abi_service.rs` — (Rust service)
+- `out/Calculator_abi_service_test.rs`
+- `out/setup_rust_tests.ps1`
+- `out/Cargo.toml`
+- `out/Calculator_abi_service.go` — (Go service)
+- `out/setup_go_tests.ps1`
+- `out/go.mod`
+- `out/CalculatorAbiService.java` — (Java service)
+- `out/pom.xml`
+- `out/setup_java_tests.ps1`
+- `out/run_java_service.ps1`
+- `out/Calculator_abi_service.js` — (Node.js service)
+- `out/setup_node_tests.ps1`
+- `out/Calculator_abi_service.ts` — (TypeScript service)
+- `out/setup_ts_tests.ps1`
+- `out/Calculator_abi_service.erl` — (Erlang service)
+- `out/setup_erlang_tests.ps1`
+- `out/rebar.config`
+- `out/Calculator_abi_service.jl` — (Julia service)
+- `out/Project.toml`
+- `out/setup_julia_tests.ps1`
+- `out/run_julia_service.ps1`
+- `out/Calculator_abi_service.zig` — (Zig service)
+- `out/setup_zig_tests.ps1`
+- `out/build.zig`
+- `out/build.zig.zon`
+- `out/Calculator_abi_service.swift` — (Swift service)
+- `out/setup_swift_tests.ps1`
+- `out/Calculator_abi_service.rb` — (Ruby service)
+- `out/setup_ruby_tests.ps1`
+- `out/Calculator_abi_service.f90` — (Fortran service)
+- `out/setup_fortran_tests.ps1`
+- `out/Calculator_abi_service.dart` — (Dart service)
+- `out/setup_dart_tests.ps1`
+- `out/Calculator_abi_service.R` — (R service)
+- `out/setup_R_tests.ps1`
 
 调用侧同理，只是文件名由 `_service` 换成 `_call`。
 

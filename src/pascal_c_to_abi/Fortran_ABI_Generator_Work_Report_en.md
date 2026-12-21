@@ -83,36 +83,13 @@ fortran_abi_test_setup_generator_tool,
 
 ### 3.1 Overall architecture
 
-```
-┌─────────────────────────────────────────────────────────────┐
-│                   code_decl_to_abi                          │
-│  (main program + Registry + 4 Fortran generators)           │
-└─────────────────────────────────────────────────────────────┘
-                            │
-                            ▼
-┌─────────────────────────────────────────────────────────────┐
-│  Generates 5 Fortran-related files                           │
-│  - <unit>_abi_service.f90    (module, server side)           │
-│  - <unit>_abi_call.f90       (module, client side)           │
-│  - <unit>_abi_service_test.f90 (program, server-side test)   │
-│  - <unit>_abi_call_test.f90  (program, client-side test)     │
-│  - setup_fortran_tests.ps1   (compile + link + run)          │
-└─────────────────────────────────────────────────────────────┘
-                            │
-                            ▼
-┌─────────────────────────────────────────────────────────────┐
-│  The user runs setup_fortran_tests.ps1 -LingoFuseDir <path>  │
-│  compile → link → optional -RunSmoke service+call loopback   │
-└─────────────────────────────────────────────────────────────┘
-                            │
-                            ▼
-┌─────────────────────────────────────────────────────────────┐
-│  At Fortran program runtime                                  │
-│  - lf_fortran_mod.f90    (Fortran binding layer)             │
-│  - lf_fortran.cpp/.h     (C bridge)                          │
-│  - LingoFuse.c/.h        (C ABI dynamic loader)              │
-│  - LingoFuse64.dll       (runtime, loaded by LoadLibraryA)   │
-└─────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    A["code_decl_to_abi<br/>main program + Registry + 4 Fortran generators"]
+    B["Generates 5 Fortran-related files<br/>- &lt;unit&gt;_abi_service.f90 (module, server side)<br/>- &lt;unit&gt;_abi_call.f90 (module, client side)<br/>- &lt;unit&gt;_abi_service_test.f90 (program, server-side test)<br/>- &lt;unit&gt;_abi_call_test.f90 (program, client-side test)<br/>- setup_fortran_tests.ps1 (compile + link + run)"]
+    C["User runs setup_fortran_tests.ps1 -LingoFuseDir &lt;path&gt;<br/>compile → link → optional -RunSmoke service+call loopback"]
+    D["Fortran program runtime<br/>- lf_fortran_mod.f90 (Fortran binding layer)<br/>- lf_fortran.cpp/.h (C bridge)<br/>- LingoFuse.c/.h (C ABI dynamic loader)<br/>- LingoFuse64.dll (runtime, loaded by LoadLibraryA)"]
+    A --> B --> C --> D
 ```
 
 ### 3.2 Fortran service module structure

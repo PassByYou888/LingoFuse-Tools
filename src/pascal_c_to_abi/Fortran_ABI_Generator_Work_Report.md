@@ -84,36 +84,13 @@ fortran_abi_test_setup_generator_tool,
 
 ### 3.1 整体架构
 
-```
-┌─────────────────────────────────────────────────────────────┐
-│                   code_decl_to_abi                          │
-│  （主程序 + Registry + 4 个 Fortran 生成器）                │
-└─────────────────────────────────────────────────────────────┘
-                            │
-                            ▼
-┌─────────────────────────────────────────────────────────────┐
-│  生成 5 个 Fortran 相关文件                                 │
-│  - <unit>_abi_service.f90    （module，服务端）             │
-│  - <unit>_abi_call.f90       （module，客户端）             │
-│  - <unit>_abi_service_test.f90（program，服务端测试）       │
-│  - <unit>_abi_call_test.f90  （program，客户端测试）        │
-│  - setup_fortran_tests.ps1   （编译+链接+运行）             │
-└─────────────────────────────────────────────────────────────┘
-                            │
-                            ▼
-┌─────────────────────────────────────────────────────────────┐
-│  用户执行 setup_fortran_tests.ps1 -LingoFuseDir <path>      │
-│  编译 → 链接 → 可选 -RunSmoke 跑 service+call loopback      │
-└─────────────────────────────────────────────────────────────┘
-                            │
-                            ▼
-┌─────────────────────────────────────────────────────────────┐
-│  Fortran 程序运行时                                          │
-│  - lf_fortran_mod.f90    （Fortran 绑定层）                 │
-│  - lf_fortran.cpp/.h     （C bridge）                       │
-│  - LingoFuse.c/.h        （C ABI 动态加载器）               │
-│  - LingoFuse64.dll       （运行时，LoadLibraryA 加载）      │
-└─────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    A["code_decl_to_abi<br/>主程序 + Registry + 4 个 Fortran 生成器"]
+    B["生成 5 个 Fortran 相关文件<br/>- &lt;unit&gt;_abi_service.f90（module，服务端）<br/>- &lt;unit&gt;_abi_call.f90（module，客户端）<br/>- &lt;unit&gt;_abi_service_test.f90（program，服务端测试）<br/>- &lt;unit&gt;_abi_call_test.f90（program，客户端测试）<br/>- setup_fortran_tests.ps1（编译+链接+运行）"]
+    C["用户执行 setup_fortran_tests.ps1 -LingoFuseDir &lt;path&gt;<br/>编译 → 链接 → 可选 -RunSmoke 跑 service+call loopback"]
+    D["Fortran 程序运行时<br/>- lf_fortran_mod.f90（Fortran 绑定层）<br/>- lf_fortran.cpp/.h（C bridge）<br/>- LingoFuse.c/.h（C ABI 动态加载器）<br/>- LingoFuse64.dll（运行时，LoadLibraryA 加载）"]
+    A --> B --> C --> D
 ```
 
 ### 3.2 Fortran service 模块结构
