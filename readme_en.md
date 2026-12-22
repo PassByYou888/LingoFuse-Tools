@@ -251,3 +251,22 @@ In every tool directory, **generator units sit side by side with knowledge bases
 The generator source, templates, scripts and documentation in this repository were written by Lao Zhang (PassByYou888 / LingoFuse Team) and are released under the **MIT License** in [`LICENSE`](LICENSE) (Copyright (c) 2026 Lao Zhang). Keep the copyright and license notices when redistributing.
 
 No third-party source code, binary libraries or model weights are bundled in this repository. FPC / Lazarus, Delphi, the target-language compilers and runtimes, and the LingoFuse native library are external dependencies governed by their own licenses. Third-party models mentioned in the docs (including NVIDIA Nemotron) are not included and remain subject to the model publisher's license. Links to external projects such as `zIPC` are for ecosystem reference only and do not change their licenses.
+
+---
+
+## Technology Systems
+
+Classified by source files:
+
+- Cross-Language RPC & Distributed Systems (S07)
+- Core Library (S01)
+- Object Data & Storage (S02)
+- Script Engine & Pascal VM (S08)
+
+## Code Statistics
+
+- Code lines (non-empty, non-comment): 269,905
+- Physical lines: 327,806
+- Code files: 294
+- Language breakdown: Pascal 269,468 (99.8%); ASM 415 (0.2%); Shell/Bat/PS 22 (0.0%)
+- Counting rules: code lines are non-empty, non-comment lines; binaries and form/project descriptor files are excluded.
