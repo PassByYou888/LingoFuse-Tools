@@ -240,19 +240,19 @@ In every tool directory, **generator units sit side by side with knowledge bases
 
 ---
 
-## Related projects
-
-- **[LingoFuse](https://github.com/PassByYou888/LingoFuse)** — the communication foundation
-- **[LingoFuse-pasAgent-v3](https://github.com/PassByYou888/LingoFuse-pasAgent-v3)** — the Agent and MCP runtime
-- **[zIPC](https://github.com/PassByYou888/zIPC)** — the underlying same-machine IPC
-
----
-
 ## Copyright and license
 
 The generator source, templates, scripts and documentation in this repository were written by Lao Zhang (PassByYou888 / LingoFuse Team) and are released under the **MIT License** in [`LICENSE`](LICENSE) (Copyright (c) 2026 Lao Zhang). Keep the copyright and license notices when redistributing.
 
 No third-party source code, binary libraries or model weights are bundled in this repository. FPC / Lazarus, Delphi, the target-language compilers and runtimes, and the LingoFuse native library are external dependencies governed by their own licenses. Third-party models mentioned in the docs (including NVIDIA Nemotron) are not included and remain subject to the model publisher's license. Links to external projects such as `zIPC` are for ecosystem reference only and do not change their licenses.
+
+---
+
+## Related projects
+
+- **[LingoFuse](https://github.com/PassByYou888/LingoFuse)** — the communication foundation
+- **[LingoFuse-pasAgent-v3](https://github.com/PassByYou888/LingoFuse-pasAgent-v3)** — the Agent and MCP runtime
+- **[zIPC](https://github.com/PassByYou888/zIPC)** — the underlying same-machine IPC
 
 ---
 
@@ -264,6 +264,8 @@ Classified by source files:
 - Core Library (S01)
 - Object Data & Storage (S02)
 - Script Engine & Pascal VM (S08)
+
+---
 
 ## Code Statistics
 
@@ -286,3 +288,9 @@ Classified by source files:
 - DeepSeek (deepseek-v4-pro daytime): about ¥1,339 ($189)
 - Claude (Claude Sonnet 5.5/5.6): about ¥2,881 ($406)
 - GPT (GPT-6.2 Sol): about ¥2,881 ($406)
+
+---
+
+## About the author
+
+**Lao Zhang (QQ: 600585)** — independent developer (PassByYou888), maintaining the Z-family open-source projects. Projects and feedback: <https://github.com/PassByYou888>.

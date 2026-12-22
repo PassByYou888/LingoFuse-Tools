@@ -240,19 +240,19 @@ code_decl_to_mcp calculator.pas
 
 ---
 
-## 相关项目
-
-- **[LingoFuse](https://github.com/PassByYou888/LingoFuse)** —— 通讯地基
-- **[LingoFuse-pasAgent-v3](https://github.com/PassByYou888/LingoFuse-pasAgent-v3)** —— Agent 与 MCP 运行时
-- **[zIPC](https://github.com/PassByYou888/zIPC)** —— 底层同机 IPC
-
----
-
 ## 版权与授权协议
 
 本仓库的生成器源码、模板、脚本与文档由老张（PassByYou888 / LingoFuse Team）编写，按根目录 [`LICENSE`](LICENSE) 的 **MIT License** 发布（Copyright (c) 2026 老张）；再分发时保留版权声明与许可声明。
 
 本仓库不随仓打包第三方源码、二进制库或模型权重。生成器面向的 FPC / Lazarus、Delphi、各目标语言编译器与运行时，以及 LingoFuse 原生库均为外部依赖，分别适用其上游许可；文档中提到的第三方模型（包括 NVIDIA Nemotron 等）不包含在本仓库中，使用前请遵守对应模型发布方的许可。仓库中链接的 `zIPC` 等外部项目仅作生态说明，不改变各自许可。
+
+---
+
+## 相关项目
+
+- **[LingoFuse](https://github.com/PassByYou888/LingoFuse)** —— 通讯地基
+- **[LingoFuse-pasAgent-v3](https://github.com/PassByYou888/LingoFuse-pasAgent-v3)** —— Agent 与 MCP 运行时
+- **[zIPC](https://github.com/PassByYou888/zIPC)** —— 底层同机 IPC
 
 ---
 
@@ -264,6 +264,8 @@ code_decl_to_mcp calculator.pas
 - 基础库体系（S01）
 - 对象数据与存储体系（S02）
 - 脚本引擎与 Pascal VM 体系（S08）
+
+---
 
 ## 代码量统计
 
@@ -286,3 +288,9 @@ code_decl_to_mcp calculator.pas
 - DeepSeek（deepseek-v4-pro 白天价）：约 ¥1,339（$189）
 - Claude（Claude Sonnet 5.5/5.6）：约 ¥2,881（$406）
 - GPT（GPT-6.2 Sol）：约 ¥2,881（$406）
+
+---
+
+## 关于作者
+
+**老张（QQ: 600585）** — 独立开发者（PassByYou888），长期维护 Z 系开源项目。项目与反馈：<https://github.com/PassByYou888>。
