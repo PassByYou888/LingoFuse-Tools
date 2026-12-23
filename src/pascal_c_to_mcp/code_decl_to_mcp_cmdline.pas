@@ -180,6 +180,7 @@ uses
   luajit_mcp_generator_tool,
   d_mcp_generator_tool,
   fsharp_mcp_generator_tool,
+  scala_mcp_generator_tool,
   odin_mcp_generator_tool;
 
 const
@@ -194,7 +195,7 @@ type
   TTargetLang = (tlPascal, tlPython, tlCpp, tlCSharp, tlRust, tlNodeJS, tlTypeScript,
     tlGo, tlJava, tlKotlin, tlRuby, tlDart, tlSwift, tlZig, tlNim, tlVBNet,
     tlElixir, tlErlang, tlJulia, tlR, tlFortran, tlLean4, tlGleam, tlMoonBit,
-    tlV, tlOdin, tlPerl, tlLuaJit, tlD, tlFSharp, tlUnknown);
+    tlV, tlOdin, tlPerl, tlLuaJit, tlD, tlFSharp, tlScala, tlUnknown);
 
 (* ------------------------------------------------------------------------ *)
 (* Console output hook                                                        *)
@@ -261,6 +262,7 @@ begin
   DoStatus('  .lua                          LuaJIT MCP tool provider');
   DoStatus('  .d                            D MCP tool provider');
   DoStatus('  .fs                           F# MCP tool provider');
+  DoStatus('  .scala                        Scala MCP tool provider');
   DoStatus('');
   DoStatus('C++ PAIRING');
   DoStatus('  When the target is C++, two files are written together: the');
@@ -377,6 +379,8 @@ begin
     Result := tlD
   else if Ext = '.fs' then
     Result := tlFSharp
+  else if Ext = '.scala' then
+    Result := tlScala
   else
     Result := tlUnknown;
 end;
@@ -498,6 +502,7 @@ begin
     tlLuaJit:      Result := GenerateLuaJitMCPCode(Model);
     tlD:           Result := GenerateDMCPCode(Model);
     tlFSharp:      Result := GenerateFSharpMCPCode(Model);
+    tlScala:       Result := GenerateScalaMCPCode(Model);
   end;
 end;
 
@@ -535,6 +540,7 @@ begin
     tlLuaJit:      Result := GenerateLuaJitMCPReadme(Model);
     tlD:           Result := GenerateDMCPReadme(Model);
     tlFSharp:      Result := GenerateFSharpMCPReadme(Model);
+    tlScala:       Result := GenerateScalaMCPReadme(Model);
   end;
 end;
 
@@ -567,7 +573,7 @@ begin
   if TgtLang = tlUnknown then
   begin
     DoStatus('Error: cannot detect the target language from "%s".', [OutputFile]);
-    DoStatus('Supported output extensions: .pas .pp .p .py .hpp .hh .h .cpp .cc .cxx .c .cs .rs .js .mjs .ts .go .java .kt .rb .dart .swift .zig .nim .vb .exs .ex .erl .jl .r .f90 .lean .gleam .mbt .v .odin .pl .lua .d .fs');
+    DoStatus('Supported output extensions: .pas .pp .p .py .hpp .hh .h .cpp .cc .cxx .c .cs .rs .js .mjs .ts .go .java .kt .rb .dart .swift .zig .nim .vb .exs .ex .erl .jl .r .f90 .lean .gleam .mbt .v .odin .pl .lua .d .fs .scala');
     Exit(EXIT_BAD_ARGS);
   end;
 
