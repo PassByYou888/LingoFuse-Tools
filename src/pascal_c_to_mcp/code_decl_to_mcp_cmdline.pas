@@ -74,13 +74,35 @@ unit code_decl_to_mcp_cmdline;
   TARGET LANGUAGES
   ----------------
 
-  This unit supports four target languages:
+  This unit supports 26 target languages:
 
       Pascal   (.pas / .pp / .p)   → GeneratePascalCode    + GeneratePascalReadme
       Python   (.py)               → GeneratePythonCode    + GeneratePythonReadme
       C++      (.hpp / .cpp / ...) → GenerateHPPCode +
                                      GenerateCPPCode       + GenerateCPPReadme
       C#       (.cs)               → GenerateCSharpCode   + GenerateCSharpReadme
+      Rust     (.rs)               → GenerateRustCode      + GenerateRustReadme
+      Node.js  (.js / .mjs)        → GenerateNodeMCPCode   + GenerateNodeMCPReadme
+      TypeScript (.ts)             → GenerateTypeScriptMCPCode
+      Go       (.go)               → GenerateGoMCPCode     + GenerateGoMCPReadme
+      Java     (.java)             → GenerateJavaMCPCode   + GenerateJavaMCPReadme
+      Kotlin   (.kt)               → GenerateKotlinMCPCode + GenerateKotlinMCPReadme
+      Ruby     (.rb)               → GenerateRubyMCPCode   + GenerateRubyMCPReadme
+      Dart     (.dart)             → GenerateDartMCPCode   + GenerateDartMCPReadme
+      Swift    (.swift)            → GenerateSwiftMCPCode  + GenerateSwiftMCPReadme
+      Zig      (.zig)              → GenerateZigMCPCode    + GenerateZigMCPReadme
+      Nim      (.nim)              → GenerateNimMCPCode    + GenerateNimMCPReadme
+      VB.NET   (.vb)               → GenerateVBMCPCode     + GenerateVBMCPReadme
+      Elixir   (.exs / .ex)        → GenerateElixirMCPCode + GenerateElixirMCPReadme
+      Erlang   (.erl)              → GenerateErlangMCPCode + GenerateErlangMCPReadme
+      Julia    (.jl)               → GenerateJuliaMCPCode  + GenerateJuliaMCPReadme
+      R        (.r)                → GenerateRMCPCode      + GenerateRMCPReadme
+      Fortran  (.f90)              → GenerateFortranMCPCode + GenerateFortranMCPReadme
+      Lean 4   (.lean)             → GenerateLean4MCPCode  + GenerateLean4MCPReadme
+      Gleam    (.gleam)            → GenerateGleamMCPCode  + GenerateGleamMCPReadme
+      MoonBit  (.mbt)              → GenerateMoonBitMCPCode + GenerateMoonBitMCPReadme
+      V        (.v)                → GenerateVMCPCode      + GenerateVMCPReadme
+      Odin     (.odin)             → GenerateOdinMCPCode   + GenerateOdinMCPReadme
 
   C++ and C# emit only the main code artifact (plus its README). They
   deliberately do not emit a test program or a CMakeLists.txt. Those
@@ -134,7 +156,27 @@ uses
   pas_mcp_generator_tool,
   py_mcp_generator_tool,
   cpp_mcp_generator_tool,
-  csharp_mcp_generator_tool;
+  csharp_mcp_generator_tool,
+  rust_mcp_generator_tool,
+  js_mcp_generator_tool,
+  go_mcp_generator_tool,
+  jvm_mcp_generator_tool,
+  ruby_mcp_generator_tool,
+  dart_mcp_generator_tool,
+  swift_mcp_generator_tool,
+  zig_mcp_generator_tool,
+  nim_mcp_generator_tool,
+  vb_mcp_generator_tool,
+  elixir_mcp_generator_tool,
+  erlang_mcp_generator_tool,
+  julia_mcp_generator_tool,
+  r_mcp_generator_tool,
+  fortran_mcp_generator_tool,
+  lean4_mcp_generator_tool,
+  gleam_mcp_generator_tool,
+  moonbit_mcp_generator_tool,
+  v_mcp_generator_tool,
+  odin_mcp_generator_tool;
 
 const
   EXIT_OK           = 0;
@@ -145,7 +187,10 @@ const
 
 type
   TSourceLang = (slPascal, slC, slUnknown);
-  TTargetLang = (tlPascal, tlPython, tlCpp, tlCSharp, tlUnknown);
+  TTargetLang = (tlPascal, tlPython, tlCpp, tlCSharp, tlRust, tlNodeJS, tlTypeScript,
+    tlGo, tlJava, tlKotlin, tlRuby, tlDart, tlSwift, tlZig, tlNim, tlVBNet,
+    tlElixir, tlErlang, tlJulia, tlR, tlFortran, tlLean4, tlGleam, tlMoonBit,
+    tlV, tlOdin, tlUnknown);
 
 (* ------------------------------------------------------------------------ *)
 (* Console output hook                                                        *)
@@ -186,6 +231,28 @@ begin
   DoStatus('  .hpp .hh .h                   C++ MCP tool provider header');
   DoStatus('  .cpp .cc .cxx .c              C++ MCP tool provider implementation');
   DoStatus('  .cs                           C# MCP tool provider class');
+  DoStatus('  .rs                           Rust MCP tool provider');
+  DoStatus('  .js .mjs                      Node.js MCP tool provider');
+  DoStatus('  .ts                           TypeScript MCP tool provider');
+  DoStatus('  .go                           Go MCP tool provider');
+  DoStatus('  .java                         Java MCP tool provider');
+  DoStatus('  .kt                           Kotlin MCP tool provider');
+  DoStatus('  .rb                           Ruby MCP tool provider');
+  DoStatus('  .dart                         Dart MCP tool provider');
+  DoStatus('  .swift                        Swift MCP tool provider');
+  DoStatus('  .zig                          Zig MCP tool provider');
+  DoStatus('  .nim                          Nim MCP tool provider');
+  DoStatus('  .vb                           Visual Basic (.NET) MCP tool provider');
+  DoStatus('  .exs .ex                      Elixir MCP tool provider');
+  DoStatus('  .erl                          Erlang MCP tool provider');
+  DoStatus('  .jl                           Julia MCP tool provider');
+  DoStatus('  .r                            R MCP tool provider');
+  DoStatus('  .f90                          Fortran MCP tool provider');
+  DoStatus('  .lean                         Lean 4 MCP tool provider');
+  DoStatus('  .gleam                        Gleam MCP tool provider');
+  DoStatus('  .mbt                          MoonBit MCP tool provider');
+  DoStatus('  .v                            V MCP tool provider');
+  DoStatus('  .odin                         Odin MCP tool provider');
   DoStatus('');
   DoStatus('C++ PAIRING');
   DoStatus('  When the target is C++, two files are written together: the');
@@ -250,6 +317,50 @@ begin
     Result := tlCpp
   else if Ext = '.cs' then
     Result := tlCSharp
+  else if Ext = '.rs' then
+    Result := tlRust
+  else if (Ext = '.js') or (Ext = '.mjs') then
+    Result := tlNodeJS
+  else if Ext = '.ts' then
+    Result := tlTypeScript
+  else if Ext = '.go' then
+    Result := tlGo
+  else if Ext = '.java' then
+    Result := tlJava
+  else if Ext = '.kt' then
+    Result := tlKotlin
+  else if Ext = '.rb' then
+    Result := tlRuby
+  else if Ext = '.dart' then
+    Result := tlDart
+  else if Ext = '.swift' then
+    Result := tlSwift
+  else if Ext = '.zig' then
+    Result := tlZig
+  else if Ext = '.nim' then
+    Result := tlNim
+  else if Ext = '.vb' then
+    Result := tlVBNet
+  else if (Ext = '.exs') or (Ext = '.ex') then
+    Result := tlElixir
+  else if Ext = '.erl' then
+    Result := tlErlang
+  else if Ext = '.jl' then
+    Result := tlJulia
+  else if Ext = '.r' then
+    Result := tlR
+  else if Ext = '.f90' then
+    Result := tlFortran
+  else if Ext = '.lean' then
+    Result := tlLean4
+  else if Ext = '.gleam' then
+    Result := tlGleam
+  else if Ext = '.mbt' then
+    Result := tlMoonBit
+  else if Ext = '.v' then
+    Result := tlV
+  else if Ext = '.odin' then
+    Result := tlOdin
   else
     Result := tlUnknown;
 end;
@@ -337,6 +448,72 @@ begin
   CppPath := IncludeTrailingPathDelimiter(Dir) + Base + '.cpp';
 end;
 
+function Generate_Target_Code(Lang: TTargetLang;
+  Model: TPascal_Func_Model): TPascalStringList;
+begin
+  Result := nil;
+  case Lang of
+    tlPascal:      Result := GeneratePascalCode(Model);
+    tlPython:      Result := GeneratePythonCode(Model);
+    tlCSharp:      Result := GenerateCSharpCode(Model);
+    tlRust:        Result := GenerateRustCode(Model);
+    tlNodeJS:      Result := GenerateNodeMCPCode(Model);
+    tlTypeScript:  Result := GenerateTypeScriptMCPCode(Model);
+    tlGo:          Result := GenerateGoMCPCode(Model);
+    tlJava:        Result := GenerateJavaMCPCode(Model);
+    tlKotlin:      Result := GenerateKotlinMCPCode(Model);
+    tlRuby:        Result := GenerateRubyMCPCode(Model);
+    tlDart:        Result := GenerateDartMCPCode(Model);
+    tlSwift:       Result := GenerateSwiftMCPCode(Model);
+    tlZig:         Result := GenerateZigMCPCode(Model);
+    tlNim:         Result := GenerateNimMCPCode(Model);
+    tlVBNet:       Result := GenerateVBMCPCode(Model);
+    tlElixir:      Result := GenerateElixirMCPCode(Model);
+    tlErlang:      Result := GenerateErlangMCPCode(Model);
+    tlJulia:       Result := GenerateJuliaMCPCode(Model);
+    tlR:           Result := GenerateRMCPCode(Model);
+    tlFortran:     Result := GenerateFortranMCPCode(Model);
+    tlLean4:       Result := GenerateLean4MCPCode(Model);
+    tlGleam:       Result := GenerateGleamMCPCode(Model);
+    tlMoonBit:     Result := GenerateMoonBitMCPCode(Model);
+    tlV:           Result := GenerateVMCPCode(Model);
+    tlOdin:        Result := GenerateOdinMCPCode(Model);
+  end;
+end;
+
+function Generate_Target_Readme(Lang: TTargetLang;
+  Model: TPascal_Func_Model): TPascalStringList;
+begin
+  Result := nil;
+  case Lang of
+    tlPascal:      Result := GeneratePascalReadme(Model);
+    tlPython:      Result := GeneratePythonReadme(Model);
+    tlCSharp:      Result := GenerateCSharpReadme(Model);
+    tlRust:        Result := GenerateRustReadme(Model);
+    tlNodeJS:      Result := GenerateNodeMCPReadme(Model);
+    tlTypeScript:  Result := GenerateTypeScriptMCPReadme(Model);
+    tlGo:          Result := GenerateGoMCPReadme(Model);
+    tlJava:        Result := GenerateJavaMCPReadme(Model);
+    tlKotlin:      Result := GenerateKotlinMCPReadme(Model);
+    tlRuby:        Result := GenerateRubyMCPReadme(Model);
+    tlDart:        Result := GenerateDartMCPReadme(Model);
+    tlSwift:       Result := GenerateSwiftMCPReadme(Model);
+    tlZig:         Result := GenerateZigMCPReadme(Model);
+    tlNim:         Result := GenerateNimMCPReadme(Model);
+    tlVBNet:       Result := GenerateVBMCPReadme(Model);
+    tlElixir:      Result := GenerateElixirMCPReadme(Model);
+    tlErlang:      Result := GenerateErlangMCPReadme(Model);
+    tlJulia:       Result := GenerateJuliaMCPReadme(Model);
+    tlR:           Result := GenerateRMCPReadme(Model);
+    tlFortran:     Result := GenerateFortranMCPReadme(Model);
+    tlLean4:       Result := GenerateLean4MCPReadme(Model);
+    tlGleam:       Result := GenerateGleamMCPReadme(Model);
+    tlMoonBit:     Result := GenerateMoonBitMCPReadme(Model);
+    tlV:           Result := GenerateVMCPReadme(Model);
+    tlOdin:        Result := GenerateOdinMCPReadme(Model);
+  end;
+end;
+
 (* ------------------------------------------------------------------------ *)
 (* Conversion                                                                 *)
 (* ------------------------------------------------------------------------ *)
@@ -366,7 +543,7 @@ begin
   if TgtLang = tlUnknown then
   begin
     DoStatus('Error: cannot detect the target language from "%s".', [OutputFile]);
-    DoStatus('Supported output extensions: .pas .pp .p .py .hpp .hh .h .cpp .cc .cxx .c .cs');
+    DoStatus('Supported output extensions: .pas .pp .p .py .hpp .hh .h .cpp .cc .cxx .c .cs .rs .js .mjs .ts .go .java .kt .rb .dart .swift .zig .nim .vb .exs .ex .erl .jl .r .f90 .lean .gleam .mbt .v .odin');
     Exit(EXIT_BAD_ARGS);
   end;
 
@@ -420,127 +597,70 @@ begin
     DoStatus('Unit   : %s', [Model.UnitName.Text]);
     DoStatus('Funcs  : %d', [Model.FuncCount]);
 
-    case TgtLang of
+    if TgtLang = tlCpp then
+    begin
+      Cpp_Paths_From_Output(OutputFile, HppPath, CppPath);
 
-      tlPascal:
+      CodeList := GenerateHPPCode(Model);
+      try
+        if (CodeList = nil) or (not Write_Text_List(HppPath, CodeList)) then
         begin
-          CodeList := GeneratePascalCode(Model);
-          try
-            if (CodeList = nil) or (not Write_Text_List(OutputFile, CodeList)) then
-            begin
-              DoStatus('Error: cannot write "%s".', [OutputFile]);
-              Exit(EXIT_GEN_FAILED);
-            end;
-            DoStatus('Wrote  : %s', [OutputFile]);
-          finally
-            CodeList.Free;
-            CodeList := nil;
-          end;
-
-          ReadmeList := GeneratePascalReadme(Model);
-          if ReadmeList <> nil then
-          begin
-            ReadmePath := Companion_Readme_Path(OutputFile);
-            if Write_Text_List(ReadmePath, ReadmeList) then
-              DoStatus('Wrote  : %s', [ReadmePath]);
-            ReadmeList.Free;
-            ReadmeList := nil;
-          end;
+          DoStatus('Error: cannot write "%s".', [HppPath]);
+          Exit(EXIT_GEN_FAILED);
         end;
+        DoStatus('Wrote  : %s', [HppPath]);
+      finally
+        CodeList.Free;
+        CodeList := nil;
+      end;
 
-      tlPython:
+      CodeList := GenerateCPPCode(Model);
+      try
+        if (CodeList = nil) or (not Write_Text_List(CppPath, CodeList)) then
         begin
-          CodeList := GeneratePythonCode(Model);
-          try
-            if (CodeList = nil) or (not Write_Text_List(OutputFile, CodeList)) then
-            begin
-              DoStatus('Error: cannot write "%s".', [OutputFile]);
-              Exit(EXIT_GEN_FAILED);
-            end;
-            DoStatus('Wrote  : %s', [OutputFile]);
-          finally
-            CodeList.Free;
-            CodeList := nil;
-          end;
-
-          ReadmeList := GeneratePythonReadme(Model);
-          if ReadmeList <> nil then
-          begin
-            ReadmePath := Companion_Readme_Path(OutputFile);
-            if Write_Text_List(ReadmePath, ReadmeList) then
-              DoStatus('Wrote  : %s', [ReadmePath]);
-            ReadmeList.Free;
-            ReadmeList := nil;
-          end;
+          DoStatus('Error: cannot write "%s".', [CppPath]);
+          Exit(EXIT_GEN_FAILED);
         end;
+        DoStatus('Wrote  : %s', [CppPath]);
+      finally
+        CodeList.Free;
+        CodeList := nil;
+      end;
 
-      tlCpp:
+      ReadmeList := GenerateCPPReadme(Model);
+      if ReadmeList <> nil then
+      begin
+        ReadmePath := Companion_Readme_Path(HppPath);
+        if Write_Text_List(ReadmePath, ReadmeList) then
+          DoStatus('Wrote  : %s', [ReadmePath]);
+        ReadmeList.Free;
+        ReadmeList := nil;
+      end;
+    end
+    else
+    begin
+      CodeList := Generate_Target_Code(TgtLang, Model);
+      try
+        if (CodeList = nil) or (not Write_Text_List(OutputFile, CodeList)) then
         begin
-          Cpp_Paths_From_Output(OutputFile, HppPath, CppPath);
-
-          CodeList := GenerateHPPCode(Model);
-          try
-            if (CodeList = nil) or (not Write_Text_List(HppPath, CodeList)) then
-            begin
-              DoStatus('Error: cannot write "%s".', [HppPath]);
-              Exit(EXIT_GEN_FAILED);
-            end;
-            DoStatus('Wrote  : %s', [HppPath]);
-          finally
-            CodeList.Free;
-            CodeList := nil;
-          end;
-
-          CodeList := GenerateCPPCode(Model);
-          try
-            if (CodeList = nil) or (not Write_Text_List(CppPath, CodeList)) then
-            begin
-              DoStatus('Error: cannot write "%s".', [CppPath]);
-              Exit(EXIT_GEN_FAILED);
-            end;
-            DoStatus('Wrote  : %s', [CppPath]);
-          finally
-            CodeList.Free;
-            CodeList := nil;
-          end;
-
-          ReadmeList := GenerateCPPReadme(Model);
-          if ReadmeList <> nil then
-          begin
-            ReadmePath := Companion_Readme_Path(HppPath);
-            if Write_Text_List(ReadmePath, ReadmeList) then
-              DoStatus('Wrote  : %s', [ReadmePath]);
-            ReadmeList.Free;
-            ReadmeList := nil;
-          end;
+          DoStatus('Error: cannot write "%s".', [OutputFile]);
+          Exit(EXIT_GEN_FAILED);
         end;
+        DoStatus('Wrote  : %s', [OutputFile]);
+      finally
+        CodeList.Free;
+        CodeList := nil;
+      end;
 
-      tlCSharp:
-        begin
-          CodeList := GenerateCSharpCode(Model);
-          try
-            if (CodeList = nil) or (not Write_Text_List(OutputFile, CodeList)) then
-            begin
-              DoStatus('Error: cannot write "%s".', [OutputFile]);
-              Exit(EXIT_GEN_FAILED);
-            end;
-            DoStatus('Wrote  : %s', [OutputFile]);
-          finally
-            CodeList.Free;
-            CodeList := nil;
-          end;
-
-          ReadmeList := GenerateCSharpReadme(Model);
-          if ReadmeList <> nil then
-          begin
-            ReadmePath := Companion_Readme_Path(OutputFile);
-            if Write_Text_List(ReadmePath, ReadmeList) then
-              DoStatus('Wrote  : %s', [ReadmePath]);
-            ReadmeList.Free;
-            ReadmeList := nil;
-          end;
-        end;
-
+      ReadmeList := Generate_Target_Readme(TgtLang, Model);
+      if ReadmeList <> nil then
+      begin
+        ReadmePath := Companion_Readme_Path(OutputFile);
+        if Write_Text_List(ReadmePath, ReadmeList) then
+          DoStatus('Wrote  : %s', [ReadmePath]);
+        ReadmeList.Free;
+        ReadmeList := nil;
+      end;
     end;
 
     Result := EXIT_OK;

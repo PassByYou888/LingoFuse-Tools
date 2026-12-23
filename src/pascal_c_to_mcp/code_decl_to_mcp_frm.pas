@@ -54,6 +54,11 @@ uses
   Z.MemoryStream, Z.Json, Z.HashList.Templet,
   pas_mcp_generator_tool, py_mcp_generator_tool, cpp_mcp_generator_tool,
   code_decl_to_mcp_api_tool_provider_unit, cmake_for_cpp_mcp_generator_tool, csharp_mcp_generator_tool,
+  rust_mcp_generator_tool, js_mcp_generator_tool, go_mcp_generator_tool, jvm_mcp_generator_tool,
+  ruby_mcp_generator_tool, dart_mcp_generator_tool, swift_mcp_generator_tool, zig_mcp_generator_tool,
+  nim_mcp_generator_tool, vb_mcp_generator_tool, elixir_mcp_generator_tool, erlang_mcp_generator_tool,
+  julia_mcp_generator_tool, r_mcp_generator_tool, fortran_mcp_generator_tool, lean4_mcp_generator_tool,
+  gleam_mcp_generator_tool, moonbit_mcp_generator_tool, v_mcp_generator_tool, odin_mcp_generator_tool,
   Z.Pascal_Func_Model, Z.Pascal_Func_Tool;
 
 type
@@ -861,6 +866,117 @@ begin
     finally
       DisposeObjectAndNil(L);
     end;
+
+    { -- 6g. Remaining 22 LingoFuse native-binding target languages. -- }
+    L := GenerateRustCode(FuncModel);
+    try if L <> nil then SaveListToFile(L, UnitName + '_tool_provider.rs', SavedPath); finally DisposeObjectAndNil(L); end;
+    L := GenerateRustReadme(FuncModel);
+    try if L <> nil then SaveListToFile(L, UnitName + '_tool_provider_rust.md', SavedPath); finally DisposeObjectAndNil(L); end;
+
+    L := GenerateNodeMCPCode(FuncModel);
+    try if L <> nil then SaveListToFile(L, UnitName + '_tool_provider.js', SavedPath); finally DisposeObjectAndNil(L); end;
+    L := GenerateNodeMCPReadme(FuncModel);
+    try if L <> nil then SaveListToFile(L, UnitName + '_tool_provider_nodejs.md', SavedPath); finally DisposeObjectAndNil(L); end;
+
+    L := GenerateTypeScriptMCPCode(FuncModel);
+    try if L <> nil then SaveListToFile(L, UnitName + '_tool_provider.ts', SavedPath); finally DisposeObjectAndNil(L); end;
+    L := GenerateTypeScriptMCPReadme(FuncModel);
+    try if L <> nil then SaveListToFile(L, UnitName + '_tool_provider_typescript.md', SavedPath); finally DisposeObjectAndNil(L); end;
+
+    L := GenerateGoMCPCode(FuncModel);
+    try if L <> nil then SaveListToFile(L, UnitName + '_tool_provider.go', SavedPath); finally DisposeObjectAndNil(L); end;
+    L := GenerateGoMCPReadme(FuncModel);
+    try if L <> nil then SaveListToFile(L, UnitName + '_tool_provider_go.md', SavedPath); finally DisposeObjectAndNil(L); end;
+
+    L := GenerateJavaMCPCode(FuncModel);
+    try if L <> nil then SaveListToFile(L, UnitName + 'ToolProvider.java', SavedPath); finally DisposeObjectAndNil(L); end;
+    L := GenerateJavaMCPReadme(FuncModel);
+    try if L <> nil then SaveListToFile(L, UnitName + '_tool_provider_java.md', SavedPath); finally DisposeObjectAndNil(L); end;
+
+    L := GenerateKotlinMCPCode(FuncModel);
+    try if L <> nil then SaveListToFile(L, UnitName + 'ToolProvider.kt', SavedPath); finally DisposeObjectAndNil(L); end;
+    L := GenerateKotlinMCPReadme(FuncModel);
+    try if L <> nil then SaveListToFile(L, UnitName + '_tool_provider_kotlin.md', SavedPath); finally DisposeObjectAndNil(L); end;
+
+    L := GenerateRubyMCPCode(FuncModel);
+    try if L <> nil then SaveListToFile(L, UnitName + '_tool_provider.rb', SavedPath); finally DisposeObjectAndNil(L); end;
+    L := GenerateRubyMCPReadme(FuncModel);
+    try if L <> nil then SaveListToFile(L, UnitName + '_tool_provider_ruby.md', SavedPath); finally DisposeObjectAndNil(L); end;
+
+    L := GenerateDartMCPCode(FuncModel);
+    try if L <> nil then SaveListToFile(L, UnitName + '_tool_provider.dart', SavedPath); finally DisposeObjectAndNil(L); end;
+    L := GenerateDartMCPReadme(FuncModel);
+    try if L <> nil then SaveListToFile(L, UnitName + '_tool_provider_dart.md', SavedPath); finally DisposeObjectAndNil(L); end;
+
+    L := GenerateSwiftMCPCode(FuncModel);
+    try if L <> nil then SaveListToFile(L, UnitName + '_tool_provider.swift', SavedPath); finally DisposeObjectAndNil(L); end;
+    L := GenerateSwiftMCPReadme(FuncModel);
+    try if L <> nil then SaveListToFile(L, UnitName + '_tool_provider_swift.md', SavedPath); finally DisposeObjectAndNil(L); end;
+
+    L := GenerateZigMCPCode(FuncModel);
+    try if L <> nil then SaveListToFile(L, UnitName + '_tool_provider.zig', SavedPath); finally DisposeObjectAndNil(L); end;
+    L := GenerateZigMCPReadme(FuncModel);
+    try if L <> nil then SaveListToFile(L, UnitName + '_tool_provider_zig.md', SavedPath); finally DisposeObjectAndNil(L); end;
+
+    L := GenerateNimMCPCode(FuncModel);
+    try if L <> nil then SaveListToFile(L, UnitName + '_tool_provider.nim', SavedPath); finally DisposeObjectAndNil(L); end;
+    L := GenerateNimMCPReadme(FuncModel);
+    try if L <> nil then SaveListToFile(L, UnitName + '_tool_provider_nim.md', SavedPath); finally DisposeObjectAndNil(L); end;
+
+    L := GenerateVBMCPCode(FuncModel);
+    try if L <> nil then SaveListToFile(L, UnitName + '_tool_provider.vb', SavedPath); finally DisposeObjectAndNil(L); end;
+    L := GenerateVBMCPReadme(FuncModel);
+    try if L <> nil then SaveListToFile(L, UnitName + '_tool_provider_vbnet.md', SavedPath); finally DisposeObjectAndNil(L); end;
+
+    L := GenerateElixirMCPCode(FuncModel);
+    try if L <> nil then SaveListToFile(L, UnitName + '_tool_provider.exs', SavedPath); finally DisposeObjectAndNil(L); end;
+    L := GenerateElixirMCPReadme(FuncModel);
+    try if L <> nil then SaveListToFile(L, UnitName + '_tool_provider_elixir.md', SavedPath); finally DisposeObjectAndNil(L); end;
+
+    L := GenerateErlangMCPCode(FuncModel);
+    try if L <> nil then SaveListToFile(L, UnitName + '_tool_provider.erl', SavedPath); finally DisposeObjectAndNil(L); end;
+    L := GenerateErlangMCPReadme(FuncModel);
+    try if L <> nil then SaveListToFile(L, UnitName + '_tool_provider_erlang.md', SavedPath); finally DisposeObjectAndNil(L); end;
+
+    L := GenerateJuliaMCPCode(FuncModel);
+    try if L <> nil then SaveListToFile(L, UnitName + '_tool_provider.jl', SavedPath); finally DisposeObjectAndNil(L); end;
+    L := GenerateJuliaMCPReadme(FuncModel);
+    try if L <> nil then SaveListToFile(L, UnitName + '_tool_provider_julia.md', SavedPath); finally DisposeObjectAndNil(L); end;
+
+    L := GenerateRMCPCode(FuncModel);
+    try if L <> nil then SaveListToFile(L, UnitName + '_tool_provider.r', SavedPath); finally DisposeObjectAndNil(L); end;
+    L := GenerateRMCPReadme(FuncModel);
+    try if L <> nil then SaveListToFile(L, UnitName + '_tool_provider_r.md', SavedPath); finally DisposeObjectAndNil(L); end;
+
+    L := GenerateFortranMCPCode(FuncModel);
+    try if L <> nil then SaveListToFile(L, UnitName + '_tool_provider.f90', SavedPath); finally DisposeObjectAndNil(L); end;
+    L := GenerateFortranMCPReadme(FuncModel);
+    try if L <> nil then SaveListToFile(L, UnitName + '_tool_provider_fortran.md', SavedPath); finally DisposeObjectAndNil(L); end;
+
+    L := GenerateLean4MCPCode(FuncModel);
+    try if L <> nil then SaveListToFile(L, UnitName + '_tool_provider.lean', SavedPath); finally DisposeObjectAndNil(L); end;
+    L := GenerateLean4MCPReadme(FuncModel);
+    try if L <> nil then SaveListToFile(L, UnitName + '_tool_provider_lean4.md', SavedPath); finally DisposeObjectAndNil(L); end;
+
+    L := GenerateGleamMCPCode(FuncModel);
+    try if L <> nil then SaveListToFile(L, UnitName + '_tool_provider.gleam', SavedPath); finally DisposeObjectAndNil(L); end;
+    L := GenerateGleamMCPReadme(FuncModel);
+    try if L <> nil then SaveListToFile(L, UnitName + '_tool_provider_gleam.md', SavedPath); finally DisposeObjectAndNil(L); end;
+
+    L := GenerateMoonBitMCPCode(FuncModel);
+    try if L <> nil then SaveListToFile(L, UnitName + '_tool_provider.mbt', SavedPath); finally DisposeObjectAndNil(L); end;
+    L := GenerateMoonBitMCPReadme(FuncModel);
+    try if L <> nil then SaveListToFile(L, UnitName + '_tool_provider_moonbit.md', SavedPath); finally DisposeObjectAndNil(L); end;
+
+    L := GenerateVMCPCode(FuncModel);
+    try if L <> nil then SaveListToFile(L, UnitName + '_tool_provider.v', SavedPath); finally DisposeObjectAndNil(L); end;
+    L := GenerateVMCPReadme(FuncModel);
+    try if L <> nil then SaveListToFile(L, UnitName + '_tool_provider_v.md', SavedPath); finally DisposeObjectAndNil(L); end;
+
+    L := GenerateOdinMCPCode(FuncModel);
+    try if L <> nil then SaveListToFile(L, UnitName + '_tool_provider.odin', SavedPath); finally DisposeObjectAndNil(L); end;
+    L := GenerateOdinMCPReadme(FuncModel);
+    try if L <> nil then SaveListToFile(L, UnitName + '_tool_provider_odin.md', SavedPath); finally DisposeObjectAndNil(L); end;
 
     { -- 7. Switch to the final output page. ------------------------- }
     MainPageControl.ActivePage := FinalSourceTab;
