@@ -184,6 +184,7 @@ uses
   tcl_mcp_generator_tool,
   crystal_mcp_generator_tool,
   c3_mcp_generator_tool,
+  cangjie_mcp_generator_tool,
   odin_mcp_generator_tool;
 
 const
@@ -198,7 +199,7 @@ type
   TTargetLang = (tlPascal, tlPython, tlCpp, tlCSharp, tlRust, tlNodeJS, tlTypeScript,
     tlGo, tlJava, tlKotlin, tlRuby, tlDart, tlSwift, tlZig, tlNim, tlVBNet,
     tlElixir, tlErlang, tlJulia, tlR, tlFortran, tlLean4, tlGleam, tlMoonBit,
-    tlV, tlOdin, tlPerl, tlLuaJit, tlD, tlFSharp, tlScala, tlTcl, tlCrystal, tlC3, tlUnknown);
+    tlV, tlOdin, tlPerl, tlLuaJit, tlD, tlFSharp, tlScala, tlTcl, tlCrystal, tlC3, tlCangjie, tlUnknown);
 
 (* ------------------------------------------------------------------------ *)
 (* Console output hook                                                        *)
@@ -269,6 +270,7 @@ begin
   DoStatus('  .tcl                          Tcl MCP tool provider');
   DoStatus('  .cr                           Crystal MCP tool provider');
   DoStatus('  .c3                           C3 MCP tool provider');
+  DoStatus('  .cj                           Cangjie MCP tool provider');
   DoStatus('');
   DoStatus('C++ PAIRING');
   DoStatus('  When the target is C++, two files are written together: the');
@@ -393,6 +395,8 @@ begin
     Result := tlCrystal
   else if Ext = '.c3' then
     Result := tlC3
+  else if Ext = '.cj' then
+    Result := tlCangjie
   else
     Result := tlUnknown;
 end;
@@ -518,6 +522,7 @@ begin
     tlTcl:         Result := GenerateTclMCPCode(Model);
     tlCrystal:     Result := GenerateCrystalMCPCode(Model);
     tlC3:          Result := GenerateC3MCPCode(Model);
+    tlCangjie:     Result := GenerateCangjieMCPCode(Model);
   end;
 end;
 
@@ -559,6 +564,7 @@ begin
     tlTcl:         Result := GenerateTclMCPReadme(Model);
     tlCrystal:     Result := GenerateCrystalMCPReadme(Model);
     tlC3:          Result := GenerateC3MCPReadme(Model);
+    tlCangjie:     Result := GenerateCangjieMCPReadme(Model);
   end;
 end;
 
@@ -591,7 +597,7 @@ begin
   if TgtLang = tlUnknown then
   begin
     DoStatus('Error: cannot detect the target language from "%s".', [OutputFile]);
-    DoStatus('Supported output extensions: .pas .pp .p .py .hpp .hh .h .cpp .cc .cxx .c .cs .rs .js .mjs .ts .go .java .kt .rb .dart .swift .zig .nim .vb .exs .ex .erl .jl .r .f90 .lean .gleam .mbt .v .odin .pl .lua .d .fs .scala .tcl .cr .c3');
+    DoStatus('Supported output extensions: .pas .pp .p .py .hpp .hh .h .cpp .cc .cxx .c .cs .rs .js .mjs .ts .go .java .kt .rb .dart .swift .zig .nim .vb .exs .ex .erl .jl .r .f90 .lean .gleam .mbt .v .odin .pl .lua .d .fs .scala .tcl .cr .c3 .cj');
     Exit(EXIT_BAD_ARGS);
   end;
 
