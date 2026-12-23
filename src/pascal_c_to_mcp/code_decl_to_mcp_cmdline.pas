@@ -183,6 +183,7 @@ uses
   scala_mcp_generator_tool,
   tcl_mcp_generator_tool,
   crystal_mcp_generator_tool,
+  c3_mcp_generator_tool,
   odin_mcp_generator_tool;
 
 const
@@ -197,7 +198,7 @@ type
   TTargetLang = (tlPascal, tlPython, tlCpp, tlCSharp, tlRust, tlNodeJS, tlTypeScript,
     tlGo, tlJava, tlKotlin, tlRuby, tlDart, tlSwift, tlZig, tlNim, tlVBNet,
     tlElixir, tlErlang, tlJulia, tlR, tlFortran, tlLean4, tlGleam, tlMoonBit,
-    tlV, tlOdin, tlPerl, tlLuaJit, tlD, tlFSharp, tlScala, tlTcl, tlCrystal, tlUnknown);
+    tlV, tlOdin, tlPerl, tlLuaJit, tlD, tlFSharp, tlScala, tlTcl, tlCrystal, tlC3, tlUnknown);
 
 (* ------------------------------------------------------------------------ *)
 (* Console output hook                                                        *)
@@ -267,6 +268,7 @@ begin
   DoStatus('  .scala                        Scala MCP tool provider');
   DoStatus('  .tcl                          Tcl MCP tool provider');
   DoStatus('  .cr                           Crystal MCP tool provider');
+  DoStatus('  .c3                           C3 MCP tool provider');
   DoStatus('');
   DoStatus('C++ PAIRING');
   DoStatus('  When the target is C++, two files are written together: the');
@@ -389,6 +391,8 @@ begin
     Result := tlTcl
   else if Ext = '.cr' then
     Result := tlCrystal
+  else if Ext = '.c3' then
+    Result := tlC3
   else
     Result := tlUnknown;
 end;
@@ -513,6 +517,7 @@ begin
     tlScala:       Result := GenerateScalaMCPCode(Model);
     tlTcl:         Result := GenerateTclMCPCode(Model);
     tlCrystal:     Result := GenerateCrystalMCPCode(Model);
+    tlC3:          Result := GenerateC3MCPCode(Model);
   end;
 end;
 
@@ -553,6 +558,7 @@ begin
     tlScala:       Result := GenerateScalaMCPReadme(Model);
     tlTcl:         Result := GenerateTclMCPReadme(Model);
     tlCrystal:     Result := GenerateCrystalMCPReadme(Model);
+    tlC3:          Result := GenerateC3MCPReadme(Model);
   end;
 end;
 
@@ -585,7 +591,7 @@ begin
   if TgtLang = tlUnknown then
   begin
     DoStatus('Error: cannot detect the target language from "%s".', [OutputFile]);
-    DoStatus('Supported output extensions: .pas .pp .p .py .hpp .hh .h .cpp .cc .cxx .c .cs .rs .js .mjs .ts .go .java .kt .rb .dart .swift .zig .nim .vb .exs .ex .erl .jl .r .f90 .lean .gleam .mbt .v .odin .pl .lua .d .fs .scala .tcl .cr');
+    DoStatus('Supported output extensions: .pas .pp .p .py .hpp .hh .h .cpp .cc .cxx .c .cs .rs .js .mjs .ts .go .java .kt .rb .dart .swift .zig .nim .vb .exs .ex .erl .jl .r .f90 .lean .gleam .mbt .v .odin .pl .lua .d .fs .scala .tcl .cr .c3');
     Exit(EXIT_BAD_ARGS);
   end;
 

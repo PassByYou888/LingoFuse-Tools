@@ -58,7 +58,7 @@ uses
   ruby_mcp_generator_tool, dart_mcp_generator_tool, swift_mcp_generator_tool, zig_mcp_generator_tool,
   nim_mcp_generator_tool, vb_mcp_generator_tool, elixir_mcp_generator_tool, erlang_mcp_generator_tool,
   julia_mcp_generator_tool, r_mcp_generator_tool, fortran_mcp_generator_tool, lean4_mcp_generator_tool,
-  gleam_mcp_generator_tool, moonbit_mcp_generator_tool, v_mcp_generator_tool, odin_mcp_generator_tool, perl_mcp_generator_tool, luajit_mcp_generator_tool, d_mcp_generator_tool, fsharp_mcp_generator_tool, scala_mcp_generator_tool, tcl_mcp_generator_tool, crystal_mcp_generator_tool,
+  gleam_mcp_generator_tool, moonbit_mcp_generator_tool, v_mcp_generator_tool, odin_mcp_generator_tool, perl_mcp_generator_tool, luajit_mcp_generator_tool, d_mcp_generator_tool, fsharp_mcp_generator_tool, scala_mcp_generator_tool, tcl_mcp_generator_tool, crystal_mcp_generator_tool, c3_mcp_generator_tool,
   Z.Pascal_Func_Model, Z.Pascal_Func_Tool;
 
 type
@@ -972,6 +972,11 @@ begin
     try if L <> nil then SaveListToFile(L, UnitName + '_tool_provider.cr', SavedPath); finally DisposeObjectAndNil(L); end;
     L := GenerateCrystalMCPReadme(FuncModel);
     try if L <> nil then SaveListToFile(L, UnitName + '_tool_provider_crystal.md', SavedPath); finally DisposeObjectAndNil(L); end;
+
+    L := GenerateC3MCPCode(FuncModel);
+    try if L <> nil then SaveListToFile(L, UnitName + '_tool_provider.c3', SavedPath); finally DisposeObjectAndNil(L); end;
+    L := GenerateC3MCPReadme(FuncModel);
+    try if L <> nil then SaveListToFile(L, UnitName + '_tool_provider_c3.md', SavedPath); finally DisposeObjectAndNil(L); end;
 
     L := GenerateJuliaMCPCode(FuncModel);
     try if L <> nil then SaveListToFile(L, UnitName + '_tool_provider.jl', SavedPath); finally DisposeObjectAndNil(L); end;
