@@ -264,7 +264,8 @@
         <Filename Value="moonbit_abi_test_setup_generator_tool.pas"/>
         <IsPartOfProject Value="True"/>
       </Unit>
-    </Units>
+      <Unit><Filename Value="scala_abi_generator_tool.pas"/></Unit>
+  </Units>
   </ProjectOptions>
   <CompilerOptions>
     <Version Value="11"/>
