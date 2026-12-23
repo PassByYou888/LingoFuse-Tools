@@ -265,6 +265,7 @@
         <IsPartOfProject Value="True"/>
       </Unit>
       <Unit><Filename Value="scala_abi_generator_tool.pas"/></Unit>
+    <Unit><Filename Value="tcl_abi_generator_tool.pas"/></Unit>
   </Units>
   </ProjectOptions>
   <CompilerOptions>
