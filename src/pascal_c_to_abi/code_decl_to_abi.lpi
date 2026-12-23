@@ -80,7 +80,23 @@
         <Filename Value="code_decl_to_abi_mcp_api_tool_provider_unit.pas"/>
         <IsPartOfProject Value="True"/>
       </Unit>
+            <Unit>
+        <Filename Value="luajit_abi_service_generator_tool.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
       <Unit>
+        <Filename Value="luajit_abi_call_generator_tool.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="luajit_abi_test_generator_tool.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="luajit_abi_test_setup_generator_tool.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+<Unit>
         <Filename Value="nim_abi_service_generator_tool.pas"/>
         <IsPartOfProject Value="True"/>
       </Unit>
