@@ -96,6 +96,7 @@ uses
   d_abi_call_generator_tool,
   d_abi_test_generator_tool,
   d_abi_test_setup_generator_tool,
+  perl_abi_generator_tool,
   kotlin_abi_service_generator_tool,
   kotlin_abi_call_generator_tool,
   kotlin_abi_test_generator_tool,
