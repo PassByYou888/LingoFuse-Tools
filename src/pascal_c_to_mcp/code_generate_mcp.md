@@ -1,5 +1,11 @@
 # code_decl_to_mcp User Manual (V8.0)
 
+> **Status update (2026-12-23): 26-language MCP coverage**
+>
+> `code_decl_to_mcp` now generates MCP tool providers for all **26 LingoFuse native binding languages**: Pascal, Python, C++, C#, Rust, Node.js, TypeScript, Go, Java, Kotlin, Ruby, Dart, Swift, Zig, Nim, Visual Basic (.NET), Elixir, Erlang, Julia, R, Fortran, Lean 4, Gleam, MoonBit, V, and Odin. The original four generators (Pascal / Python / C++ / C#) are unchanged; the 22 new generators share `mcp_generator_common_tool.pas` for filtering, API naming, descriptions, JSON Schema, escaping, and README scaffolding. The GUI `GenerateAllArtifacts` path and the CLI both dispatch all 26 target languages by output extension (`.rs`, `.js`/`.mjs`, `.ts`, `.go`, `.java`, `.kt`, `.rb`, `.dart`, `.swift`, `.zig`, `.nim`, `.vb`, `.exs`/`.ex`, `.erl`, `.jl`, `.r`, `.f90`, `.lean`, `.gleam`, `.mbt`, `.v`, `.odin` in addition to `.pas`, `.py`, `.hpp`/`.cpp`, `.cs`). All new generators set `Wait_Connection_ReadyOk=True` so a provider registers its tools only after the Beacon connection is ready.
+>
+> Chapters below that describe “four languages” or four-language examples are the original reference material for Pascal / Python / C++ / C#; their wire-level rules still apply to every generated provider. Verification scope for the 22 new languages: all emitted providers passed language-specific syntax/type/compile checks; Julia and R are syntax-parse level only. Local LM Studio end-to-end tool calling was verified with a generated Node.js `calculator` provider (`Add(5, 7)` → `{"result":12}`).
+>
 > **Version**: V8.0 (AI-friendly edition)
 > **Last updated**: 2026-09-24
 > **Applies to**: `code_decl_to_mcp.exe` (LingoFuse-pasAgent toolchain)

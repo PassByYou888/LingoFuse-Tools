@@ -124,7 +124,49 @@ LingoFuse-Tools 做的事只有一件：**把“接口”从“维护物”变�
 
 **C#**：生成器：`csharp_mcp_generator_tool`。
 
-**MCP 线当前交付 4 种语言。** 另有 `cmake_for_cpp_mcp_generator_tool` 为 C++ 侧生成 CMake 构建脚本。
+**Rust**：生成器：`rust_mcp_generator_tool`。
+
+**Node.js / TypeScript**：生成器：`js_mcp_generator_tool`（`.js` / `.mjs` / `.ts`）。
+
+**Go**：生成器：`go_mcp_generator_tool`。
+
+**Java / Kotlin**：生成器：`jvm_mcp_generator_tool`（`.java` / `.kt`）。
+
+**Ruby**：生成器：`ruby_mcp_generator_tool`。
+
+**Dart**：生成器：`dart_mcp_generator_tool`。
+
+**Swift**：生成器：`swift_mcp_generator_tool`。
+
+**Zig**：生成器：`zig_mcp_generator_tool`。
+
+**Nim**：生成器：`nim_mcp_generator_tool`。
+
+**Visual Basic (.NET)**：生成器：`vb_mcp_generator_tool`。
+
+**Elixir**：生成器：`elixir_mcp_generator_tool`。
+
+**Erlang**：生成器：`erlang_mcp_generator_tool`。
+
+**Julia**：生成器：`julia_mcp_generator_tool`。
+
+**R**：生成器：`r_mcp_generator_tool`。
+
+**Fortran**：生成器：`fortran_mcp_generator_tool`。
+
+**Lean 4**：生成器：`lean4_mcp_generator_tool`。
+
+**Gleam**：生成器：`gleam_mcp_generator_tool`。
+
+**MoonBit**：生成器：`moonbit_mcp_generator_tool`。
+
+**V**：生成器：`v_mcp_generator_tool`。
+
+**Odin**：生成器：`odin_mcp_generator_tool`。
+
+**MCP 线当前覆盖 26 种目标语言**，与 ABI / JSON ABI 的 26 种 LingoFuse 原生绑定语言一致；22 种新增生成器共享 `mcp_generator_common_tool.pas` 的工具过滤、命名、描述、JSON Schema 与 README 骨架，并统一设置 `Wait_Connection_ReadyOk=True` 等待 Beacon 连接就绪后再注册工具。CLI 与 GUI 均已支持全部 26 种目标语言扩展名；原有 Pascal / Python / C++ / C# 四个生成器保持原样（另有 `cmake_for_cpp_mcp_generator_tool` 为 C++ 侧生成 CMake 构建脚本）。
+
+**验证口径**：22 种新增语言的生成产物均通过各自语法/类型/编译检查；因工具链与绑定 API 差异，Julia 与 R 目前只做到语法解析级验证，其余语言支持编译级验证（不代表全部语言已完成运行期联调）。LM Studio 本地端到端链路已用 Node.js 生成的 `calculator` provider 实测：模型收到 “5 + 7” 后经 MCP 网关调用 `Add(5, 7)`，返回 `12`。
 
 ### 汇总
 
@@ -132,7 +174,7 @@ LingoFuse-Tools 做的事只有一件：**把“接口”从“维护物”变�
 
 **`code_decl_to_json_abi`**：Service 语言数：26；Call 语言数：29；合计涉及语言数：**29**（不含 `bridge` 辅助注册项）。
 
-**`code_decl_to_mcp`**：Service 语言数：4；Call 语言数：4；合计涉及语言数：**4**。
+**`code_decl_to_mcp`**：Service 语言数：26；Call 语言数：26；合计涉及语言数：**26**。
 
 **三线去重合计**：Service 语言数：26；Call 语言数：29；合计涉及语言数：**29**。
 
@@ -176,7 +218,7 @@ gRPC 的 `.proto` 是**接口定义**，生成的是**桩**。LingoFuse-Tools �
 
 **CLI**：具体形态：文件到文件，无 UI，退出码语义明确（0 成功 / 1 参数错 / 2 解析失败 / 3 生成失败 / 4 I/O 错）。
 
-**MCP**：具体形态：GUI 启动后自动注册为 MCP tool provider。`code_decl_to_abi` 暴露 31 个工具，`code_decl_to_json_abi` 3 个，`code_decl_to_mcp` 11 个——数量不同是因为工作流粒度不同，不是能力差异。
+**MCP**：具体形态：GUI 启动后自动注册为 MCP tool provider。`code_decl_to_abi` 暴露 31 个工具，`code_decl_to_json_abi` 3 个，`code_decl_to_mcp` 3 个（`CodeDeclToMcp_GenerateAll`、`CodeDeclToMcp_ListTargets`、`CodeDeclToMcp_GetTarget`）——数量不同是因为工作流粒度不同，不是能力差异。
 
 **程序化接口**：具体形态：每个生成器都是独立的 Pascal 单元，导出 `GenerateXxxCode(Model)` 函数。你可以绕过所有前端，直接在自己的 Pascal 程序里调用。
 
@@ -206,9 +248,9 @@ code_decl_to_abi calculator.pas
 code_decl_to_json_abi ComplexTestUnit.h
 # 产物包含：calculator_service.hpp + bridge 配置 + HTML 测试页
 
-# Pascal → MCP tool provider（4 种语言之一）
-code_decl_to_mcp calculator.pas
-# 产物包含：calculator_provider.pas（tool schema + handler）
+# Pascal → MCP tool provider（26 种目标语言之一，按输出文件扩展名选择）
+code_decl_to_mcp calculator.pas calculator_provider.rs
+# 产物包含：<基名> provider（tool schema + handler）+ `<基名>_readme.md`
 ```
 
 **MCP**：GUI 启动后，工具自动向 `agent_main_app` beacon 注册。以 `code_decl_to_mcp` 为例，Agent 只需要三步：`SetSourceCode` → `ConvertToXxxMCP` → `GetLastXxxCode/Readme`。没有 GUI 交互，没有 CLI 调用，和调用任何其他 MCP tool 没有区别。
@@ -239,7 +281,7 @@ code_decl_to_mcp calculator.pas
 - `src/pascal_c_to_json_abi/http_bridge_setup_generator_tool.pas` — bridge 启动脚本
 - `src/pascal_c_to_json_abi/http_*_abi_*generator_tool.pas` — 29 种语言的生成器（含桥接辅助单元）
 - `src/pascal_c_to_mcp` — code_decl_to_mcp（MCP）
-- `src/pascal_c_to_mcp/*_mcp_generator_tool.pas` — 4 种语言的生成器
+- `src/pascal_c_to_mcp/*_mcp_generator_tool.pas` — 26 种语言的生成器（含共享公共层 `mcp_generator_common_tool.pas`）
 - `src/pascal_c_to_mcp/MCP_API_Contract.md`
 - `src/common` — 共享底层（lingofuse_import / helper）
 - `src/zCore` — Z 框架子模块

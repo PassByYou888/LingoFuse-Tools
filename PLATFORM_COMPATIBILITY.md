@@ -7,7 +7,7 @@
 ## 1. 规范摘要
 
 - 项目定位：跨语言接口代码生成器（ABI / JSON ABI / MCP 三条工具线）
-- 实现语言：Object Pascal 与脚本化生成器工具；产物覆盖 29 种目标语言（ABI 26 种原生 FFI 目标，JSON ABI 29 种 HTTP/JSON 目标，另有 MCP 4 种目标）
+- 实现语言：Object Pascal 与脚本化生成器工具；产物覆盖 26 种 LingoFuse 原生绑定语言（ABI 26 种原生 FFI 目标，JSON ABI 额外含 JS/PHP/Delphi 仅 Call 共 29 种 HTTP/JSON 目标，MCP 26 种目标）
 - 已验证平台与编译器：见第 3 节（只列仓库有记录者）。
 - 源码设计或可移植目标：2 条，见第 4 节。
 - 明确不支持或未实测：1 条，见第 4 节。
@@ -34,7 +34,7 @@
 
 未验证或明确不支持：
 
-- MCP 线只覆盖 Pascal、Python、C++、C# 4 种语言；其他目标语言使用 ABI 或 JSON ABI 生成器。
+- MCP 线覆盖 26 种 LingoFuse 原生绑定语言，与 ABI / JSON ABI 的 26 种原生目标一致；其中新增 22 种 MCP 生成器已通过语法/类型/编译检查（Julia、R 仅语法解析），运行期端到端仅在 Node.js 生成 provider 上完成 LM Studio 实测。
 - ABI 线不覆盖 JavaScript（浏览器）、PHP、Delphi；这三种语言目前只在 JSON ABI 线提供 Call 侧生成。
 
 ## 5. 编译器、语言模式与构建链

@@ -124,7 +124,49 @@ All three tables below **rely solely on the generator files in the repository's 
 
 **C#**: Generator: `csharp_mcp_generator_tool`.
 
-**The MCP line currently delivers 4 languages.** There is also `cmake_for_cpp_mcp_generator_tool`, which generates the CMake build script for the C++ side.
+**Rust**: Generator: `rust_mcp_generator_tool`.
+
+**Node.js / TypeScript**: Generator: `js_mcp_generator_tool` (`.js` / `.mjs` / `.ts`).
+
+**Go**: Generator: `go_mcp_generator_tool`.
+
+**Java / Kotlin**: Generator: `jvm_mcp_generator_tool` (`.java` / `.kt`).
+
+**Ruby**: Generator: `ruby_mcp_generator_tool`.
+
+**Dart**: Generator: `dart_mcp_generator_tool`.
+
+**Swift**: Generator: `swift_mcp_generator_tool`.
+
+**Zig**: Generator: `zig_mcp_generator_tool`.
+
+**Nim**: Generator: `nim_mcp_generator_tool`.
+
+**Visual Basic (.NET)**: Generator: `vb_mcp_generator_tool`.
+
+**Elixir**: Generator: `elixir_mcp_generator_tool`.
+
+**Erlang**: Generator: `erlang_mcp_generator_tool`.
+
+**Julia**: Generator: `julia_mcp_generator_tool`.
+
+**R**: Generator: `r_mcp_generator_tool`.
+
+**Fortran**: Generator: `fortran_mcp_generator_tool`.
+
+**Lean 4**: Generator: `lean4_mcp_generator_tool`.
+
+**Gleam**: Generator: `gleam_mcp_generator_tool`.
+
+**MoonBit**: Generator: `moonbit_mcp_generator_tool`.
+
+**V**: Generator: `v_mcp_generator_tool`.
+
+**Odin**: Generator: `odin_mcp_generator_tool`.
+
+**The MCP line now covers 26 target languages**, aligned with the 26 native LingoFuse binding languages of the ABI and JSON ABI lines. The 22 new generators share `mcp_generator_common_tool.pas` for function filtering, naming, descriptions, JSON Schema, and README scaffolding, and all set `Wait_Connection_ReadyOk=True` so tools register only after the Beacon connection is ready. Both CLI and GUI support all 26 target extensions; the original four Pascal / Python / C++ / C# generators are unchanged, and `cmake_for_cpp_mcp_generator_tool` still emits the C++ CMake build script.
+
+**Verification scope**: all 22 new outputs pass their language-specific syntax, type, or compile checks. Julia and R are currently verified at syntax-parse level only; the other new languages have compile-level checks (this does not mean every language has completed runtime integration). The local LM Studio end-to-end chain was verified with a generated Node.js `calculator` provider: the model received "5 + 7", called `Add(5, 7)` through the MCP gateway, and returned `12`.
 
 ### Summary
 
@@ -132,7 +174,7 @@ All three tables below **rely solely on the generator files in the repository's 
 
 **`code_decl_to_json_abi`**: Service languages: 26; Call languages: 29; Total languages involved: **29** (excluding the `bridge` helper registration).
 
-**`code_decl_to_mcp`**: Service languages: 4; Call languages: 4; Total languages involved: **4**.
+**`code_decl_to_mcp`**: Service languages: 26; Call languages: 26; Total languages involved: **26**.
 
 **Total across the three lines (deduplicated)**: Service languages: 26; Call languages: 29; Total languages involved: **29**.
 
@@ -176,7 +218,7 @@ All three tools share the same front-end shapes. There is no split of "this tool
 
 **CLI**: Concrete form: File to file, no UI, with clear exit-code semantics (0 success / 1 bad arguments / 2 parse failure / 3 generation failure / 4 I/O error).
 
-**MCP**: Concrete form: After the GUI starts, it automatically registers as an MCP tool provider. `code_decl_to_abi` exposes 31 tools, `code_decl_to_json_abi` 3, and `code_decl_to_mcp` 11 — the counts differ because workflow granularity differs, not because capability differs.
+**MCP**: Concrete form: After the GUI starts, it automatically registers as an MCP tool provider. `code_decl_to_abi` exposes 31 tools, `code_decl_to_json_abi` 3, and `code_decl_to_mcp` 3 (`CodeDeclToMcp_GenerateAll`, `CodeDeclToMcp_ListTargets`, `CodeDeclToMcp_GetTarget`) — the counts differ because workflow granularity differs, not because capability differs.
 
 **Programmatic interface**: Concrete form: Every generator is an independent Pascal unit exporting a `GenerateXxxCode(Model)` function. You can bypass all front ends and call it directly from your own Pascal program.
 
@@ -206,9 +248,9 @@ code_decl_to_abi calculator.pas
 code_decl_to_json_abi ComplexTestUnit.h
 # Products include: calculator_service.hpp + bridge configuration + HTML test page
 
-# Pascal -> MCP tool provider (one of 4 languages)
-code_decl_to_mcp calculator.pas
-# Products include: calculator_provider.pas (tool schema + handler)
+# Pascal -> MCP tool provider (one of 26 target languages, selected by output extension)
+code_decl_to_mcp calculator.pas calculator_provider.rs
+# Products include: <base> provider (tool schema + handler) + `<base>_readme.md`
 ```
 
 **MCP**: after the GUI starts, the tool automatically registers with the `agent_main_app` beacon. Taking `code_decl_to_mcp` as an example, an Agent needs only three steps: `SetSourceCode` → `ConvertToXxxMCP` → `GetLastXxxCode/Readme`. No GUI interaction, no CLI invocation — no different from calling any other MCP tool.
@@ -239,7 +281,7 @@ Every tool ships with a knowledge base whose content is not "a tutorial written 
 - `src/pascal_c_to_json_abi/http_bridge_setup_generator_tool.pas` — <- bridge startup script
 - `src/pascal_c_to_json_abi/http_*_abi_*generator_tool.pas` — <- generators for 29 languages (plus bridge helper unit)
 - `src/pascal_c_to_mcp` — <- code_decl_to_mcp (MCP)
-- `src/pascal_c_to_mcp/*_mcp_generator_tool.pas` — <- generators for 4 languages
+- `src/pascal_c_to_mcp/*_mcp_generator_tool.pas` — <- generators for 26 languages (plus shared `mcp_generator_common_tool.pas`)
 - `src/pascal_c_to_mcp/MCP_API_Contract.md`
 - `src/common` — <- shared foundation (lingofuse_import / helper)
 - `src/zCore` — <- Z framework submodule
