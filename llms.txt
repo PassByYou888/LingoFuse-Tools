@@ -33,7 +33,7 @@ LingoFuse-Tools turns the interface from a **maintenance burden** into a **gener
 | One end is a browser, an external HTTP client, or a language with no LingoFuse binding | `code_decl_to_json_abi` |
 | The function should become an MCP tool an AI agent can discover | `code_decl_to_mcp` |
 
-**Language coverage (deduplicated):** 29 target languages. `code_decl_to_abi` covers 26 with both Service and Call. `code_decl_to_json_abi` covers 29 with both Service and Call, **except** JavaScript (browser), PHP, and Delphi which are **Call-only**; the JSON tool also registers `bridge` as a helper ID, so `--list-languages` reports 30 IDs. `code_decl_to_mcp` covers 4 (Pascal, Python, C++, C#).
+**Language coverage (deduplicated):** 29 target languages. `code_decl_to_abi` covers 26 with both Service and Call. `code_decl_to_json_abi` covers 29 with both Service and Call, **except** JavaScript (browser), PHP, and Delphi which are **Call-only**; the JSON tool also registers `bridge` as a helper ID, so `--list-languages` reports 30 IDs. `code_decl_to_mcp` covers all 26 LingoFuse native binding languages (Pascal, Python, C++, C#, Rust, Node.js, TypeScript, Go, Java, Kotlin, Ruby, Dart, Swift, Zig, Nim, VB.NET, Elixir, Erlang, Julia, R, Fortran, Lean 4, Gleam, MoonBit, V, Odin).
 
 **Delphi, PHP, and JavaScript (browser) appear only in the JSON line, and only on the Call side.** They have no Service generation and no ABI/MCP generator.
 
@@ -105,9 +105,9 @@ A: `TPascal_Func_Model` (the LV1 intermediate model). Every generator — for ev
 |------|-----------|-------|
 | `code_decl_to_abi` | 31 | Per-language Convert + Read, plus pipeline-level tools |
 | `code_decl_to_json_abi` | 3 | `Generate` / `ListFiles` / `GetFile` — deliberate minimal surface |
-| `code_decl_to_mcp` | 11 | `SetSourceCode` / `ConvertToXxxMCP` / `GetLastXxxCode` / `Readme` etc. |
+| `code_decl_to_mcp` | 3 | `CodeDeclToMcp_GenerateAll` / `CodeDeclToMcp_ListTargets` / `CodeDeclToMcp_GetTarget` |
 
-**Three-step MCP workflow** (for `code_decl_to_mcp`): `SetSourceCode` → `ConvertToXxxMCP` → `GetLastXxxCode` / `Readme`. No GUI interaction, no CLI invocation, indistinguishable from calling any other MCP tool.
+**MCP workflow** (for `code_decl_to_mcp`): `CodeDeclToMcp_ListTargets` → `CodeDeclToMcp_GenerateAll(Source, Language)` → `CodeDeclToMcp_GetTarget(FileName)`. No GUI interaction, no CLI invocation, indistinguishable from calling any other MCP tool.
 
 ### Q: What types are supported?
 
@@ -299,11 +299,32 @@ code_decl_to_json_abi_USER_GUIDE.md      # End-to-end user guide
 code_decl_to_mcp.lpr             # Main program
 code_decl_to_mcp_cmdline.pas     # CLI frontend
 code_decl_to_mcp_frm.pas / .lfm  # GUI frontend
-code_decl_to_mcp_api_tool_provider_unit.pas  # 11 MCP tools
+code_decl_to_mcp_api_tool_provider_unit.pas  # 3 MCP tools
 pas_mcp_generator_tool.pas       # Pascal MCP generator
 py_mcp_generator_tool.pas        # Python MCP generator
 cpp_mcp_generator_tool.pas       # C++ MCP generator
-csharp_mcp_generator_tool.pas    # C# MCP generator (delivered, not integrated)
+csharp_mcp_generator_tool.pas    # C# MCP generator
+mcp_generator_common_tool.pas    # shared filtering/naming/schema/README layer for the 22 new generators
+rust_mcp_generator_tool.pas      # Rust
+js_mcp_generator_tool.pas        # Node.js and TypeScript
+go_mcp_generator_tool.pas        # Go
+jvm_mcp_generator_tool.pas       # Java and Kotlin
+ruby_mcp_generator_tool.pas      # Ruby
+dart_mcp_generator_tool.pas      # Dart
+swift_mcp_generator_tool.pas     # Swift
+zig_mcp_generator_tool.pas       # Zig
+nim_mcp_generator_tool.pas       # Nim
+vb_mcp_generator_tool.pas        # Visual Basic (.NET)
+elixir_mcp_generator_tool.pas    # Elixir
+erlang_mcp_generator_tool.pas    # Erlang
+julia_mcp_generator_tool.pas     # Julia
+r_mcp_generator_tool.pas         # R
+fortran_mcp_generator_tool.pas   # Fortran
+lean4_mcp_generator_tool.pas     # Lean 4
+gleam_mcp_generator_tool.pas     # Gleam
+moonbit_mcp_generator_tool.pas   # MoonBit
+v_mcp_generator_tool.pas         # V
+odin_mcp_generator_tool.pas      # Odin
 cmake_for_cpp_mcp_generator_tool.pas  # CMake + C++ test generator
 pascal_code_mcp_rule.md          # Pascal declaration rule for MCP
 C_code_mcp_rule.md               # C declaration rule for MCP
@@ -347,7 +368,7 @@ Submodule providing `Z.Core`, `Z.Json`, `Z.Pascal_Func_Model`, `Z.Pascal_Func_To
 - **Target languages (deduplicated)**: **29**
   - `code_decl_to_abi`: 26 (Service + Call)
   - `code_decl_to_json_abi`: 29 target languages (Service + Call, except JS/PHP/Delphi Call-only); 30 registered IDs including the `bridge` helper
-  - `code_decl_to_mcp`: 4 (Pascal, Python, C++, C#)
+  - `code_decl_to_mcp`: 26 (Pascal, Python, C++, C#, Rust, Node.js, TypeScript, Go, Java, Kotlin, Ruby, Dart, Swift, Zig, Nim, VB.NET, Elixir, Erlang, Julia, R, Fortran, Lean 4, Gleam, MoonBit, V, Odin)
 - **Roadmap**: further target programming languages via the mechanical extension process (no architectural ceiling)
 
 ---

@@ -1,5 +1,17 @@
 # code_decl_to_mcp Developer Knowledge Base (v8.0 — Maintainer Edition)
 
+> **Status update (2026-12-23): 26-language generator set**
+>
+> The project has been extended from 4 to **26 target languages**. The original `pas_`, `py_`, `cpp_`, `csharp_mcp_generator_tool.pas` generators are unchanged. The 22 new generators are:
+>
+> `rust_mcp_generator_tool.pas`, `js_mcp_generator_tool.pas` (Node.js + TypeScript), `go_mcp_generator_tool.pas`, `jvm_mcp_generator_tool.pas` (Java + Kotlin), `ruby_mcp_generator_tool.pas`, `dart_mcp_generator_tool.pas`, `swift_mcp_generator_tool.pas`, `zig_mcp_generator_tool.pas`, `nim_mcp_generator_tool.pas`, `vb_mcp_generator_tool.pas`, `elixir_mcp_generator_tool.pas`, `erlang_mcp_generator_tool.pas`, `julia_mcp_generator_tool.pas`, `r_mcp_generator_tool.pas`, `fortran_mcp_generator_tool.pas`, `lean4_mcp_generator_tool.pas`, `gleam_mcp_generator_tool.pas`, `moonbit_mcp_generator_tool.pas`, `v_mcp_generator_tool.pas`, `odin_mcp_generator_tool.pas`.
+>
+> Shared logic is in `mcp_generator_common_tool.pas` (supported-function filtering, API name deduplication, description/JSON Schema/payload emission, escaping, common README structure). `code_decl_to_mcp.lpr` / `.lpi`, `code_decl_to_mcp_frm.pas` (`GenerateAllArtifacts`), and `code_decl_to_mcp_cmdline.pas` (`TTargetLang`, extension detection, help, dispatch) were updated for all 26 targets. The self-hosted MCP API still exposes 3 tools: `CodeDeclToMcp_GenerateAll`, `CodeDeclToMcp_ListTargets`, `CodeDeclToMcp_GetTarget`.
+>
+> All 22 new generators emit `Wait_Connection_ReadyOk=True` before connecting to `ipc:agent`, so tool registration waits for a ready Beacon connection; without this, providers could call `register_agent` before mesh routing was ready and log `"agent_main_app" no connection` / `registered 0/N`. Known new-generator pitfalls: Rust callback loop must `SetLength(VarNames, Length(F.Params))` per function (reusing a stale dynamic array causes heap corruption under mimalloc/optimized builds); Lean 4 must avoid non-ASCII `←` in generated source under FPC CP936 string literals, must not use nonexistent `JsonNumber.toInt?`/`toFloat?`, and should build the result JSON by string concatenation rather than `s!"..."` escaping; Node.js resolution requires copying the LingoFuse `js` binding directory into the project's `node_modules\lingofuse-js` rather than using a directory junction.
+>
+> Verification scope: the 22 new language outputs were generated from `ComplexTestUnit/source.pas` (21 APIs) and passed language-specific syntax/type/compile checks; Julia and R only syntax parsing; Java required Jackson 2.17.2 jars, Kotlin `kotlinc`, Lean 4 binding `.olean`, etc. Local LM Studio end-to-end was verified with a Node.js `calculator` provider through Beacon → MCP stdio gateway → LTB (`llm_proxy_tool.exe`) → LM Studio `qwen3-4b-instruct-2507`, yielding `Add(5,7) = 12`.
+>
 > **Document version**: v8.0 (Developer-First Edition)
 > **Goal**: Enable AI assistants and human engineers to **modify, upgrade, and maintain** the `code_decl_to_mcp` project **without reading the source code**.
 > **Promise**: Every conclusion in this document has been verified line-by-line against the source.
