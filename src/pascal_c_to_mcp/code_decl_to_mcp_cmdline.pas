@@ -176,6 +176,7 @@ uses
   gleam_mcp_generator_tool,
   moonbit_mcp_generator_tool,
   v_mcp_generator_tool,
+  perl_mcp_generator_tool,
   odin_mcp_generator_tool;
 
 const
@@ -190,7 +191,7 @@ type
   TTargetLang = (tlPascal, tlPython, tlCpp, tlCSharp, tlRust, tlNodeJS, tlTypeScript,
     tlGo, tlJava, tlKotlin, tlRuby, tlDart, tlSwift, tlZig, tlNim, tlVBNet,
     tlElixir, tlErlang, tlJulia, tlR, tlFortran, tlLean4, tlGleam, tlMoonBit,
-    tlV, tlOdin, tlUnknown);
+    tlV, tlOdin, tlPerl, tlUnknown);
 
 (* ------------------------------------------------------------------------ *)
 (* Console output hook                                                        *)
@@ -253,6 +254,7 @@ begin
   DoStatus('  .mbt                          MoonBit MCP tool provider');
   DoStatus('  .v                            V MCP tool provider');
   DoStatus('  .odin                         Odin MCP tool provider');
+  DoStatus('  .pl                           Perl MCP tool provider');
   DoStatus('');
   DoStatus('C++ PAIRING');
   DoStatus('  When the target is C++, two files are written together: the');
@@ -361,6 +363,8 @@ begin
     Result := tlV
   else if Ext = '.odin' then
     Result := tlOdin
+  else if Ext = '.pl' then
+    Result := tlPerl
   else
     Result := tlUnknown;
 end;
@@ -478,6 +482,7 @@ begin
     tlMoonBit:     Result := GenerateMoonBitMCPCode(Model);
     tlV:           Result := GenerateVMCPCode(Model);
     tlOdin:        Result := GenerateOdinMCPCode(Model);
+    tlPerl:        Result := GeneratePerlMCPCode(Model);
   end;
 end;
 
@@ -511,6 +516,7 @@ begin
     tlMoonBit:     Result := GenerateMoonBitMCPReadme(Model);
     tlV:           Result := GenerateVMCPReadme(Model);
     tlOdin:        Result := GenerateOdinMCPReadme(Model);
+    tlPerl:        Result := GeneratePerlMCPReadme(Model);
   end;
 end;
 
@@ -543,7 +549,7 @@ begin
   if TgtLang = tlUnknown then
   begin
     DoStatus('Error: cannot detect the target language from "%s".', [OutputFile]);
-    DoStatus('Supported output extensions: .pas .pp .p .py .hpp .hh .h .cpp .cc .cxx .c .cs .rs .js .mjs .ts .go .java .kt .rb .dart .swift .zig .nim .vb .exs .ex .erl .jl .r .f90 .lean .gleam .mbt .v .odin');
+    DoStatus('Supported output extensions: .pas .pp .p .py .hpp .hh .h .cpp .cc .cxx .c .cs .rs .js .mjs .ts .go .java .kt .rb .dart .swift .zig .nim .vb .exs .ex .erl .jl .r .f90 .lean .gleam .mbt .v .odin .pl');
     Exit(EXIT_BAD_ARGS);
   end;
 
