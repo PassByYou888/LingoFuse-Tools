@@ -1,0 +1,466 @@
+unit moonbit_abi_test_generator_tool;
+
+{$DEFINE FPC_DELPHI_MODE}
+{$I ..\..\zCore\src\Z.Define.inc}
+
+interface
+
+uses
+  Z.Core, Z.PascalStrings, Z.UPascalStrings,
+  Z.Status, Z.UnicodeMixedLib,
+  Z.ListEngine, Z.Pascal_Func_Model,
+  Z.Parsing, code_decl_to_abi_registry;
+
+function GenerateABIServiceTestMoonBitCode(Model: TPascal_Func_Model): TPascalStringList;
+function GenerateABICallTestMoonBitCode(Model: TPascal_Func_Model): TPascalStringList;
+
+implementation
+
+type
+  TArryFunctionStructure = array of TFunctionStructure;
+
+function IsStringABIType(const T: TP_String): boolean;
+begin
+  Result := T.Same('string') or T.Same('ansistring') or T.Same('unicodestring') or
+    T.Same('tpascalstring') or T.Same('tupascalstring') or
+    T.Same('tp_string') or T.Same('pchar') or T.Same('pansichar') or T.Same('pwidechar');
+end;
+
+function ABI_Type_Is_LF_Binary_Data(const T: TP_String): boolean;
+begin
+  Result := T.Same('tbytes') or T.Same('array of byte') or T.Same('cbytes');
+end;
+
+function ABI_Type_Ok(const T: TP_String): boolean;
+begin
+  Result := IsStringABIType(T) or ABI_Type_Is_LF_Binary_Data(T) or
+    T.Same('integer') or T.Same('longint') or T.Same('int64') or
+    T.Same('cardinal') or T.Same('dword') or T.Same('longword') or
+    T.Same('word') or T.Same('smallint') or T.Same('shortint') or T.Same('int8') or
+    T.Same('byte') or T.Same('uint64') or T.Same('double') or T.Same('extended') or
+    T.Same('real') or T.Same('single');
+end;
+
+function MakeApiName(const FuncName: TP_String): TP_String;
+begin
+  Result := FuncName.ReplaceChar(#32#9'./\@', '_');
+end;
+
+function LowerIdent(const S: TP_String): string;
+var
+  i: integer;
+  c: TP_Char;
+begin
+  Result := MakeApiName(S);
+  for i := 1 to Length(Result) do
+    if (Result[i] >= 'A') and (Result[i] <= 'Z') then
+    begin
+      c := Result[i];
+      Result[i] := Chr(Ord(c) + 32);
+    end;
+end;
+
+function GStr(const S: string): string;
+var
+  i: integer;
+  c: Char;
+begin
+  Result := '"';
+  for i := 1 to Length(S) do
+  begin
+    c := S[i];
+    if c = '"' then Result := Result + '\"'
+    else if c = '\' then Result := Result + '\\'
+    else if c = #10 then Result := Result + '\n'
+    else if c = #13 then Result := Result + '\r'
+    else if c = #9 then Result := Result + '\t'
+    else Result := Result + c;
+  end;
+  Result := Result + '"';
+end;
+
+function CollectSupported(Model: TPascal_Func_Model): TArryFunctionStructure;
+var
+  i, j: integer;
+  f: TFunctionStructure;
+  Supported: boolean;
+begin
+  SetLength(Result, 0);
+  for i := 0 to Model.Funcs.Count - 1 do
+  begin
+    f := Model.Funcs[i];
+    Supported := True;
+    for j := 0 to High(f.Params) do
+      if not ABI_Type_Ok(f.Params[j].PascalType) then begin Supported := False; Break; end;
+    if Supported and f.IsFunction and (not ABI_Type_Ok(f.ReturnType)) then Supported := False;
+    if Supported and (f.Name.Len = 0) then Supported := False;
+    if Supported then
+    begin
+      SetLength(Result, Length(Result) + 1);
+      Result[High(Result)] := f;
+    end;
+  end;
+end;
+
+function BuildUniqueApiNames(const Funcs: TArryFunctionStructure): TPascalStringList;
+var
+  i, j: integer;
+  ApiName: TP_String;
+begin
+  Result := TPascalStringList.Create;
+  for i := 0 to High(Funcs) do
+  begin
+    ApiName := MakeApiName(Funcs[i].Name);
+    if Result.IndexOf(ApiName) >= 0 then
+    begin
+      j := 1;
+      while Result.IndexOf(ApiName + '_' + umlIntToStr(j).Text) >= 0 do Inc(j);
+      ApiName := ApiName + '_' + umlIntToStr(j).Text;
+    end;
+    Result.Add(ApiName);
+  end;
+end;
+
+function NormalizeUnitName(const UnitName: TP_String): string;
+var
+  i: integer;
+  S: string;
+begin
+  S := LowerIdent(UnitName);
+  Result := '';
+  for i := 1 to Length(S) do
+    if S[i] <> '_' then Result := Result + S[i];
+end;
+
+function SampleArg(const T: TP_String; Index: integer): string;
+begin
+  if ABI_Type_Is_LF_Binary_Data(T) then
+    Result := 'b"lf"'
+  else if IsStringABIType(T) then
+    Result := '"lf"'
+  else if T.Same('double') or T.Same('extended') or T.Same('real') or T.Same('single') then
+    Result := '1.0'
+  else if T.Same('int64') or T.Same('uint64') then
+    Result := umlIntToStr(Index + 1).Text
+  else
+    Result := umlIntToStr(Index + 1).Text;
+end;
+
+function SampleArgs(const F: TFunctionStructure): string;
+var
+  i: integer;
+begin
+  Result := '';
+  for i := 0 to High(F.Params) do
+  begin
+    if Result <> '' then Result := Result + ', ';
+    Result := Result + SampleArg(F.Params[i].PascalType, i);
+  end;
+end;
+
+function JoinArgs(const A, B: string): string;
+begin
+  if A = '' then Result := B
+  else if B = '' then Result := A
+  else Result := A + ', ' + B;
+end;
+
+procedure EmitServiceTest(Lines: TPascalStringList; const UnitName: TP_String);
+var
+  P2P, Norm: string;
+begin
+  P2P := UnitName.Text + '_service_test_p2p';
+  Norm := NormalizeUnitName(UnitName);
+  Lines.Add('// Generated by LingoFuse pascal_c_to_abi. Do not edit by hand.');
+  Lines.Add('fn arg_or(args : Array[String], idx : Int32, fallback : String) -> String {');
+  Lines.Add('  if idx < args.length() && args[idx] != "" { args[idx] } else { fallback }');
+  Lines.Add('}');
+  Lines.Add('');
+  Lines.Add('fn main {');
+  Lines.Add('  let args = @env.args()');
+  Lines.Add('  let runtime = arg_or(args, 1, "")');
+  Lines.Add('  if !@lingofuse.load_runtime(runtime) {');
+  Lines.Add('    println("[FATAL] cannot load LingoFuse runtime: " + @lingofuse.last_error())');
+  Lines.Add('    return');
+  Lines.Add('  }');
+  Lines.Add('  println("=== ' + UnitName.Text + ' ABI service test (MoonBit) ===")');
+  Lines.Add('  @lingofuse.set_quiet(true)');
+  Lines.Add('  @lingofuse.set_overlap_connection(true)');
+  Lines.Add('  @lingofuse.set_wait_connection_ready_ok(false)');
+  Lines.Add('  @lingofuse.set_wait_connection_timeout(15000)');
+  Lines.Add('  @lingofuse.reset_prepare()');
+  Lines.Add('  let endpoint = "ipc:' + UnitName.Text + '_abi"');
+  Lines.Add('  if @lingofuse.prepare_service(endpoint, endpoint) < 0 {');
+  Lines.Add('    println("[FATAL] prepare_service failed")');
+  Lines.Add('    return');
+  Lines.Add('  }');
+  Lines.Add('  let fw = @lingofuse.new_framework()');
+  Lines.Add('  let app = fw.new_app("' + UnitName.Text + '_abi", "LingoFuse ABI service for ' + UnitName.Text + '")');
+  Lines.Add('  @' + Norm + '_abi_service.register_apis(fw, app)');
+  Lines.Add('  let _ = fw.register_call(app, "LF_TEST_WHOAMI", "service-side whoami helper", (inp, outp) => {');
+  Lines.Add('    let uid = inp.p2p_uid()');
+  Lines.Add('    let _ = outp.write_u8(0)');
+  Lines.Add('    let _ = outp.write_uid(uid)');
+  Lines.Add('    let _ = outp.write_string("service")');
+  Lines.Add('  })');
+  Lines.Add('  let _ = fw.register_notify(app, "LF_TEST_ASK_SERVICE_CALL_ME", "ask service to call back client", (inp) => {');
+  Lines.Add('    let target = inp.p2p_uid()');
+  Lines.Add('    let req = @lingofuse.new_data_handle("LF_TEST_REPORT_SERVICE_IDENTITY")');
+  Lines.Add('    let _ = req.write_string("service initiates call")');
+  Lines.Add('    let tmp = @lingofuse.new_framework()');
+  Lines.Add('    let rc = tmp.send_uid_async(target, req, 1, (t, res) => ())');
+  Lines.Add('    if rc < 0 { req.close() }');
+  Lines.Add('  })');
+  Lines.Add('  let _ = fw.register_call(app, "LF_TEST_REPORT_SERVICE_IDENTITY", "report identity", (inp, outp) => {');
+  Lines.Add('    let _ = inp.p2p_uid()');
+  Lines.Add('    let _ = outp.write_u8(0)');
+  Lines.Add('    let _ = outp.write_string("identity received")');
+  Lines.Add('  })');
+  Lines.Add('  @lingofuse.set_p2p_name("' + P2P + '")');
+  Lines.Add('  @' + Norm + '_abi_service.register_p2p_apis(fw)');
+  Lines.Add('  let _ = fw.register_p2p_call("LF_TEST_WHOAMI", "service-side whoami helper", (inp, outp) => {');
+  Lines.Add('    let uid = inp.p2p_uid()');
+  Lines.Add('    let _ = outp.write_u8(0)');
+  Lines.Add('    let _ = outp.write_uid(uid)');
+  Lines.Add('    let _ = outp.write_string("service")');
+  Lines.Add('  })');
+  Lines.Add('  let _ = fw.register_p2p_notify("LF_TEST_ASK_SERVICE_CALL_ME", "ask service to call back client", (inp) => {');
+  Lines.Add('    let target = inp.p2p_uid()');
+  Lines.Add('    let req = @lingofuse.new_data_handle("LF_TEST_REPORT_SERVICE_IDENTITY")');
+  Lines.Add('    let _ = req.write_string("service initiates call")');
+  Lines.Add('    let tmp = @lingofuse.new_framework()');
+  Lines.Add('    let rc = tmp.send_uid_async(target, req, 1, (t, res) => ())');
+  Lines.Add('    if rc < 0 { req.close() }');
+  Lines.Add('  })');
+  Lines.Add('  if @lingofuse.prepare_client(endpoint, app) < 0 {');
+  Lines.Add('    println("[FATAL] prepare_client failed")');
+  Lines.Add('    return');
+  Lines.Add('  }');
+  Lines.Add('  if !(@lingofuse.prepare_done() || @lingofuse.main_thread_active()) {');
+  Lines.Add('    println("[FATAL] prepare_done failed")');
+  Lines.Add('    return');
+  Lines.Add('  }');
+  Lines.Add('  println("[OK] Service ready on " + endpoint)');
+  Lines.Add('  fw.pump_for(120.0)');
+  Lines.Add('  @lingofuse.exit_main_thread()');
+  Lines.Add('  app.close()');
+  Lines.Add('  @lingofuse.shutdown()');
+  Lines.Add('  println("[OK] Shutdown complete")');
+  Lines.Add('}');
+  Lines.Add('');
+end;
+
+procedure EmitTestFunc(Lines: TPascalStringList; const F: TFunctionStructure; const ApiName, Norm: string);
+var
+  Fn, A, CallPkg: string;
+begin
+  Fn := LowerIdent(F.Name);
+  A := JoinArgs('ctx', SampleArgs(F));
+  CallPkg := '@' + Norm + '_abi_call.';
+  if F.IsFunction then
+  begin
+    Lines.Add('fn test_' + Fn + '(rep : Reporter, has_uid : Bool, uid : Bytes, ctx : ' + CallPkg + 'CallContext) -> Unit {');
+    Lines.Add('  rep.check(is_ok(' + CallPkg + Fn + '(' + A + ')), "' + ApiName + '.app.sync")');
+    Lines.Add('  rep.check(is_ok(' + CallPkg + Fn + '_async(' + A + ')), "' + ApiName + '.app.async")');
+    Lines.Add('  rep.check(is_ok(' + CallPkg + Fn + '_async_sequenced(' + A + ')), "' + ApiName + '.app.async_seq")');
+    Lines.Add('  if has_uid {');
+    Lines.Add('    rep.check(is_ok(' + CallPkg + Fn + '_uid(' + JoinArgs('ctx', JoinArgs('uid', SampleArgs(F))) + ')), "' + ApiName + '.uid.sync")');
+    Lines.Add('    rep.check(is_ok(' + CallPkg + Fn + '_uid_async(' + JoinArgs('ctx', JoinArgs('uid', SampleArgs(F))) + ')), "' + ApiName + '.uid.async")');
+    Lines.Add('    rep.check(is_ok(' + CallPkg + Fn + '_uid_async_sequenced(' + JoinArgs('ctx', JoinArgs('uid', SampleArgs(F))) + ')), "' + ApiName + '.uid.async_seq")');
+    Lines.Add('  } else {');
+    Lines.Add('    rep.skip("' + ApiName + '.uid.sync")');
+    Lines.Add('    rep.skip("' + ApiName + '.uid.async")');
+    Lines.Add('    rep.skip("' + ApiName + '.uid.async_seq")');
+    Lines.Add('  }');
+    Lines.Add('  rep.check(is_ok(' + CallPkg + Fn + '_p2pname(' + JoinArgs('ctx', JoinArgs('P2P_NAME', SampleArgs(F))) + ')), "' + ApiName + '.p2pname.sync")');
+    Lines.Add('  rep.check(is_ok(' + CallPkg + Fn + '_p2pname_async(' + JoinArgs('ctx', JoinArgs('P2P_NAME', SampleArgs(F))) + ')), "' + ApiName + '.p2pname.async")');
+    Lines.Add('  rep.check(is_ok(' + CallPkg + Fn + '_p2pname_async_sequenced(' + JoinArgs('ctx', JoinArgs('P2P_NAME', SampleArgs(F))) + ')), "' + ApiName + '.p2pname.async_seq")');
+  end
+  else
+  begin
+    Lines.Add('fn test_' + Fn + '(rep : Reporter, has_uid : Bool, uid : Bytes, ctx : ' + CallPkg + 'CallContext) -> Unit {');
+    Lines.Add('  rep.check(' + CallPkg + Fn + '(' + A + '), "' + ApiName + '.app.notify")');
+    Lines.Add('  rep.check(' + CallPkg + Fn + '_seq_notify(' + A + '), "' + ApiName + '.app.seq_notify")');
+    Lines.Add('  if has_uid {');
+    Lines.Add('    rep.check(' + CallPkg + Fn + '_uid_notify(' + JoinArgs('ctx', JoinArgs('uid', SampleArgs(F))) + '), "' + ApiName + '.uid.notify")');
+    Lines.Add('    rep.check(' + CallPkg + Fn + '_uid_notify_seq(' + JoinArgs('ctx', JoinArgs('uid', SampleArgs(F))) + '), "' + ApiName + '.uid.seq_notify")');
+    Lines.Add('  } else {');
+    Lines.Add('    rep.skip("' + ApiName + '.uid.notify")');
+    Lines.Add('    rep.skip("' + ApiName + '.uid.seq_notify")');
+    Lines.Add('  }');
+    Lines.Add('  rep.check(' + CallPkg + Fn + '_p2pname_notify(' + JoinArgs('ctx', JoinArgs('P2P_NAME', SampleArgs(F))) + '), "' + ApiName + '.p2pname.notify")');
+    Lines.Add('  rep.check(' + CallPkg + Fn + '_p2pname_notify_seq(' + JoinArgs('ctx', JoinArgs('P2P_NAME', SampleArgs(F))) + '), "' + ApiName + '.p2pname.seq_notify")');
+  end;
+  Lines.Add('}');
+  Lines.Add('');
+end;
+
+procedure EmitClientTest(Lines: TPascalStringList; const UnitName: TP_String; const Funcs: TArryFunctionStructure; const ApiNames: TPascalStringList);
+var
+  i: integer;
+  Endpoint: string;
+begin
+  Endpoint := UnitName.Text + '_abi';
+  Lines.Add('// Generated by LingoFuse pascal_c_to_abi. Do not edit by hand.');
+  Lines.Add('const P2P_NAME : String = "' + UnitName.Text + '_service_test_p2p"');
+  Lines.Add('');
+  Lines.Add('struct Reporter {');
+  Lines.Add('  mut passed : Int32');
+  Lines.Add('  mut failed : Int32');
+  Lines.Add('  mut skipped : Int32');
+  Lines.Add('}');
+  Lines.Add('');
+  Lines.Add('fn new_reporter() -> Reporter { { passed: 0, failed: 0, skipped: 0 } }');
+  Lines.Add('');
+  Lines.Add('fn Reporter::check(self : Reporter, cond : Bool, name : String) -> Unit {');
+  Lines.Add('  if cond {');
+  Lines.Add('    println("[PASS] " + name)');
+  Lines.Add('    self.passed = self.passed + 1');
+  Lines.Add('  } else {');
+  Lines.Add('    println("[FAIL] " + name)');
+  Lines.Add('    self.failed = self.failed + 1');
+  Lines.Add('  }');
+  Lines.Add('}');
+  Lines.Add('');
+  Lines.Add('fn Reporter::skip(self : Reporter, name : String) -> Unit {');
+  Lines.Add('  println("[SKIP] " + name)');
+  Lines.Add('  self.skipped = self.skipped + 1');
+  Lines.Add('}');
+  Lines.Add('');
+  Lines.Add('fn[T] is_ok(r : Option[T]) -> Bool {');
+  Lines.Add('  match r {');
+  Lines.Add('    Some(_) => true');
+  Lines.Add('    None => false');
+  Lines.Add('  }');
+  Lines.Add('}');
+  Lines.Add('');
+  Lines.Add('fn arg_or(args : Array[String], idx : Int32, fallback : String) -> String {');
+  Lines.Add('  if idx < args.length() && args[idx] != "" { args[idx] } else { fallback }');
+  Lines.Add('}');
+  Lines.Add('');
+  Lines.Add('fn probe_whoami() -> Bool {');
+  Lines.Add('  let req = @lingofuse.new_data_handle("LF_TEST_WHOAMI")');
+  Lines.Add('  let res = @lingofuse.call("' + Endpoint + '", req, 5000)');
+  Lines.Add('  req.close()');
+  Lines.Add('  let ok = if res.size() <= 0 { false } else {');
+  Lines.Add('    let st = res.read_u8()');
+  Lines.Add('    let _ = res.read_uid()');
+  Lines.Add('    let s = res.read_string()');
+  Lines.Add('    st == 0 && s == "service"');
+  Lines.Add('  }');
+  Lines.Add('  res.close()');
+  Lines.Add('  ok');
+  Lines.Add('}');
+  Lines.Add('');
+  Lines.Add('fn probe_until_ready(deadline : Int64) -> Bool {');
+  Lines.Add('  if probe_whoami() { true } else if @lingofuse.now_ms() < deadline {');
+  Lines.Add('    @lingofuse.sleep_ms(250)');
+  Lines.Add('    probe_until_ready(deadline)');
+  Lines.Add('  } else { false }');
+  Lines.Add('}');
+  Lines.Add('');
+  for i := 0 to High(Funcs) do
+    EmitTestFunc(Lines, Funcs[i], ApiNames[i].Text, NormalizeUnitName(UnitName));
+  Lines.Add('fn main {');
+  Lines.Add('  let args = @env.args()');
+  Lines.Add('  let runtime = arg_or(args, 1, "")');
+  Lines.Add('  if !@lingofuse.load_runtime(runtime) {');
+  Lines.Add('    println("[FATAL] cannot load runtime: " + @lingofuse.last_error())');
+  Lines.Add('    return');
+  Lines.Add('  }');
+  Lines.Add('  println("=== ' + UnitName.Text + ' ABI call test (MoonBit) ===")');
+  Lines.Add('  @lingofuse.set_quiet(true)');
+  Lines.Add('  @lingofuse.set_overlap_connection(true)');
+  Lines.Add('  @lingofuse.set_wait_connection_ready_ok(false)');
+  Lines.Add('  @lingofuse.set_wait_connection_timeout(15000)');
+  Lines.Add('  @lingofuse.reset_prepare()');
+  Lines.Add('  let fw = @lingofuse.new_framework()');
+  Lines.Add('  let app = fw.new_app("LF_TEST_CLIENT_SELF", "client test app")');
+  Lines.Add('  let got_uid : Array[Bool] = [false]');
+  Lines.Add('  let captured : Array[Bytes] = [b""]');
+  Lines.Add('  let _ = fw.register_call(app, "LF_TEST_REPORT_SERVICE_IDENTITY", "report identity", (inp, outp) => {');
+  Lines.Add('    captured[0] = inp.p2p_uid()');
+  Lines.Add('    got_uid[0] = true');
+  Lines.Add('    let _ = outp.write_u8(0)');
+  Lines.Add('    let _ = outp.write_string("identity received")');
+  Lines.Add('  })');
+  Lines.Add('  if @lingofuse.prepare_client("ipc:' + Endpoint + '", app) < 0 {');
+  Lines.Add('    println("[FATAL] prepare_client failed")');
+  Lines.Add('    return');
+  Lines.Add('  }');
+  Lines.Add('  if !(@lingofuse.prepare_done() || @lingofuse.main_thread_active()) {');
+  Lines.Add('    println("[FATAL] prepare_done failed")');
+  Lines.Add('    return');
+  Lines.Add('  }');
+  Lines.Add('  let deadline = @lingofuse.now_ms() + 20000');
+  Lines.Add('  if probe_until_ready(deadline) {');
+  Lines.Add('    println("[OK] service reachable (whoami)")');
+  Lines.Add('  } else {');
+  Lines.Add('    println("[WARN] whoami probe failed")');
+  Lines.Add('  }');
+  Lines.Add('  let ask_req = @lingofuse.new_data_handle("LF_TEST_ASK_SERVICE_CALL_ME")');
+  Lines.Add('  let _ = ask_req.write_string("LF_TEST_REPORT_SERVICE_IDENTITY")');
+  Lines.Add('  @lingofuse.notify("' + Endpoint + '", ask_req)');
+  Lines.Add('  ask_req.close()');
+  Lines.Add('  let _ = fw.pump_until(5000, () => got_uid[0])');
+  Lines.Add('  let has_uid = got_uid[0]');
+  Lines.Add('  let uid = captured[0]');
+  Lines.Add('  if has_uid {');
+  Lines.Add('    println("[OK] service callback probe; UID captured")');
+  Lines.Add('  } else {');
+  Lines.Add('    println("[WARN] no service UID; UID tests will be skipped")');
+  Lines.Add('  }');
+  Lines.Add('  let rep = new_reporter()');
+  Lines.Add('  let ctx = @' + NormalizeUnitName(UnitName) + '_abi_call.new_context("' + Endpoint + '")');
+  for i := 0 to High(Funcs) do
+    Lines.Add('  test_' + LowerIdent(Funcs[i].Name) + '(rep, has_uid, uid, ctx)');
+  Lines.Add('  println("[RESULT] passed=" + rep.passed.to_string() + " failed=" + rep.failed.to_string() + " skipped=" + rep.skipped.to_string())');
+  Lines.Add('  @lingofuse.exit_main_thread()');
+  Lines.Add('  app.close()');
+  Lines.Add('  @lingofuse.shutdown()');
+  Lines.Add('  if rep.failed == 0 {');
+  Lines.Add('    println("[OK] Client test complete")');
+  Lines.Add('  }');
+  Lines.Add('}');
+  Lines.Add('');
+end;
+
+function GenerateABIServiceTestMoonBitCode(Model: TPascal_Func_Model): TPascalStringList;
+var
+  Lines: TPascalStringList;
+begin
+  Result := nil;
+  if Model = nil then Exit;
+  if Model.UnitName.Len = 0 then Exit;
+  Lines := TPascalStringList.Create;
+  EmitServiceTest(Lines, Model.UnitName);
+  Result := Lines;
+end;
+
+function GenerateABICallTestMoonBitCode(Model: TPascal_Func_Model): TPascalStringList;
+var
+  Funcs: TArryFunctionStructure;
+  ApiNames: TPascalStringList;
+  Lines: TPascalStringList;
+begin
+  Result := nil;
+  if Model = nil then Exit;
+  if Model.UnitName.Len = 0 then Exit;
+  Funcs := CollectSupported(Model);
+  ApiNames := BuildUniqueApiNames(Funcs);
+  Lines := TPascalStringList.Create;
+  try
+    EmitClientTest(Lines, Model.UnitName, Funcs, ApiNames);
+    Result := Lines;
+  finally
+    ApiNames.Free;
+  end;
+end;
+
+initialization
+  RegisterGenerator('moonbit', 'xxx_abi_service_test.mbt', gkTest,
+    'MoonBit ABI service test program', @GenerateABIServiceTestMoonBitCode);
+  RegisterGenerator('moonbit', 'xxx_abi_call_test.mbt', gkTest,
+    'MoonBit ABI call test program', @GenerateABICallTestMoonBitCode);
+end.
+

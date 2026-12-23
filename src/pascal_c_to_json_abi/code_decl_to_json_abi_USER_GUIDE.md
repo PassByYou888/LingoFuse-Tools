@@ -26,7 +26,7 @@
 >
 > 一次 `Generate` 调用现在会一次性产出**所有目标语言**的代码，外加 CMake 构建脚本与 C++ 测试驱动。
 >
-> **本中文扩展版的额外内容** — 在英文原版 v3 的基础上：完整的语言支持矩阵（覆盖 `.lpr` 中注册的全部 20 种目标语言）、每种目标语言的产物清单与示例文件名、每个生成器单元的行为说明、桥接程序生命周期与三种进程布局的详细说明、更多故障排查条目、更完整的 MCP 工具调用示例、程序化接口的最小可行嵌入与完整嵌入示例、错误码与异常类型速查表、术语表、**构建与部署实战**、**典型工作流完整走查**、**接口契约获取入口对照表**。本版规模**显著大于**英文原版。
+> **本中文扩展版的额外内容** — 在英文原版 v3 的基础上：完整的语言支持矩阵（覆盖 `.lpr` 中注册的全部 29 种目标语言，另有 1 个 bridge 辅助注册项）、每种目标语言的产物清单与示例文件名、每个生成器单元的行为说明、桥接程序生命周期与三种进程布局的详细说明、更多故障排查条目、更完整的 MCP 工具调用示例、程序化接口的最小可行嵌入与完整嵌入示例、错误码与异常类型速查表、术语表、**构建与部署实战**、**典型工作流完整走查**、**接口契约获取入口对照表**。本版规模**显著大于**英文原版。
 
 ---
 
@@ -125,7 +125,7 @@
 
 ### 1.3 支持哪些目标语言
 
-本工具链实际注册的目标语言（依据 `.lpr` 文件中的 `uses` 列表）覆盖以下 20 种：
+本工具链实际注册的目标语言（依据 `.lpr` 文件中的 `uses` 列表）覆盖以下 29 种；`--list-languages` 另显示 1 个 `bridge` 辅助注册项，共 30 个注册 ID：
 
 | # | 目标语言 | 服务侧 | 调用侧 | 测试程序 | 构建脚本 | 备注 |
 |:-:|----------|:------:|:------:|:--------:|:--------:|------|
@@ -149,7 +149,16 @@
 | 18 | **Fortran** | ✅ | ✅ | ✅ | ✅ | `iso_c_binding` |
 | 19 | **Julia** | ✅ | ✅ | ✅ | ✅ | `LingoFuse` + `JSON3` |
 | 20 | **R** | ✅ | ✅ | ✅ | ✅ | `lingofuse` + `jsonlite` + `httr` + `future` |
-| 21 | **Bridge 启动脚本** | — | — | — | ✅ | `launch_bridge.ps1` |
+| 21 | **Nim** | ✅ | ✅ | ✅ | ✅ | `setup_nim_json_tests.ps1` |
+| 22 | **Kotlin** | ✅ | ✅ | ✅ | ✅ | `setup_kotlin_json_tests.ps1` |
+| 23 | **Visual Basic (.NET)** | ✅ | ✅ | ✅ | ✅ | `setup_vb_json_tests.ps1` |
+| 24 | **V** | ✅ | ✅ | ✅ | ✅ | `setup_v_json_tests.ps1` |
+| 25 | **Odin** | ✅ | ✅ | ✅ | ✅ | `setup_odin_json_tests.ps1` |
+| 26 | **Elixir** | ✅ | ✅ | ✅ | ✅ | `setup_elixir_json_tests.ps1` |
+| 27 | **Lean 4** | ✅ | ✅ | ✅ | ✅ | `setup_lean4_json_tests.ps1` |
+| 28 | **Gleam** | ✅ | ✅ | ✅ | ✅ | `setup_gleam_json_tests.ps1` |
+| 29 | **MoonBit** | ✅ | ✅ | ✅ | ✅ | `setup_moonbit_json_tests.ps1` |
+| 30 | **Bridge 启动脚本** | — | — | — | ✅ | `launch_bridge.ps1` |
 
 > **重要提示**：每种目标语言的完整构建命令、依赖、环境变量、故障排查表**不再由生成的 `.md` 承载**（新版本已移除 `.md` 生成）。取而代之：
 >
@@ -3750,7 +3759,16 @@ setup_r_tests.ps1
 | 18 | Fortran | ✅ | ✅ | ✅ | ✅ | `lf_fortran_mod.f90`、`lf_fortran.cpp` | gfortran 9+ |
 | 19 | Julia | ✅ | ✅ | ✅ | ✅ | `LingoFuse`、`JSON3` | Julia 1.9+、`--threads=2` |
 | 20 | R | ✅ | ✅ | ✅ | ✅ | `lingofuse`、`jsonlite`、`httr`、`future` | R 4.0+ |
-| 21 | Bridge 启动 | — | — | — | ✅ | `bridge.py` | PowerShell 5.1+ |
+| 21 | Nim | ✅ | ✅ | ✅ | ✅ | 见生成的 setup 脚本 | Nim 工具链 |
+| 22 | Kotlin | ✅ | ✅ | ✅ | ✅ | 见生成的 setup 脚本 | JDK + Kotlin 工具链 |
+| 23 | Visual Basic (.NET) | ✅ | ✅ | ✅ | ✅ | 见生成的 setup 脚本 | .NET SDK |
+| 24 | V | ✅ | ✅ | ✅ | ✅ | 见生成的 setup 脚本 | V 编译器 |
+| 25 | Odin | ✅ | ✅ | ✅ | ✅ | 见生成的 setup 脚本 | Odin 工具链 |
+| 26 | Elixir | ✅ | ✅ | ✅ | ✅ | 见生成的 setup 脚本 | Elixir / Erlang OTP |
+| 27 | Lean 4 | ✅ | ✅ | ✅ | ✅ | 见生成的 setup 脚本 | Lean 4 工具链 |
+| 28 | Gleam | ✅ | ✅ | ✅ | ✅ | 见生成的 setup 脚本 | Gleam 工具链 |
+| 29 | MoonBit | ✅ | ✅ | ✅ | ✅ | 见生成的 setup 脚本 | MoonBit 工具链 |
+| 30 | Bridge 启动 | — | — | — | ✅ | `bridge.py` | PowerShell 5.1+ |
 
 **说明**：
 

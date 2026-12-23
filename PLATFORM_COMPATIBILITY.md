@@ -7,7 +7,7 @@
 ## 1. 规范摘要
 
 - 项目定位：跨语言接口代码生成器（ABI / JSON ABI / MCP 三条工具线）
-- 实现语言：Object Pascal 与脚本化生成器工具；产物覆盖 20 种目标语言（ABI 17 种原生 FFI 目标，JSON ABI 20 种 HTTP/JSON 目标，另有 MCP）
+- 实现语言：Object Pascal 与脚本化生成器工具；产物覆盖 29 种目标语言（ABI 26 种原生 FFI 目标，JSON ABI 29 种 HTTP/JSON 目标，另有 MCP 4 种目标）
 - 已验证平台与编译器：见第 3 节（只列仓库有记录者）。
 - 源码设计或可移植目标：2 条，见第 4 节。
 - 明确不支持或未实测：1 条，见第 4 节。
@@ -34,12 +34,13 @@
 
 未验证或明确不支持：
 
-- 没有生成器后端的语言（Kotlin、Elixir、Nim、Visual Basic (.NET)）不能直接用生成器产出；只能手写绑定或先补后端。
+- MCP 线只覆盖 Pascal、Python、C++、C# 4 种语言；其他目标语言使用 ABI 或 JSON ABI 生成器。
+- ABI 线不覆盖 JavaScript（浏览器）、PHP、Delphi；这三种语言目前只在 JSON ABI 线提供 Call 侧生成。
 
 ## 5. 编译器、语言模式与构建链
 
 - 工具本身随 `pre_build` 以 Windows 预编译包分发；从源码构建需按其构建说明准备 Object Pascal / 脚本环境。
-- 各目标语言：C++、Rust、Go、Java、Kotlin、Python、C#、TypeScript/JavaScript、Swift、Zig、Erlang、Elixir、Ruby、Fortran、Julia、R、Dart、Nim、Visual Basic (.NET)、Pascal、Delphi（仅 Call），版本要求以各子目录 README 为准。
+- 各目标语言：C++、Rust、Go、Java、Kotlin、Python、C#、TypeScript/JavaScript、Swift、Zig、Erlang、Elixir、Ruby、Fortran、Julia、R、Dart、Nim、Visual Basic (.NET)、V、Odin、Lean 4、Gleam、MoonBit、Pascal、Delphi（仅 Call），版本要求以各子目录 README 为准。
 
 ## 6. 运行时与外部依赖
 
@@ -58,7 +59,7 @@
 
 ## 9. 复核记录与维护规则
 
-- 本文件整理日期：2026-12-21；整理前基线提交：`69cc2f6`。
+- 本文件整理日期：2026-12-23；初版基线提交：`69cc2f6`（初版 2026-12-21，2026-12-23 同步 9 种新语言生成器后的语言覆盖口径）。
 - 本次整理只新增说明文档，不改动源码、工程文件或构建脚本，不把 L2/L3 结论升级为运行级验证。
 - 若在目标平台完成真实运行验证，请补充：OS 与版本、CPU 架构、编译器与版本、构建命令、运行或自测结果、日期，再把相应目标从 L2/L3 上调。
 - 新增目标平台、编译器版本或条件编译分支时，须同步更新本文件与 README；若只记录理论可移植性，必须明确标注 L3 而非“已支持”。

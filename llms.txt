@@ -9,7 +9,7 @@
 
 **LingoFuse-Tools** is the **interface generation layer** of the [LingoFuse](https://github.com/PassByYou888/LingoFuse) cross-language communication foundation.
 
-It solves one problem: **a cross-language interface is expensive to maintain, not expensive to write once.** One `Add(a, b: Integer): Integer` must exist in Python, C++, C#, Rust, Go, Java, JS, TS, Erlang, Julia, Zig, Swift, Ruby, Fortran, Dart, R — plus tests, build scripts, and docs. Change the signature once, and every language can silently drift out of alignment.
+It solves one problem: **a cross-language interface is expensive to maintain, not expensive to write once.** One `Add(a, b: Integer): Integer` must exist in Python, C++, C#, Rust, Go, Java, JS, TS, Erlang, Julia, Zig, Swift, Ruby, Fortran, Dart, R, Nim, Kotlin, Visual Basic, V, Odin, Elixir, Lean 4, Gleam, MoonBit — plus tests, build scripts, and docs. Change the signature once, and every language can silently drift out of alignment.
 
 LingoFuse-Tools turns the interface from a **maintenance burden** into a **generated artifact**. You maintain **one declaration** (a Pascal unit or a C header). The toolchain projects it onto every target language, every protocol, every test and build script. Change the declaration, regenerate, all targets refresh together. **There is no hand-maintained per-language copy that can drift, because there is no hand-maintained per-language copy.**
 
@@ -33,7 +33,7 @@ LingoFuse-Tools turns the interface from a **maintenance burden** into a **gener
 | One end is a browser, an external HTTP client, or a language with no LingoFuse binding | `code_decl_to_json_abi` |
 | The function should become an MCP tool an AI agent can discover | `code_decl_to_mcp` |
 
-**Language coverage (deduplicated):** 20 target languages. `code_decl_to_abi` covers 17 with both Service and Call. `code_decl_to_json_abi` covers 20 with both Service and Call, **except** JavaScript (browser), PHP, and Delphi which are **Call-only**. `code_decl_to_mcp` covers 4 (Pascal, Python, C++, C#).
+**Language coverage (deduplicated):** 29 target languages. `code_decl_to_abi` covers 26 with both Service and Call. `code_decl_to_json_abi` covers 29 with both Service and Call, **except** JavaScript (browser), PHP, and Delphi which are **Call-only**; the JSON tool also registers `bridge` as a helper ID, so `--list-languages` reports 30 IDs. `code_decl_to_mcp` covers 4 (Pascal, Python, C++, C#).
 
 **Delphi, PHP, and JavaScript (browser) appear only in the JSON line, and only on the Call side.** They have no Service generation and no ABI/MCP generator.
 
@@ -261,7 +261,7 @@ code_decl_to_abi.lpr             # Main program (GUI + CLI dispatch)
 code_decl_to_abi_cmdline.pas     # CLI frontend
 code_decl_to_abi_frm.pas / .lfm  # GUI frontend
 code_decl_to_abi_mcp_api_tool_provider_unit.pas  # 31 MCP tools
-<lang>_abi_service_generator_tool.pas   # <lang> = pas / py / cpp / csharp / rust / go / java / nodejs / ts / erlang / julia / zig / swift / ruby / fortran / dart / r
+<lang>_abi_service_generator_tool.pas   # 26 targets incl. nim / kotlin / vb / v / odin / elixir / lean / gleam / moonbit
 <lang>_abi_call_generator_tool.pas      # same <lang> set
 <lang>_abi_test_generator_tool.pas      # per-language test program (where applicable)
 cpp_abi_cmake_generator_tool.pas        # CMake + C++ test program
@@ -271,7 +271,7 @@ code_decl_to_abi_OPERATIONS.md   # Developer knowledge base
 code_decl_to_abi_USER_GUIDE.md   # End-to-end user guide
 ```
 
-**Generator naming pattern**: every target language contributes `<lang>_abi_service_generator_tool.pas` and `<lang>_abi_call_generator_tool.pas`. The 17 `<lang>` values are: `pas`, `py`, `cpp`, `csharp`, `rust`, `go`, `java`, `nodejs`, `ts`, `erlang`, `julia`, `zig`, `swift`, `ruby`, `fortran`, `dart`, `r`.
+**Generator naming pattern**: every target language contributes service, call, test and (where applicable) test-setup generator units. The 26 target languages are Pascal, Python, C++, C#, Rust, Go, Java, Node.js, TypeScript, Erlang, Julia, Zig, Swift, Ruby, Fortran, Dart, R, Nim, Kotlin, Visual Basic (.NET), V, Odin, Elixir, Lean 4, Gleam and MoonBit. The nine newly added languages each ship four units: `<lang>_abi_{service,call,test,test_setup}_generator_tool.pas`, with IDs `nim`, `kotlin`, `vb`, `v`, `odin`, `elixir`, `lean4`, `gleam`, `moonbit`.
 
 ### `src/pascal_c_to_json_abi/`
 
@@ -280,8 +280,9 @@ code_decl_to_json_abi.lpr        # Main program
 code_decl_to_json_abi_cmdline.pas # CLI frontend
 code_decl_to_abi_json_frm.pas / .lfm  # GUI frontend
 code_decl_to_json_abi_mcp_api_tool_provider_unit.pas  # 3 MCP tools
-http_<lang>_abi_service_generator_tool.pas   # same 17 <lang> as ABI line
-http_<lang>_abi_call_generator_tool.pas      # same 17 <lang>
+http_<lang>_abi_service_generator_tool.pas   # legacy service generator pattern
+http_<lang>_abi_call_generator_tool.pas      # legacy call generator pattern
+http_<lang>_abi_generator_tool.pas           # combined generator for the 9 new languages (service/call/test/setup entries)
 http_js_abi_call_generator_tool.pas          # JavaScript (browser) — Call only
 http_cmake_generator_tool.pas                # CMake + C++ test driver
 C_code_abi_rule.md               # C declaration rule
@@ -290,7 +291,7 @@ code_decl_to_json_abi_knowledge_base.md  # Developer knowledge base
 code_decl_to_json_abi_USER_GUIDE.md      # End-to-end user guide
 ```
 
-**Note**: the JSON line additionally has `http_js_abi_call_generator_tool.pas` (Call-only) and `http_bridge_setup_generator_tool.pas` (bridge launch scripts). The 20 target languages are the 17 ABI languages + JavaScript (browser) + PHP + Delphi — but PHP and Delphi also appear in the ABI directory as `<lang>_abi_*` generators for Call-only generation.
+**Note**: the JSON line additionally has `http_js_abi_call_generator_tool.pas` (Call-only) and `http_bridge_setup_generator_tool.pas` (bridge launch scripts). The 29 target languages are the 26 ABI languages + JavaScript (browser) + PHP + Delphi; the last three are Call-only. `bridge` is a helper registration, not a target language. The nine new languages are Nim, Kotlin, Visual Basic (.NET), V, Odin, Elixir, Lean 4, Gleam and MoonBit, each with service/call/test/test-setup code generation entries.
 
 ### `src/pascal_c_to_mcp/`
 
@@ -343,11 +344,11 @@ Submodule providing `Z.Core`, `Z.Json`, `Z.Pascal_Func_Model`, `Z.Pascal_Func_To
 - **Language**: English throughout (documents and generated artifacts)
 - **Build system**: Lazarus / FPC (`lazbuild`) or Delphi
 - **Cross-platform**: Windows, Linux, macOS (any platform with a UI subsystem)
-- **Target languages (deduplicated)**: **20**
-  - `code_decl_to_abi`: 17 (Service + Call)
-  - `code_decl_to_json_abi`: 20 (Service + Call, except JS/PHP/Delphi Call-only)
+- **Target languages (deduplicated)**: **29**
+  - `code_decl_to_abi`: 26 (Service + Call)
+  - `code_decl_to_json_abi`: 29 target languages (Service + Call, except JS/PHP/Delphi Call-only); 30 registered IDs including the `bridge` helper
   - `code_decl_to_mcp`: 4 (Pascal, Python, C++, C#)
-- **Roadmap**: 30 target programming languages (mechanical 8-step extension process; no architectural ceiling)
+- **Roadmap**: further target programming languages via the mechanical extension process (no architectural ceiling)
 
 ---
 
@@ -377,4 +378,4 @@ Only repositories that are part of the LingoFuse ecosystem:
 ---
 
 *This file follows the [llms.txt](https://llmstxt.org/) convention. It is intended to be consumed by LLM agents and crawlers.*
-*Last updated: 2026-11-08*
+*Last updated: 2026-12-23*

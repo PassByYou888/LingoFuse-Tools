@@ -68,7 +68,7 @@
 **新版本变化**：
 
 - **不再生成任何 README/`.md` 文档**：所有构建与运行说明都由本指南承载，或由生成脚本自身携带（脚本内嵌帮助与下一步提示）。
-- **目标语言大幅扩展**：从原来的 4 种扩展到 **17 种**（见 Chapter 3）。
+- **目标语言大幅扩展**：从原来的 4 种扩展到 **26 种**（见 Chapter 3）。
 - **测试与构建脚本内嵌**：除了代码，每种语言还附带该语言的测试程序与一套 `setup_*_tests.ps1` 环境初始化脚本；语言生态特有的构建文件（CMake / Maven / Cargo / Pub / rebar3 / gcc 编译脚本）由生成器一并产出。
 
 工具拥有**三个共享同一后端的前端**：
@@ -161,7 +161,7 @@ JSON 在发送端需要 `IntToStr`/`FloatToStr`/转义/拼接，在接收端需�
 
 ### 3.1 当前状态
 
-工具当前随附 **17 种目标语言**，均含 service 侧、caller 侧与测试程序；其中 13 种另配 `setup_*_tests.ps1` 环境初始化脚本，Pascal / Python / C# 由 test unit 或模块自带入口，C++ 由 `CMakeLists.txt` 承担构建。
+工具当前随附 **26 种目标语言**，均含 service 侧、caller 侧与测试程序；其中 22 种另配 `setup_*_tests.ps1` 环境初始化脚本，Pascal / Python / C# 由 test unit 或模块自带入口，C++ 由 `CMakeLists.txt` 承担构建。
 
 | # | 目标语言 | `--lang` ID | Service | Caller | Test 程序 | Setup 脚本 | 生态构建文件 |
 |---|----------|------------|:-------:|:------:|:---------:|:----------:|--------------|
@@ -182,6 +182,15 @@ JSON 在发送端需要 `IntToStr`/`FloatToStr`/转义/拼接，在接收端需�
 | 15 | **Fortran** | `fortran` | ✅ | ✅ | ✅ | `setup_fortran_tests.ps1` | —（gcc/gfortran 直接编译） |
 | 16 | **Dart** | `dart` | ✅ | ✅ | ✅ | `setup_dart_tests.ps1` | `pubspec.yaml` |
 | 17 | **R** | `r` | ✅ | ✅ | ✅ | `setup_R_tests.ps1` | — |
+| 18 | **Nim** | `nim` | ✅ | ✅ | ✅ | `setup_nim_tests.ps1` | — |
+| 19 | **Kotlin** | `kotlin` | ✅ | ✅ | ✅ | `setup_kotlin_tests.ps1` | — |
+| 20 | **Visual Basic (.NET)** | `vb` | ✅ | ✅ | ✅ | `setup_vb_tests.ps1` | — |
+| 21 | **V** | `v` | ✅ | ✅ | ✅ | `setup_v_tests.ps1` | — |
+| 22 | **Odin** | `odin` | ✅ | ✅ | ✅ | `setup_odin_tests.ps1` | — |
+| 23 | **Elixir** | `elixir` | ✅ | ✅ | ✅ | `setup_elixir_tests.ps1` | — |
+| 24 | **Lean 4** | `lean4` | ✅ | ✅ | ✅ | `setup_lean4_tests.ps1` | — |
+| 25 | **Gleam** | `gleam` | ✅ | ✅ | ✅ | `setup_gleam_tests.ps1` | — |
+| 26 | **MoonBit** | `moonbit` | ✅ | ✅ | ✅ | `setup_moonbit_tests.ps1` | — |
 
 **Source languages**：`pascal`、`c`。
 
@@ -1392,7 +1401,7 @@ flowchart LR
 
 ### 16.5 跨语言混用
 
-线格式与语言无关。任何正确实现编码器与解码器的语言都能与任何其他语言通信。当前 17 个后端对相同签名产生的线格式**逐字节相同**。
+线格式与语言无关。任何正确实现编码器与解码器的语言都能与任何其他语言通信。当前 26 个后端对相同签名产生的线格式**逐字节相同**。
 
 ---
 
@@ -1450,7 +1459,7 @@ flowchart LR
 
 ### 17.4 下一步该看哪里
 
-- **Pascal / Python / C++ / C# / 其他 17 种** —— 对应 `setup_*_tests.ps1 -Help` 输出即该语言的环境手册；脚本顶部注释也承载构建说明。
+- **Pascal / Python / C++ / C# / 其他 22 种** —— 对应 `setup_*_tests.ps1 -Help` 输出即该语言的环境手册；脚本顶部注释也承载构建说明。
 - **线级问题** —— Chapter 16 给出每个 API 的精确字节布局。
 
 ---
@@ -1459,7 +1468,7 @@ flowchart LR
 
 ### 18.1 当前限制
 
-- **17 种目标语言**（Pascal、Python、C++、C#、Rust、Go、Java、Node.js、TypeScript、Erlang、Julia、Zig、Swift、Ruby、Fortran、Dart、R）。JavaScript 完整覆盖由 `code_decl_to_json_abi` 承担。
+- **26 种目标语言**（Pascal、Python、C++、C#、Rust、Go、Java、Node.js、TypeScript、Erlang、Julia、Zig、Swift、Ruby、Fortran、Dart、R、Nim、Kotlin、Visual Basic (.NET)、V、Odin、Elixir、Lean 4、Gleam、MoonBit）。JavaScript 完整覆盖由 `code_decl_to_json_abi` 承担。
 - **三个类型族**（整数、浮点、字符串）。复杂类型需由调用方序列化为 `string`。
 - **两种源语言**（Pascal、C）。新增源语言是已文档化流程。
 - **不再生成 README/`.md` 文档**：所有构建与运行说明由本指南承载，或由 `setup_*_tests.ps1` 的内嵌帮助携带。
@@ -1472,10 +1481,10 @@ flowchart LR
 
 未来版本将继续扩展，包括但不限于：
 
-- 系统语言：Nim、D、OCaml。
-- JVM：Kotlin、Scala。
-- .NET：F#、VB.NET。
-- 函数式：Haskell、Elixir、Clojure。
+- 系统语言：D、OCaml。
+- JVM：Scala。
+- .NET：F#。
+- 函数式：Haskell、Clojure。
 - 脚本：PHP、Perl、Lua。
 - 领域专用：MATLAB、Wolfram Language。
 

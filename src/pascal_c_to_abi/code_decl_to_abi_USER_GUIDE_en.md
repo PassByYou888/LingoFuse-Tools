@@ -68,7 +68,7 @@
 **What changed in this version**:
 
 - **No README/`.md` documentation is generated any more**: all build and run instructions live in this guide, or are carried by the generated scripts themselves (the scripts embed help and next-step hints).
-- **The target language set expanded substantially**: from 4 to **17** (see Chapter 3).
+- **The target language set expanded substantially**: from 4 to **26** (see Chapter 3).
 - **Tests and build scripts are embedded**: besides the code, each language also ships its test programs and a set of `setup_*_tests.ps1` environment initialization scripts; the build files specific to each language ecosystem (CMake / Maven / Cargo / Pub / rebar3 / gcc compile scripts) are emitted by the generator too.
 
 The tool has **three front ends sharing one backend**:
@@ -161,7 +161,7 @@ Both tools share the same input format, intermediate model and type system; they
 
 ### 3.1 Current status
 
-The tool currently ships **17 target languages**, each with a service side, a caller side and test programs; 13 of them additionally ship `setup_*_tests.ps1` environment initialization scripts, while Pascal / Python / C# rely on their test unit or module entry point and C++ relies on `CMakeLists.txt` for the build.
+The tool currently ships **26 target languages**, each with a service side, a caller side and test programs; 22 of them additionally ship `setup_*_tests.ps1` environment initialization scripts, while Pascal / Python / C# rely on their test unit or module entry point and C++ relies on `CMakeLists.txt` for the build.
 
 | # | Target language | `--lang` ID | Service | Caller | Test programs | Setup script | Ecosystem build files |
 |---|----------|------------|:-------:|:------:|:---------:|:----------:|--------------|
@@ -182,6 +182,15 @@ The tool currently ships **17 target languages**, each with a service side, a ca
 | 15 | **Fortran** | `fortran` | ✅ | ✅ | ✅ | `setup_fortran_tests.ps1` | — (compiled directly with gcc/gfortran) |
 | 16 | **Dart** | `dart` | ✅ | ✅ | ✅ | `setup_dart_tests.ps1` | `pubspec.yaml` |
 | 17 | **R** | `r` | ✅ | ✅ | ✅ | `setup_R_tests.ps1` | — |
+| 18 | **Nim** | `nim` | ✅ | ✅ | ✅ | `setup_nim_tests.ps1` | — |
+| 19 | **Kotlin** | `kotlin` | ✅ | ✅ | ✅ | `setup_kotlin_tests.ps1` | — |
+| 20 | **Visual Basic (.NET)** | `vb` | ✅ | ✅ | ✅ | `setup_vb_tests.ps1` | — |
+| 21 | **V** | `v` | ✅ | ✅ | ✅ | `setup_v_tests.ps1` | — |
+| 22 | **Odin** | `odin` | ✅ | ✅ | ✅ | `setup_odin_tests.ps1` | — |
+| 23 | **Elixir** | `elixir` | ✅ | ✅ | ✅ | `setup_elixir_tests.ps1` | — |
+| 24 | **Lean 4** | `lean4` | ✅ | ✅ | ✅ | `setup_lean4_tests.ps1` | — |
+| 25 | **Gleam** | `gleam` | ✅ | ✅ | ✅ | `setup_gleam_tests.ps1` | — |
+| 26 | **MoonBit** | `moonbit` | ✅ | ✅ | ✅ | `setup_moonbit_tests.ps1` | — |
 
 **Source languages**: `pascal`, `c`.
 
@@ -1392,7 +1401,7 @@ That is exactly the profile **high-concurrency service meshes and microservice b
 
 ### 16.5 Cross-language mixing
 
-The wire format is language-agnostic. Any language that correctly implements the encoder and decoder can talk to any other. The 17 current backends produce **byte-for-byte identical** wire formats for the same signature.
+The wire format is language-agnostic. Any language that correctly implements the encoder and decoder can talk to any other. The 26 current backends produce **byte-for-byte identical** wire formats for the same signature.
 
 ---
 
@@ -1450,7 +1459,7 @@ The wire format is language-agnostic. Any language that correctly implements the
 
 ### 17.4 Where to look next
 
-- **Pascal / Python / C++ / C# / the other 17** — the `setup_*_tests.ps1 -Help` output is that language's environment manual; the script's header comments carry the build instructions too.
+- **Pascal / Python / C++ / C# / the other 22** — the `setup_*_tests.ps1 -Help` output is that language's environment manual; the script's header comments carry the build instructions too.
 - **Wire-level questions** — Chapter 16 gives the precise byte layout for each API.
 
 ---
@@ -1459,7 +1468,7 @@ The wire format is language-agnostic. Any language that correctly implements the
 
 ### 18.1 Current limitations
 
-- **17 target languages** (Pascal, Python, C++, C#, Rust, Go, Java, Node.js, TypeScript, Erlang, Julia, Zig, Swift, Ruby, Fortran, Dart, R). Full JavaScript coverage is handled by `code_decl_to_json_abi`.
+- **26 target languages** (Pascal, Python, C++, C#, Rust, Go, Java, Node.js, TypeScript, Erlang, Julia, Zig, Swift, Ruby, Fortran, Dart, R, Nim, Kotlin, Visual Basic (.NET), V, Odin, Elixir, Lean 4, Gleam, MoonBit). Full JavaScript coverage is handled by `code_decl_to_json_abi`.
 - **Three type families** (integer, float, string). Complex types must be serialized to `string` by the caller.
 - **Two source languages** (Pascal, C). Adding a source language is a documented process.
 - **No README/`.md` documentation is generated any more**: all build and run instructions live in this guide, or in the embedded help of `setup_*_tests.ps1`.
@@ -1472,10 +1481,10 @@ The generator backend is designed to **support an unbounded number of target lan
 
 Future versions will keep expanding, including but not limited to:
 
-- systems languages: Nim, D, OCaml.
-- JVM: Kotlin, Scala.
-- .NET: F#, VB.NET.
-- functional: Haskell, Elixir, Clojure.
+- systems languages: D, OCaml.
+- JVM: Scala.
+- .NET: F#.
+- functional: Haskell, Clojure.
 - scripting: PHP, Perl, Lua.
 - domain-specific: MATLAB, Wolfram Language.
 

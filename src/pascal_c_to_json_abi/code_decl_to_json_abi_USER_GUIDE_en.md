@@ -26,7 +26,7 @@
 >
 > A single `Generate` call now produces the code for **every target language** in one shot, plus the CMake build scripts and the C++ test driver.
 >
-> **The extra content in this Chinese expanded edition** — on top of the English original v3: the complete language support matrix (covering all 20 target languages registered in the `.lpr`), the artifact list and example file names for each target language, a behavior description for each generator unit, the bridge program's lifecycle and the three process layouts in detail, more troubleshooting entries, more complete MCP tool call examples, minimal and complete embedding examples of the programmatic interface, a quick reference for error codes and exception types, a glossary, **build and deployment in practice**, **a complete walkthrough of a typical workflow**, and **a cross-reference of interface-contract sources**. This edition is **substantially larger** than the English original.
+> **The extra content in this Chinese expanded edition** — on top of the English original v3: the complete language support matrix (covering all 29 target languages registered in the `.lpr`, plus one `bridge` helper registration), the artifact list and example file names for each target language, a behavior description for each generator unit, the bridge program's lifecycle and the three process layouts in detail, more troubleshooting entries, more complete MCP tool call examples, minimal and complete embedding examples of the programmatic interface, a quick reference for error codes and exception types, a glossary, **build and deployment in practice**, **a complete walkthrough of a typical workflow**, and **a cross-reference of interface-contract sources**. This edition is **substantially larger** than the English original.
 
 ---
 
@@ -125,7 +125,7 @@ You give it one Pascal unit (`.pas` / `.pp` / `.p`) or one C header (`.h` / `.hp
 
 ### 1.3 Which target languages are supported
 
-The target languages actually registered by this toolchain (per the `uses` list in the `.lpr` file) cover the following 20:
+The target languages actually registered by this toolchain (per the `uses` list in the `.lpr` file) cover the following 29; `--list-languages` also shows one `bridge` helper ID, for 30 registered IDs in total:
 
 | # | Target language | Service | Caller | Test programs | Build scripts | Notes |
 |:-:|----------|:------:|:------:|:--------:|:--------:|------|
@@ -149,7 +149,16 @@ The target languages actually registered by this toolchain (per the `uses` list 
 | 18 | **Fortran** | ✅ | ✅ | ✅ | ✅ | `iso_c_binding` |
 | 19 | **Julia** | ✅ | ✅ | ✅ | ✅ | `LingoFuse` + `JSON3` |
 | 20 | **R** | ✅ | ✅ | ✅ | ✅ | `lingofuse` + `jsonlite` + `httr` + `future` |
-| 21 | **Bridge launch script** | — | — | — | ✅ | `launch_bridge.ps1` |
+| 21 | **Nim** | ✅ | ✅ | ✅ | ✅ | `setup_nim_json_tests.ps1` |
+| 22 | **Kotlin** | ✅ | ✅ | ✅ | ✅ | `setup_kotlin_json_tests.ps1` |
+| 23 | **Visual Basic (.NET)** | ✅ | ✅ | ✅ | ✅ | `setup_vb_json_tests.ps1` |
+| 24 | **V** | ✅ | ✅ | ✅ | ✅ | `setup_v_json_tests.ps1` |
+| 25 | **Odin** | ✅ | ✅ | ✅ | ✅ | `setup_odin_json_tests.ps1` |
+| 26 | **Elixir** | ✅ | ✅ | ✅ | ✅ | `setup_elixir_json_tests.ps1` |
+| 27 | **Lean 4** | ✅ | ✅ | ✅ | ✅ | `setup_lean4_json_tests.ps1` |
+| 28 | **Gleam** | ✅ | ✅ | ✅ | ✅ | `setup_gleam_json_tests.ps1` |
+| 29 | **MoonBit** | ✅ | ✅ | ✅ | ✅ | `setup_moonbit_json_tests.ps1` |
+| 30 | **Bridge launch script** | — | — | — | ✅ | `launch_bridge.ps1` |
 
 > **Important**: the complete build commands, dependencies, environment variables and troubleshooting table for each target language are **no longer carried by a generated `.md`** (the new version removed `.md` generation). In its place:
 >
@@ -3749,7 +3758,16 @@ No parameters.
 | 18 | Fortran | ✅ | ✅ | ✅ | ✅ | `lf_fortran_mod.f90`, `lf_fortran.cpp` | gfortran 9+ |
 | 19 | Julia | ✅ | ✅ | ✅ | ✅ | `LingoFuse`, `JSON3` | Julia 1.9+, `--threads=2` |
 | 20 | R | ✅ | ✅ | ✅ | ✅ | `lingofuse`, `jsonlite`, `httr`, `future` | R 4.0+ |
-| 21 | Bridge launch | — | — | — | ✅ | `bridge.py` | PowerShell 5.1+ |
+| 21 | Nim | ✅ | ✅ | ✅ | ✅ | see generated setup script | Nim toolchain |
+| 22 | Kotlin | ✅ | ✅ | ✅ | ✅ | see generated setup script | JDK + Kotlin toolchain |
+| 23 | Visual Basic (.NET) | ✅ | ✅ | ✅ | ✅ | see generated setup script | .NET SDK |
+| 24 | V | ✅ | ✅ | ✅ | ✅ | see generated setup script | V compiler |
+| 25 | Odin | ✅ | ✅ | ✅ | ✅ | see generated setup script | Odin toolchain |
+| 26 | Elixir | ✅ | ✅ | ✅ | ✅ | see generated setup script | Elixir / Erlang OTP |
+| 27 | Lean 4 | ✅ | ✅ | ✅ | ✅ | see generated setup script | Lean 4 toolchain |
+| 28 | Gleam | ✅ | ✅ | ✅ | ✅ | see generated setup script | Gleam toolchain |
+| 29 | MoonBit | ✅ | ✅ | ✅ | ✅ | see generated setup script | MoonBit toolchain |
+| 30 | Bridge launch | — | — | — | ✅ | `bridge.py` | PowerShell 5.1+ |
 
 **Notes**:
 

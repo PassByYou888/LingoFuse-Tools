@@ -12,7 +12,7 @@
 
 [下载预构建包](https://github.com/PassByYou888/LingoFuse-Tools/releases/tag/pre_build)
 
-> **作者的话**：这个仓库也是自用顺手开源的。它解决的问题很具体——我改一次 Pascal 声明，不想再手动同步 20 种语言的调用代码和测试断言。它不追求成为“通用代码生成框架”，也不做社区运营。MIT，拿去用。
+> **作者的话**：这个仓库也是自用顺手开源的。它解决的问题很具体——我改一次 Pascal 声明，不想再手动同步 29 种语言的调用代码和测试断言。它不追求成为“通用代码生成框架”，也不做社区运营。MIT，拿去用。
 
 ---
 
@@ -82,11 +82,29 @@ LingoFuse-Tools 做的事只有一件：**把“接口”从“维护物”变�
 
 **R**：✅ Service、Call、Test、Setup。
 
-**17 种目标语言，全部同时具备 Service 与 Call 生成能力。**
+**Nim**：✅ Service、Call、Test、Setup。
+
+**Kotlin**：✅ Service、Call、Test、Setup。
+
+**Visual Basic (.NET)**：✅ Service、Call、Test、Setup。
+
+**V**：✅ Service、Call、Test、Setup。
+
+**Odin**：✅ Service、Call、Test、Setup。
+
+**Elixir**：✅ Service、Call、Test、Setup。
+
+**Lean 4**：✅ Service、Call、Test、Setup。
+
+**Gleam**：✅ Service、Call、Test、Setup。
+
+**MoonBit**：✅ Service、Call、Test、Setup。
+
+**26 种目标语言，全部同时具备 Service 与 Call 生成能力。**
 
 ### `code_decl_to_json_abi` — HTTP/JSON 线
 
-**Pascal / Python / C++ / C# / Rust / Go / Java / Node.js / TypeScript / Erlang / Julia / Zig / Swift / Ruby / Fortran / Dart / R**：✅ Service、Call；备注：17 种，与 ABI 线一致。
+**Pascal / Python / C++ / C# / Rust / Go / Java / Node.js / TypeScript / Erlang / Julia / Zig / Swift / Ruby / Fortran / Dart / R / Nim / Kotlin / Visual Basic (.NET) / V / Odin / Elixir / Lean 4 / Gleam / MoonBit**：✅ Service、Call；备注：26 种，与 ABI 线一致。
 
 **JavaScript（浏览器）**：❌ Service；✅ Call；备注：**仅 Call 侧**。
 
@@ -94,7 +112,7 @@ LingoFuse-Tools 做的事只有一件：**把“接口”从“维护物”变�
 
 **Delphi**：❌ Service；✅ Call；备注：**仅 Call 侧**。
 
-**JSON 线覆盖 20 种目标语言，其中 3 种（JS / PHP / Delphi）只有 Call 侧。**
+**JSON 线覆盖 29 种目标语言，其中 3 种（JS / PHP / Delphi）只有 Call 侧；另有 `bridge` 作为桥接转发器注册，因此 `--list-languages` 显示 30 个注册 ID。**
 
 ### `code_decl_to_mcp` — MCP 线
 
@@ -110,13 +128,13 @@ LingoFuse-Tools 做的事只有一件：**把“接口”从“维护物”变�
 
 ### 汇总
 
-**`code_decl_to_abi`**：Service 语言数：17；Call 语言数：17；合计涉及语言数：**17**。
+**`code_decl_to_abi`**：Service 语言数：26；Call 语言数：26；合计涉及语言数：**26**。
 
-**`code_decl_to_json_abi`**：Service 语言数：17；Call 语言数：20；合计涉及语言数：**20**。
+**`code_decl_to_json_abi`**：Service 语言数：26；Call 语言数：29；合计涉及语言数：**29**（不含 `bridge` 辅助注册项）。
 
 **`code_decl_to_mcp`**：Service 语言数：4；Call 语言数：4；合计涉及语言数：**4**。
 
-**三线去重合计**：Service 语言数：—；Call 语言数：—；合计涉及语言数：**20**。
+**三线去重合计**：Service 语言数：26；Call 语言数：29；合计涉及语言数：**29**。
 
 > **Delphi、PHP、JavaScript（浏览器）只在 JSON 线出现，且只有 Call 侧。** 它们没有 Service 生成能力，也没有 ABI / MCP 生成器。
 
@@ -180,11 +198,11 @@ lazbuild -B src/pascal_c_to_mcp/code_decl_to_mcp.lpi
 **CLI 示例**：
 
 ```bash
-# Pascal → 二进制 ABI（17 种语言之一）
+# Pascal → 二进制 ABI（26 种语言之一）
 code_decl_to_abi calculator.pas
 # 产物包含：calculator_service.hpp + calculator_call.hpp + 测试 + CMake
 
-# C++ 头文件 → HTTP/JSON ABI（20 种语言，含仅 Call 的 JS/PHP/Delphi）
+# C++ 头文件 → HTTP/JSON ABI（29 种语言，含仅 Call 的 JS/PHP/Delphi）
 code_decl_to_json_abi ComplexTestUnit.h
 # 产物包含：calculator_service.hpp + bridge 配置 + HTML 测试页
 
@@ -215,11 +233,11 @@ code_decl_to_mcp calculator.pas
 - `src/pascal_c_to_abi/code_decl_to_abi.lpr` — 主程序（CLI/GUI 分发）
 - `src/pascal_c_to_abi/code_decl_to_abi_frm.pas`
 - `src/pascal_c_to_abi/code_decl_to_abi_cmdline.pas`
-- `src/pascal_c_to_abi/*_abi_*_generator_tool.pas` — 17 种语言的生成器
+- `src/pascal_c_to_abi/*_abi_*_generator_tool.pas` — 26 种语言的生成器
 - `src/pascal_c_to_abi/*_rule.md / *Knowledge*.md` — 输入契约 + 踩坑库
 - `src/pascal_c_to_json_abi` — code_decl_to_json_abi（HTTP/JSON）
 - `src/pascal_c_to_json_abi/http_bridge_setup_generator_tool.pas` — bridge 启动脚本
-- `src/pascal_c_to_json_abi/http_*_abi_*_generator_tool.pas` — 20 种语言的生成器
+- `src/pascal_c_to_json_abi/http_*_abi_*generator_tool.pas` — 29 种语言的生成器（含桥接辅助单元）
 - `src/pascal_c_to_mcp` — code_decl_to_mcp（MCP）
 - `src/pascal_c_to_mcp/*_mcp_generator_tool.pas` — 4 种语言的生成器
 - `src/pascal_c_to_mcp/MCP_API_Contract.md`
@@ -236,7 +254,7 @@ code_decl_to_mcp calculator.pas
 - **接口天然是“对象进、对象出”的人**：三个 ABI 家族之外的类型会被丢弃。你需要先在声明层面做序列化决策，这不是生成器替你做的事。
 - **需要成熟社区、Stack Overflow 问答、第三方教程的人**：单人维护，Issue 会回，但没有 SLA。
 
-**反过来**：如果你需要**把一组已经在用的 Pascal / C 函数，以最小的手工维护成本暴露给 20 种语言**，并且你接受“只支持整数 / 浮点 / 字符串、复杂结构自己序列化成字符串”这个边界，那这个仓库是目前能找到的最接近“单一真相源”的实现。
+**反过来**：如果你需要**把一组已经在用的 Pascal / C 函数，以最小的手工维护成本暴露给 29 种语言**，并且你接受“只支持整数 / 浮点 / 字符串、复杂结构自己序列化成字符串”这个边界，那这个仓库是目前能找到的最接近“单一真相源”的实现。
 
 ---
 

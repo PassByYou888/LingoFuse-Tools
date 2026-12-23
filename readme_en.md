@@ -12,7 +12,7 @@
 
 [Download the pre-built package](https://github.com/PassByYou888/LingoFuse-Tools/releases/tag/pre_build)
 
-> **A note from the author**: this repository was open-sourced simply because it was convenient for my own use. The problem it solves is very specific — I change a Pascal declaration once and do not want to manually sync call code and test assertions across 20 languages. It does not aim to be a "general-purpose code generation framework", and it does no community management. MIT, take it and use it.
+> **A note from the author**: this repository was open-sourced simply because it was convenient for my own use. The problem it solves is very specific — I change a Pascal declaration once and do not want to manually sync call code and test assertions across 29 languages. It does not aim to be a "general-purpose code generation framework", and it does no community management. MIT, take it and use it.
 
 ---
 
@@ -82,11 +82,29 @@ All three tables below **rely solely on the generator files in the repository's 
 
 **R**: ✅ Service, Call, Test, Setup.
 
-**17 target languages, all with both Service and Call generation capability.**
+**Nim**: ✅ Service, Call, Test, Setup.
+
+**Kotlin**: ✅ Service, Call, Test, Setup.
+
+**Visual Basic (.NET)**: ✅ Service, Call, Test, Setup.
+
+**V**: ✅ Service, Call, Test, Setup.
+
+**Odin**: ✅ Service, Call, Test, Setup.
+
+**Elixir**: ✅ Service, Call, Test, Setup.
+
+**Lean 4**: ✅ Service, Call, Test, Setup.
+
+**Gleam**: ✅ Service, Call, Test, Setup.
+
+**MoonBit**: ✅ Service, Call, Test, Setup.
+
+**26 target languages, all with both Service and Call generation capability.**
 
 ### `code_decl_to_json_abi` — the HTTP/JSON line
 
-**Pascal / Python / C++ / C# / Rust / Go / Java / Node.js / TypeScript / Erlang / Julia / Zig / Swift / Ruby / Fortran / Dart / R**: ✅ Service, Call; Notes: 17 languages, consistent with the ABI line.
+**Pascal / Python / C++ / C# / Rust / Go / Java / Node.js / TypeScript / Erlang / Julia / Zig / Swift / Ruby / Fortran / Dart / R / Nim / Kotlin / Visual Basic (.NET) / V / Odin / Elixir / Lean 4 / Gleam / MoonBit**: ✅ Service, Call; Notes: 26 languages, consistent with the ABI line.
 
 **JavaScript (browser)**: ❌ Service; ✅ Call; Notes: **Call side only**.
 
@@ -94,7 +112,7 @@ All three tables below **rely solely on the generator files in the repository's 
 
 **Delphi**: ❌ Service; ✅ Call; Notes: **Call side only**.
 
-**The JSON line covers 20 target languages, of which 3 (JS / PHP / Delphi) have only the Call side.**
+**The JSON line covers 29 target languages, of which 3 (JS / PHP / Delphi) have only the Call side; `bridge` is also registered as a helper forwarder, so `--list-languages` reports 30 registered IDs.**
 
 ### `code_decl_to_mcp` — the MCP line
 
@@ -110,13 +128,13 @@ All three tables below **rely solely on the generator files in the repository's 
 
 ### Summary
 
-**`code_decl_to_abi`**: Service languages: 17; Call languages: 17; Total languages involved: **17**.
+**`code_decl_to_abi`**: Service languages: 26; Call languages: 26; Total languages involved: **26**.
 
-**`code_decl_to_json_abi`**: Service languages: 17; Call languages: 20; Total languages involved: **20**.
+**`code_decl_to_json_abi`**: Service languages: 26; Call languages: 29; Total languages involved: **29** (excluding the `bridge` helper registration).
 
 **`code_decl_to_mcp`**: Service languages: 4; Call languages: 4; Total languages involved: **4**.
 
-**Total across the three lines (deduplicated)**: Service languages: —; Call languages: —; Total languages involved: **20**.
+**Total across the three lines (deduplicated)**: Service languages: 26; Call languages: 29; Total languages involved: **29**.
 
 > **Delphi, PHP and JavaScript (browser) appear only on the JSON line, and only on the Call side.** They have no Service generation capability, and no ABI / MCP generators.
 
@@ -180,11 +198,11 @@ lazbuild -B src/pascal_c_to_mcp/code_decl_to_mcp.lpi
 **CLI examples**:
 
 ```bash
-# Pascal -> binary ABI (one of 17 languages)
+# Pascal -> binary ABI (one of 26 languages)
 code_decl_to_abi calculator.pas
 # Products include: calculator_service.hpp + calculator_call.hpp + tests + CMake
 
-# C++ header file -> HTTP/JSON ABI (20 languages, including Call-only JS/PHP/Delphi)
+# C++ header file -> HTTP/JSON ABI (29 languages, including Call-only JS/PHP/Delphi)
 code_decl_to_json_abi ComplexTestUnit.h
 # Products include: calculator_service.hpp + bridge configuration + HTML test page
 
@@ -215,11 +233,11 @@ Every tool ships with a knowledge base whose content is not "a tutorial written 
 - `src/pascal_c_to_abi/code_decl_to_abi.lpr` — <- main program (CLI/GUI dispatch)
 - `src/pascal_c_to_abi/code_decl_to_abi_frm.pas`
 - `src/pascal_c_to_abi/code_decl_to_abi_cmdline.pas`
-- `src/pascal_c_to_abi/*_abi_*_generator_tool.pas` — <- generators for 17 languages
+- `src/pascal_c_to_abi/*_abi_*_generator_tool.pas` — <- generators for 26 languages
 - `src/pascal_c_to_abi/*_rule.md / *Knowledge*.md` — <- input contracts + pitfall library
 - `src/pascal_c_to_json_abi` — <- code_decl_to_json_abi (HTTP/JSON)
 - `src/pascal_c_to_json_abi/http_bridge_setup_generator_tool.pas` — <- bridge startup script
-- `src/pascal_c_to_json_abi/http_*_abi_*_generator_tool.pas` — <- generators for 20 languages
+- `src/pascal_c_to_json_abi/http_*_abi_*generator_tool.pas` — <- generators for 29 languages (plus bridge helper unit)
 - `src/pascal_c_to_mcp` — <- code_decl_to_mcp (MCP)
 - `src/pascal_c_to_mcp/*_mcp_generator_tool.pas` — <- generators for 4 languages
 - `src/pascal_c_to_mcp/MCP_API_Contract.md`
@@ -236,7 +254,7 @@ In every tool directory, **generator units sit side by side with knowledge bases
 - **People whose interfaces are inherently "object in, object out"**: types outside the three ABI families are dropped. You need to make a serialization decision at the declaration level first; that is not something the generator does for you.
 - **People who need a mature community, Stack Overflow Q&A, and third-party tutorials**: it is maintained by one person; Issues get answered, but there is no SLA.
 
-**Conversely**: if you need to **expose a set of Pascal / C functions you are already using to 20 languages with minimal manual maintenance cost**, and you accept the boundary of "only integers / floats / strings, complex structures are serialized into strings yourself", then this repository is the implementation closest to a "single source of truth" that can be found today.
+**Conversely**: if you need to **expose a set of Pascal / C functions you are already using to 29 languages with minimal manual maintenance cost**, and you accept the boundary of "only integers / floats / strings, complex structures are serialized into strings yourself", then this repository is the implementation closest to a "single source of truth" that can be found today.
 
 ---
 
