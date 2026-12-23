@@ -21,7 +21,15 @@ uses
   py_mcp_generator_tool,
   cpp_mcp_generator_tool,
   code_decl_to_mcp_api_tool_provider_unit,
-  code_decl_to_mcp_cmdline, cmake_for_cpp_mcp_generator_tool, csharp_mcp_generator_tool;
+  code_decl_to_mcp_cmdline, cmake_for_cpp_mcp_generator_tool, csharp_mcp_generator_tool,
+  mcp_generator_common_tool,
+  rust_mcp_generator_tool, js_mcp_generator_tool, go_mcp_generator_tool,
+  jvm_mcp_generator_tool, ruby_mcp_generator_tool, dart_mcp_generator_tool,
+  swift_mcp_generator_tool, zig_mcp_generator_tool, nim_mcp_generator_tool,
+  vb_mcp_generator_tool, elixir_mcp_generator_tool, erlang_mcp_generator_tool,
+  julia_mcp_generator_tool, r_mcp_generator_tool, fortran_mcp_generator_tool,
+  lean4_mcp_generator_tool, gleam_mcp_generator_tool, moonbit_mcp_generator_tool,
+  v_mcp_generator_tool, odin_mcp_generator_tool;
 
   {$R *.res}
 
