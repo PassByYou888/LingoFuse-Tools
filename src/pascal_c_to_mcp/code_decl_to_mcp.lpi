@@ -176,6 +176,10 @@
         <IsPartOfProject Value="True"/>
       </Unit>
       <Unit>
+        <Filename Value="tcl_mcp_generator_tool.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
         <Filename Value="perl_mcp_generator_tool.pas"/>
         <IsPartOfProject Value="True"/>
       </Unit>

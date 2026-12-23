@@ -58,7 +58,7 @@ uses
   ruby_mcp_generator_tool, dart_mcp_generator_tool, swift_mcp_generator_tool, zig_mcp_generator_tool,
   nim_mcp_generator_tool, vb_mcp_generator_tool, elixir_mcp_generator_tool, erlang_mcp_generator_tool,
   julia_mcp_generator_tool, r_mcp_generator_tool, fortran_mcp_generator_tool, lean4_mcp_generator_tool,
-  gleam_mcp_generator_tool, moonbit_mcp_generator_tool, v_mcp_generator_tool, odin_mcp_generator_tool, perl_mcp_generator_tool, luajit_mcp_generator_tool, d_mcp_generator_tool, fsharp_mcp_generator_tool, scala_mcp_generator_tool,
+  gleam_mcp_generator_tool, moonbit_mcp_generator_tool, v_mcp_generator_tool, odin_mcp_generator_tool, perl_mcp_generator_tool, luajit_mcp_generator_tool, d_mcp_generator_tool, fsharp_mcp_generator_tool, scala_mcp_generator_tool, tcl_mcp_generator_tool,
   Z.Pascal_Func_Model, Z.Pascal_Func_Tool;
 
 type
@@ -962,6 +962,11 @@ begin
     try if L <> nil then SaveListToFile(L, UnitName + '_tool_provider.scala', SavedPath); finally DisposeObjectAndNil(L); end;
     L := GenerateScalaMCPReadme(FuncModel);
     try if L <> nil then SaveListToFile(L, UnitName + '_tool_provider_scala.md', SavedPath); finally DisposeObjectAndNil(L); end;
+
+    L := GenerateTclMCPCode(FuncModel);
+    try if L <> nil then SaveListToFile(L, UnitName + '_tool_provider.tcl', SavedPath); finally DisposeObjectAndNil(L); end;
+    L := GenerateTclMCPReadme(FuncModel);
+    try if L <> nil then SaveListToFile(L, UnitName + '_tool_provider_tcl.md', SavedPath); finally DisposeObjectAndNil(L); end;
 
     L := GenerateJuliaMCPCode(FuncModel);
     try if L <> nil then SaveListToFile(L, UnitName + '_tool_provider.jl', SavedPath); finally DisposeObjectAndNil(L); end;

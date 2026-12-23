@@ -29,7 +29,7 @@ uses
   vb_mcp_generator_tool, elixir_mcp_generator_tool, erlang_mcp_generator_tool,
   julia_mcp_generator_tool, r_mcp_generator_tool, fortran_mcp_generator_tool,
   lean4_mcp_generator_tool, gleam_mcp_generator_tool, moonbit_mcp_generator_tool,
-  v_mcp_generator_tool, odin_mcp_generator_tool, perl_mcp_generator_tool, luajit_mcp_generator_tool, d_mcp_generator_tool, fsharp_mcp_generator_tool, scala_mcp_generator_tool;
+  v_mcp_generator_tool, odin_mcp_generator_tool, perl_mcp_generator_tool, luajit_mcp_generator_tool, d_mcp_generator_tool, fsharp_mcp_generator_tool, scala_mcp_generator_tool, tcl_mcp_generator_tool;
 
   {$R *.res}
 
