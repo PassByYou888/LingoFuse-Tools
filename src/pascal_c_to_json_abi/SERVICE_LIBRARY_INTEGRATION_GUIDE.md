@@ -26,7 +26,7 @@
 >
 > **关于语言支持的三个重要事实**：
 >
-> 1. **Service 侧必须用 LingoFuse 原生库**。所有 17 种支持 Service 的语言（Pascal / Python / C++ / C# / Node.js / TypeScript / Rust / Go / Java / Dart / Swift / Ruby / Zig / Erlang / Fortran / Julia / R）都依赖 LingoFuse 原生库。
+> 1. **Service 侧必须用 LingoFuse 原生库**。本文详细展开的原有 17 种支持 Service 的语言（Pascal / Python / C++ / C# / Node.js / TypeScript / Rust / Go / Java / Dart / Swift / Ruby / Zig / Erlang / Fortran / Julia / R）均依赖 LingoFuse 原生库；新增 9 种同样依赖原生库。
 > 2. **三种语言没有 Service 侧**：JavaScript（浏览器）、PHP、Delphi。这三种语言只能做 Call。
 > 3. **平台支持受 LingoFuse 原生库限制**：Windows / Linux / macOS（桌面 / 服务器）。**不支持 iOS / Android / WASM / 嵌入式**——即使语言本身支持这些平台。
 
@@ -193,7 +193,7 @@ ipc:<UnitName>_http_json
 
 ## 3. Service 的三件套初始化
 
-所有 17 种语言的 Service 侧都遵循同一个初始化模式：
+原有 17 种及新增 9 种共 26 种 Service 语言的 Service 侧都遵循同一个初始化模式：
 
 1. `prepareService(endpoint, endpoint)`：监听 mesh 端点，成为 beacon。
 2. 创建 App + 注册 API：`App = LF_CreateAppEx(name, desc)`；对每个 API 调用 `LF_RegisterCallEx(App, api_name, desc, trigger, callback)`，或使用语言绑定的等价物。
@@ -244,8 +244,17 @@ ipc:<UnitName>_http_json
 | 15 | Fortran | ✅ | ✅ `lf_fortran_mod` |
 | 16 | Julia | ✅ | ✅ `LingoFuse` Julia 绑定 |
 | 17 | R | ✅ | ✅ `lingofuse` R 包 |
+| 18 | Nim | ✅ | ✅ 对应语言绑定（见该语言 README） |
+| 19 | Kotlin | ✅ | ✅ 对应语言绑定（见该语言 README） |
+| 20 | Visual Basic (.NET) | ✅ | ✅ 对应语言绑定（见该语言 README） |
+| 21 | V | ✅ | ✅ 对应语言绑定（见该语言 README） |
+| 22 | Odin | ✅ | ✅ 对应语言绑定（见该语言 README） |
+| 23 | Elixir | ✅ | ✅ 对应语言绑定（见该语言 README） |
+| 24 | Lean 4 | ✅ | ✅ 对应语言绑定（见该语言 README） |
+| 25 | Gleam | ✅ | ✅ 对应语言绑定（见该语言 README） |
+| 26 | MoonBit | ✅ | ✅ 对应语言绑定（见该语言 README） |
 
-**全部 17 种语言都依赖 LingoFuse 原生库**。**没有"纯 HTTP Service"这种模式**——Service 侧永远是 LingoFuse mesh 节点。
+**全部 26 种 Service 语言都依赖 LingoFuse 原生库**。**没有"纯 HTTP Service"这种模式**——Service 侧永远是 LingoFuse mesh 节点。
 
 ### 4.2 不支持 Service 的语言
 
@@ -259,7 +268,7 @@ ipc:<UnitName>_http_json
 
 ### 4.3 平台与操作系统
 
-**所有 17 种语言的 Service 侧平台支持 = LingoFuse 原生库的支持范围**。
+**所有 26 种 Service 语言的 Service 侧平台支持 = LingoFuse 原生库的支持范围**。
 
 | 操作系统 | 支持 | 备注 |
 |----------|:----:|------|
@@ -2330,9 +2339,9 @@ quit(save = "no", status = 0)
 
 | 操作系统 | Service 支持 | 备注 |
 |----------|:------------:|------|
-| **Windows（x86 / x64 / arm64）** | ✅ 全部 17 种语言 | 需要 `LingoFuse64.dll` + `z_ipc_64.dll` |
-| **Linux（x64 / arm64）** | ✅ 全部 17 种语言 | 需要 `liblingofuse.so` + `libz_ipc_64.so` |
-| **macOS（x64 / arm64）** | ✅ 全部 17 种语言 | 需要 `liblingofuse.dylib` |
+| **Windows（x86 / x64 / arm64）** | ✅ 全部 26 种语言 | 需要 `LingoFuse64.dll` + `z_ipc_64.dll` |
+| **Linux（x64 / arm64）** | ✅ 全部 26 种语言 | 需要 `liblingofuse.so` + `libz_ipc_64.so` |
+| **macOS（x64 / arm64）** | ✅ 全部 26 种语言 | 需要 `liblingofuse.dylib` |
 | **iOS / iPadOS** | ❌ | LingoFuse 原生库不支持 |
 | **Android** | ❌ | LingoFuse 原生库不支持 |
 | **WASM** | ❌ | LingoFuse 原生库不支持 |

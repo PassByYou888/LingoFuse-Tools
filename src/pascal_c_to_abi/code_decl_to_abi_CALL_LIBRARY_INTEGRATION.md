@@ -2,6 +2,8 @@
 
 # code_decl_to_abi — 各语言 Call 库接入指南
 
+> **更新说明（2026-12-23）**：`code_decl_to_abi` 已扩展到 **26 种 ABI 目标语言**（新增 Nim、Kotlin、Visual Basic (.NET)、V、Odin、Elixir、Lean 4、Gleam、MoonBit）。本文档的逐语言示例仍按原有 **17 种**语言展开；新增 9 种的生成、构建与测试说明见 `code_decl_to_abi_TESTING_GUIDE.md` 与 `code_decl_to_abi_USER_GUIDE.md`。文中的“17 种”均指本文详细覆盖的原有 17 种。
+
 > **文档定位**: 详细说明 `code_decl_to_abi` 生成的 **Call 库**（调用侧）在 17 种目标语言中的接入方式，涵盖每个库支持的调用变体、异步能力、开发平台要求、操作系统支持、依赖包、安装方式、最小接入代码与关键注意事项。
 >
 > **前置阅读**: `code_decl_to_abi_USER_GUIDE.md`（整体工具与工作流）、`code_decl_to_abi_TESTING_GUIDE.md`（测试方法与验证）。
@@ -1786,7 +1788,7 @@ Erlang 的生成器只生成了 `_async`、`_uid_async`、`_p2p_async` 三种异
 
 ### Q4: UID 变体在哪些语言里可用？
 
-**所有 17 种语言**都支持。但 **Fortran / R 只支持 UID 同步**（无 UID async）；**Erlang 有 `_uid` 与 `_uid_async`，但无 `_uid_async_sequenced`**。详见 [§2.1](#21-变体数量)。
+**本文覆盖的 17 种语言**都支持。但 **Fortran / R 只支持 UID 同步**（无 UID async）；**Erlang 有 `_uid` 与 `_uid_async`，但无 `_uid_async_sequenced`**。详见 [§2.1](#21-变体数量)。
 
 ### Q5: 同一个进程里调用多个 service 需要不同的 TargetApp 吗？
 

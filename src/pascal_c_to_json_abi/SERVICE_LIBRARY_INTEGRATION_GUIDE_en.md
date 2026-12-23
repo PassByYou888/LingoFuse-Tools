@@ -26,7 +26,7 @@
 >
 > **Three important facts about language support**:
 >
-> 1. **The Service side must use the LingoFuse native library.** All 17 languages that support the Service side (Pascal / Python / C++ / C# / Node.js / TypeScript / Rust / Go / Java / Dart / Swift / Ruby / Zig / Erlang / Fortran / Julia / R) depend on the LingoFuse native library.
+> 1. **The Service side must use the LingoFuse native library.** The original 17 Service-capable languages detailed here (Pascal / Python / C++ / C# / Node.js / TypeScript / Rust / Go / Java / Dart / Swift / Ruby / Zig / Erlang / Fortran / Julia / R) all depend on the LingoFuse native library; the 9 new languages do as well.
 > 2. **Three languages have no service side**: JavaScript (browser), PHP and Delphi. Those three can only be Call.
 > 3. **Platform support is limited by the LingoFuse native library**: Windows / Linux / macOS (desktop / server). **iOS / Android / WASM / embedded are not supported** — even if the language itself supports those platforms.
 
@@ -193,7 +193,7 @@ ipc:<UnitName>_http_json
 
 ## 3. The Service's three-piece initialization
 
-All 17 languages' service sides follow the same initialization pattern:
+The service sides of all 26 Service-capable languages (the original 17 plus the 9 new ones) follow the same initialization pattern:
 
 1. `prepareService(endpoint, endpoint)`: listen on the mesh endpoint and become a beacon.
 2. Create the App + register the APIs: `App = LF_CreateAppEx(name, desc)`; for each API call `LF_RegisterCallEx(App, api_name, desc, trigger, callback)`, or the language binding's equivalent.
@@ -244,8 +244,17 @@ All 17 languages' service sides follow the same initialization pattern:
 | 15 | Fortran | ✅ | ✅ `lf_fortran_mod` |
 | 16 | Julia | ✅ | ✅ the `LingoFuse` Julia binding |
 | 17 | R | ✅ | ✅ the `lingofuse` R package |
+| 18 | Nim | ✅ | ✅ corresponding language binding (see that language's README) |
+| 19 | Kotlin | ✅ | ✅ corresponding language binding (see that language's README) |
+| 20 | Visual Basic (.NET) | ✅ | ✅ corresponding language binding (see that language's README) |
+| 21 | V | ✅ | ✅ corresponding language binding (see that language's README) |
+| 22 | Odin | ✅ | ✅ corresponding language binding (see that language's README) |
+| 23 | Elixir | ✅ | ✅ corresponding language binding (see that language's README) |
+| 24 | Lean 4 | ✅ | ✅ corresponding language binding (see that language's README) |
+| 25 | Gleam | ✅ | ✅ corresponding language binding (see that language's README) |
+| 26 | MoonBit | ✅ | ✅ corresponding language binding (see that language's README) |
 
-**All 17 languages depend on the LingoFuse native library. There is no "pure HTTP Service" mode** — the service side is always a LingoFuse mesh node.
+**All 26 Service-capable languages depend on the LingoFuse native library. There is no "pure HTTP Service" mode** — the service side is always a LingoFuse mesh node.
 
 ### 4.2 Languages that do not support the Service
 
@@ -259,7 +268,7 @@ Those three languages **can only be Call** (see `CALL_LIBRARY_INTEGRATION_GUIDE.
 
 ### 4.3 Platforms and operating systems
 
-**The platform support of all 17 languages' service sides = the support range of the LingoFuse native library.**
+**The platform support of all 26 Service-capable languages' service sides = the support range of the LingoFuse native library.**
 
 | OS | Supported | Notes |
 |----------|:----:|------|
@@ -2334,9 +2343,9 @@ browser JS (Service)  ← impossible
 
 | OS | Service support | Notes |
 |----------|:------------:|------|
-| **Windows (x86 / x64 / arm64)** | ✅ all 17 languages | needs `LingoFuse64.dll` + `z_ipc_64.dll` |
-| **Linux (x64 / arm64)** | ✅ all 17 languages | needs `liblingofuse.so` + `libz_ipc_64.so` |
-| **macOS (x64 / arm64)** | ✅ all 17 languages | needs `liblingofuse.dylib` |
+| **Windows (x86 / x64 / arm64)** | ✅ all 26 languages | needs `LingoFuse64.dll` + `z_ipc_64.dll` |
+| **Linux (x64 / arm64)** | ✅ all 26 languages | needs `liblingofuse.so` + `libz_ipc_64.so` |
+| **macOS (x64 / arm64)** | ✅ all 26 languages | needs `liblingofuse.dylib` |
 | **iOS / iPadOS** | ❌ | not supported by the LingoFuse native library |
 | **Android** | ❌ | not supported by the LingoFuse native library |
 | **WASM** | ❌ | not supported by the LingoFuse native library |
