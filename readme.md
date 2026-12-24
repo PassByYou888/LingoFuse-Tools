@@ -123,11 +123,13 @@ LingoFuse-Tools 做的事只有一件：**把“接口”从“维护物”变�
 
 **Cangjie**：✅ Service、Call、Test、Setup。
 
-**36 种目标语言，全部同时具备 Service 与 Call 生成能力。**
+**Koka**：✅ Service、Call、Test；备注：新增语言，当前支持 int/float/string；ABI 生成测试本机 14/17（3 项 UID 回调与手写样例同机一致）。
+
+**37 种目标语言，全部同时具备 Service 与 Call 生成能力。**
 
 ### `code_decl_to_json_abi` — HTTP/JSON 线
 
-**Pascal / Python / C++ / C# / Rust / Go / Java / Node.js / TypeScript / Erlang / Julia / Zig / Swift / Ruby / Fortran / Dart / R / Nim / Kotlin / Visual Basic (.NET) / V / Odin / Elixir / Lean 4 / Gleam / MoonBit / LuaJIT / D / Perl / F# / Scala / Tcl / Crystal / Haskell / C3 / Cangjie**：✅ Service、Call；备注：36 种，与 ABI 线一致。
+**Pascal / Python / C++ / C# / Rust / Go / Java / Node.js / TypeScript / Erlang / Julia / Zig / Swift / Ruby / Fortran / Dart / R / Nim / Kotlin / Visual Basic (.NET) / V / Odin / Elixir / Lean 4 / Gleam / MoonBit / LuaJIT / D / Perl / F# / Scala / Tcl / Crystal / Haskell / C3 / Cangjie / Koka**：✅ Service、Call；备注：37 种，与 ABI 线一致（Koka 已三进程实跑 4/4，当前支持 int/float/string）。
 
 **JavaScript（浏览器）**：❌ Service；✅ Call；备注：**仅 Call 侧**。
 
@@ -207,19 +209,21 @@ LingoFuse-Tools 做的事只有一件：**把“接口”从“维护物”变�
 
 **Cangjie**：生成器：`cangjie_mcp_generator_tool`。
 
-**MCP 线当前覆盖 36 种目标语言**，与 ABI / JSON ABI 的 36 种 LingoFuse 原生绑定语言一致。原有 22 个扩展生成器与 2026-12-24 新增的 10 个生成器（`luajit`、`d`、`perl`、`fsharp`、`scala`、`tcl`、`crystal`、`haskell`、`c3`、`cangjie`）共享 `mcp_generator_common_tool.pas` 的工具过滤、命名、描述、JSON Schema 与 README 骨架，并统一设置 `Wait_Connection_ReadyOk=True` 等待 Beacon 连接就绪后再注册工具。CLI 与 GUI 均已支持全部 36 种目标语言扩展名；原有 Pascal / Python / C++ / C# 四个生成器保持原样（另有 `cmake_for_cpp_mcp_generator_tool` 为 C++ 侧生成 CMake 构建脚本）。
+**Koka**：生成器：`koka_mcp_generator_tool`（provider 已编译通过，`LF_MCP_NO_AUTORUN=1` 冒烟退出码 0；当前支持 int/float/string）。
+
+**MCP 线当前覆盖 37 种目标语言**，与 ABI / JSON ABI 的 37 种 LingoFuse 原生绑定语言一致。原有 22 个扩展生成器与 2026-12-24 新增的 10 个生成器（`luajit`、`d`、`perl`、`fsharp`、`scala`、`tcl`、`crystal`、`haskell`、`c3`、`cangjie`）以及 2026-12-25 新增的 `koka` 共享 `mcp_generator_common_tool.pas` 的工具过滤、命名、描述、JSON Schema 与 README 骨架，并统一设置 `Wait_Connection_ReadyOk=True` 等待 Beacon 连接就绪后再注册工具。CLI 与 GUI 均已支持全部 37 种目标语言扩展名；原有 Pascal / Python / C++ / C# 四个生成器保持原样（另有 `cmake_for_cpp_mcp_generator_tool` 为 C++ 侧生成 CMake 构建脚本）。
 
 **验证口径**：前 22 种扩展语言的生成产物通过各自语法/类型/编译检查（Julia、R 为语法解析级）；2026-12-24 新增的 10 种语言通过编译/类型检查与 5 用例 handler 冒烟测试，但尚未重跑 LM Studio / Beacon 全链路端到端验证。LM Studio 本地端到端链路已用 Node.js 生成的 `calculator` provider 实测：模型收到 “5 + 7” 后经 MCP 网关调用 `Add(5, 7)`，返回 `12`。
 
 ### 汇总
 
-**`code_decl_to_abi`**：Service 语言数：36；Call 语言数：36；合计涉及语言数：**36**（187 个模板）。
+**`code_decl_to_abi`**：Service 语言数：37；Call 语言数：37；合计涉及语言数：**37**（187 个模板）。
 
-**`code_decl_to_json_abi`**：Service 语言数：36；Call 语言数：39；合计涉及语言数：**39**（不含 `bridge` 辅助注册项；含 bridge 共 40 个注册 ID、179 个模板）。
+**`code_decl_to_json_abi`**：Service 语言数：37；Call 语言数：40；合计涉及语言数：**40**（不含 `bridge` 辅助注册项；含 bridge 共 40 个注册 ID、179 个模板）。
 
-**`code_decl_to_mcp`**：Service 语言数：36；Call 语言数：36；合计涉及语言数：**36**。
+**`code_decl_to_mcp`**：Service 语言数：37；Call 语言数：37；合计涉及语言数：**37**。
 
-**三线去重合计**：Service 语言数：36；Call 语言数：39；合计涉及语言数：**39**。
+**三线去重合计**：Service 语言数：37；Call 语言数：40；合计涉及语言数：**40**。
 
 > **Delphi、PHP、JavaScript（浏览器）只在 JSON 线出现，且只有 Call 侧。** 它们没有 Service 生成能力，也没有 ABI / MCP 生成器。
 

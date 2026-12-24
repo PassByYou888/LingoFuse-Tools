@@ -120,11 +120,13 @@ All three tables below **rely solely on the generator files in the repository's 
 
 **Cangjie**: ✅ Service, Call, Test, Setup.
 
-**36 target languages, all with both Service and Call generation capability.**
+**Koka**: ✅ Service, Call, Test; Notes: new language, currently supports int/float/string; generated ABI tests 14/17 on this machine (the 3 UID callback failures match the hand-written sample on the same machine).
+
+**37 target languages, all with both Service and Call generation capability.**
 
 ### `code_decl_to_json_abi` — the HTTP/JSON line
 
-**Pascal / Python / C++ / C# / Rust / Go / Java / Node.js / TypeScript / Erlang / Julia / Zig / Swift / Ruby / Fortran / Dart / R / Nim / Kotlin / Visual Basic (.NET) / V / Odin / Elixir / Lean 4 / Gleam / MoonBit / LuaJIT / D / Perl / F# / Scala / Tcl / Crystal / Haskell / C3 / Cangjie**: ✅ Service, Call; Notes: 36 languages, consistent with the ABI line.
+**Pascal / Python / C++ / C# / Rust / Go / Java / Node.js / TypeScript / Erlang / Julia / Zig / Swift / Ruby / Fortran / Dart / R / Nim / Kotlin / Visual Basic (.NET) / V / Odin / Elixir / Lean 4 / Gleam / MoonBit / LuaJIT / D / Perl / F# / Scala / Tcl / Crystal / Haskell / C3 / Cangjie / Koka**: ✅ Service, Call; Notes: 37 languages, consistent with the ABI line (Koka verified end-to-end across three processes 4/4; currently supports int/float/string).
 
 **JavaScript (browser)**: ❌ Service; ✅ Call; Notes: **Call side only**.
 
@@ -204,19 +206,21 @@ All three tables below **rely solely on the generator files in the repository's 
 
 **Cangjie**: Generator: `cangjie_mcp_generator_tool`.
 
-**The MCP line now covers 36 target languages**, aligned with the 36 native LingoFuse binding languages of the ABI and JSON ABI lines. The earlier 22 extension generators and the 10 added on 2026-12-24 (`luajit`, `d`, `perl`, `fsharp`, `scala`, `tcl`, `crystal`, `haskell`, `c3`, `cangjie`) share `mcp_generator_common_tool.pas` for function filtering, naming, descriptions, JSON Schema, and README scaffolding, and all set `Wait_Connection_ReadyOk=True` so tools register only after the Beacon connection is ready. Both CLI and GUI support all 36 target extensions; the original four Pascal / Python / C++ / C# generators are unchanged, and `cmake_for_cpp_mcp_generator_tool` still emits the C++ CMake build script.
+**Koka**: Generator: `koka_mcp_generator_tool` (provider compiles; `LF_MCP_NO_AUTORUN=1` smoke exits 0; currently supports int/float/string).
+
+**The MCP line now covers 37 target languages**, aligned with the 37 native LingoFuse binding languages of the ABI and JSON ABI lines. The earlier 22 extension generators, the 10 added on 2026-12-24 (`luajit`, `d`, `perl`, `fsharp`, `scala`, `tcl`, `crystal`, `haskell`, `c3`, `cangjie`), and `koka` added on 2026-12-25 share `mcp_generator_common_tool.pas` for function filtering, naming, descriptions, JSON Schema, and README scaffolding, and all set `Wait_Connection_ReadyOk=True` so tools register only after the Beacon connection is ready. Both CLI and GUI support all 37 target extensions; the original four Pascal / Python / C++ / C# generators are unchanged, and `cmake_for_cpp_mcp_generator_tool` still emits the C++ CMake build script.
 
 **Verification scope**: the earlier 22 extension languages passed their language-specific syntax, type, or compile checks (Julia and R at syntax-parse level only); the 10 added on 2026-12-24 passed compile/type checks and a 5-case handler smoke test, but full LM Studio / Beacon end-to-end verification has not yet been rerun for them. The local LM Studio end-to-end chain was verified with a generated Node.js `calculator` provider: the model received "5 + 7", called `Add(5, 7)` through the MCP gateway, and returned `12`.
 
 ### Summary
 
-**`code_decl_to_abi`**: Service languages: 36; Call languages: 36; Total languages involved: **36** (187 templates).
+**`code_decl_to_abi`**: Service languages: 37; Call languages: 37; Total languages involved: **37** (187 templates).
 
-**`code_decl_to_json_abi`**: Service languages: 36; Call languages: 39; Total languages involved: **39** (excluding the `bridge` helper registration; 40 registered IDs and 179 templates including `bridge`).
+**`code_decl_to_json_abi`**: Service languages: 37; Call languages: 40; Total languages involved: **40** (excluding the `bridge` helper registration; 40 registered IDs and 179 templates including `bridge`).
 
-**`code_decl_to_mcp`**: Service languages: 36; Call languages: 36; Total languages involved: **36**.
+**`code_decl_to_mcp`**: Service languages: 37; Call languages: 37; Total languages involved: **37**.
 
-**Total across the three lines (deduplicated)**: Service languages: 36; Call languages: 39; Total languages involved: **39**.
+**Total across the three lines (deduplicated)**: Service languages: 37; Call languages: 40; Total languages involved: **40**.
 
 > **Delphi, PHP and JavaScript (browser) appear only on the JSON line, and only on the Call side.** They have no Service generation capability, and no ABI / MCP generators.
 

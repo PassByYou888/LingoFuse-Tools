@@ -1339,6 +1339,13 @@ begin
     StartPos := P + U.Len;
   end;
   Result := T.Text;
+  // Koka module files must be lowercase and match the module identifier;
+  // module identifiers cannot contain underscores.
+  if LowerCase(ExtractFileExt(Result)) = '.kk' then
+  begin
+    Result := LowerCase(Result);
+    Result := StringReplace(Result, '_', '', [rfReplaceAll]);
+  end;
 end;
 
 function TemplateExtension(const Template: string): string;

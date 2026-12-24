@@ -1,4 +1,4 @@
-program code_decl_to_abi;
+﻿program code_decl_to_abi;
 
 {$DEFINE FPC_DELPHI_MODE}
 {$I ..\..\zCore\src\Z.Define.inc}
@@ -134,6 +134,9 @@ uses
   moonbit_abi_call_generator_tool,
   moonbit_abi_test_generator_tool,
   moonbit_abi_test_setup_generator_tool,
+  koka_abi_service_generator_tool,
+  koka_abi_call_generator_tool,
+  koka_abi_test_generator_tool,
   pas_abi_wire_generator_tool;
 
   {$R *.res}

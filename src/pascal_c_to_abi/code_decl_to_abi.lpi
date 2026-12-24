@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+﻿<?xml version="1.0" encoding="UTF-8"?>
 <CONFIG>
   <ProjectOptions>
     <Version Value="12"/>
@@ -82,6 +82,9 @@
       </Unit>
 <Unit>
         <Filename Value="d_abi_service_generator_tool.pas"/>
+        <Filename Value="koka_abi_service_generator_tool.pas"/>
+        <Filename Value="koka_abi_call_generator_tool.pas"/>
+        <Filename Value="koka_abi_test_generator_tool.pas"/>
         <IsPartOfProject Value="True"/>
       </Unit>
 <Unit>

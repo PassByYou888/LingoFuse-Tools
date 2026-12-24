@@ -302,6 +302,7 @@ var
   LangInfo: TLanguageInfo;
   HasServiceCap, HasCallCap: Boolean;
   FullPath: string;
+  CleanName: string;
 begin
   Result := EXIT_OK;
   Tool := nil;
@@ -466,6 +467,14 @@ begin
           FullPath := JoinPath(OutDir, Entry^.Suffix.Text)
         else
           FullPath := JoinPath(OutDir, UnitName + Entry^.Suffix.Text);
+
+        // Koka module files must be lowercase and match the module identifier
+        // (which cannot contain underscores). Only clean the file name, not dirs.
+        if LowerCase(ExtractFileExt(FullPath)) = '.kk' then
+        begin
+          CleanName := StringReplace(LowerCase(ExtractFileName(FullPath)), '_', '', [rfReplaceAll]);
+          FullPath := JoinPath(ExtractFileDir(FullPath), CleanName);
+        end;
 
         if Write_Text_List(FullPath, Text) then
           DoStatus('Wrote  : %s', [FullPath])

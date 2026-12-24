@@ -186,6 +186,7 @@ uses
   c3_mcp_generator_tool,
   cangjie_mcp_generator_tool,
   haskell_mcp_generator_tool,
+  koka_mcp_generator_tool,
   odin_mcp_generator_tool;
 
 const
@@ -200,7 +201,7 @@ type
   TTargetLang = (tlPascal, tlPython, tlCpp, tlCSharp, tlRust, tlNodeJS, tlTypeScript,
     tlGo, tlJava, tlKotlin, tlRuby, tlDart, tlSwift, tlZig, tlNim, tlVBNet,
     tlElixir, tlErlang, tlJulia, tlR, tlFortran, tlLean4, tlGleam, tlMoonBit,
-    tlV, tlOdin, tlPerl, tlLuaJit, tlD, tlFSharp, tlScala, tlTcl, tlCrystal, tlC3, tlCangjie, tlHaskell, tlUnknown);
+    tlV, tlOdin, tlPerl, tlLuaJit, tlD, tlFSharp, tlScala, tlTcl, tlCrystal, tlC3, tlCangjie, tlHaskell, tlKoka, tlUnknown);
 
 (* ------------------------------------------------------------------------ *)
 (* Console output hook                                                        *)
@@ -401,6 +402,8 @@ begin
     Result := tlCangjie
   else if Ext = '.hs' then
     Result := tlHaskell
+  else if Ext = '.kk' then
+    Result := tlKoka
   else
     Result := tlUnknown;
 end;
@@ -528,6 +531,7 @@ begin
     tlC3:          Result := GenerateC3MCPCode(Model);
     tlCangjie:     Result := GenerateCangjieMCPCode(Model);
     tlHaskell:     Result := GenerateHaskellMCPCode(Model);
+    tlKoka:        Result := GenerateKokaMCPCode(Model);
   end;
 end;
 
@@ -571,6 +575,7 @@ begin
     tlC3:          Result := GenerateC3MCPReadme(Model);
     tlCangjie:     Result := GenerateCangjieMCPReadme(Model);
     tlHaskell:     Result := GenerateHaskellMCPReadme(Model);
+    tlKoka:        Result := GenerateKokaMCPReadme(Model);
   end;
 end;
 
@@ -603,7 +608,7 @@ begin
   if TgtLang = tlUnknown then
   begin
     DoStatus('Error: cannot detect the target language from "%s".', [OutputFile]);
-    DoStatus('Supported output extensions: .pas .pp .p .py .hpp .hh .h .cpp .cc .cxx .c .cs .rs .js .mjs .ts .go .java .kt .rb .dart .swift .zig .nim .vb .exs .ex .erl .jl .r .f90 .lean .gleam .mbt .v .odin .pl .lua .d .fs .scala .tcl .cr .c3 .cj .hs');
+    DoStatus('Supported output extensions: .pas .pp .p .py .hpp .hh .h .cpp .cc .cxx .c .cs .rs .js .mjs .ts .go .java .kt .rb .dart .swift .zig .nim .vb .exs .ex .erl .jl .r .f90 .lean .gleam .mbt .v .odin .pl .lua .d .fs .scala .tcl .cr .c3 .cj .hs .kk');
     Exit(EXIT_BAD_ARGS);
   end;
 

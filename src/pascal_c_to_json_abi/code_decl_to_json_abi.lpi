@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+﻿<?xml version="1.0" encoding="UTF-8"?>
 <CONFIG>
   <ProjectOptions>
     <Version Value="12"/>
@@ -148,6 +148,7 @@
       </Unit>
       <Unit>
         <Filename Value="http_haskell_abi_generator_tool.pas"/>
+        <Filename Value="http_koka_abi_generator_tool.pas"/>
       </Unit>
     </Units>
   </ProjectOptions>
