@@ -1,6 +1,6 @@
 # code_decl_to_abi — Service Library Integration Guide for Each Language
 
-> **Update note (2026-12-23)**: `code_decl_to_abi` has expanded to **26 ABI target languages** (adding Nim, Kotlin, Visual Basic (.NET), V, Odin, Elixir, Lean 4, Gleam, MoonBit). The per-language examples in this guide still cover the original **17 languages**; generation, build and test notes for the 9 new languages are in `code_decl_to_abi_TESTING_GUIDE.md` and `code_decl_to_abi_USER_GUIDE.md`. “17 languages” below refers to the original 17 covered in detail here.
+> **Update note (2026-12-24)**: `code_decl_to_abi` has expanded to **36 ABI target languages**, adding LuaJIT, D, Perl, F#, Scala, Tcl, Crystal, Haskell, C3 and Cangjie (187 templates in total).
 
 > *English translation of [code_decl_to_abi_SERVICE_LIBRARY_INTEGRATION.md](code_decl_to_abi_SERVICE_LIBRARY_INTEGRATION.md).*
 

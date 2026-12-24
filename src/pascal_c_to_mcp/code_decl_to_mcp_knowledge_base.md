@@ -1,5 +1,9 @@
 # code_decl_to_mcp Developer Knowledge Base (v8.0 — Maintainer Edition)
 
+> **Status update (2026-12-24): 36-language generator set**
+>
+> Extended from 26 to **36 target languages** by adding LuaJIT, D, Perl, F#, Scala, Tcl, Crystal, Haskell, C3 and Cangjie. New generator units: `c3_mcp_generator_tool.pas`, `cangjie_mcp_generator_tool.pas`, `crystal_mcp_generator_tool.pas`, `d_mcp_generator_tool.pas`, `fsharp_mcp_generator_tool.pas`, `haskell_mcp_generator_tool.pas`, `luajit_mcp_generator_tool.pas`, `perl_mcp_generator_tool.pas`, `scala_mcp_generator_tool.pas`, `tcl_mcp_generator_tool.pas`. Each new language passed compile/type checks plus a 5-case handler smoke test; full LM Studio/Beacon end-to-end verification has not yet been rerun for these 10 and remains represented by the earlier Node.js provider run. The 2026-12-23 block below is the 26-language milestone record.
+>
 > **Status update (2026-12-23): 26-language generator set**
 >
 > The project has been extended from 4 to **26 target languages**. The original `pas_`, `py_`, `cpp_`, `csharp_mcp_generator_tool.pas` generators are unchanged. The 22 new generators are:

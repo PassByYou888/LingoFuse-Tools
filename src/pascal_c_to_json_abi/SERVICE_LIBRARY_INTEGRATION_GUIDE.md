@@ -193,7 +193,7 @@ ipc:<UnitName>_http_json
 
 ## 3. Service 的三件套初始化
 
-原有 17 种及新增 9 种共 26 种 Service 语言的 Service 侧都遵循同一个初始化模式：
+原有 17 种、第一批新增 9 种及第二批新增 10 种共 36 种 Service 语言的 Service 侧都遵循同一个初始化模式：
 
 1. `prepareService(endpoint, endpoint)`：监听 mesh 端点，成为 beacon。
 2. 创建 App + 注册 API：`App = LF_CreateAppEx(name, desc)`；对每个 API 调用 `LF_RegisterCallEx(App, api_name, desc, trigger, callback)`，或使用语言绑定的等价物。
@@ -253,8 +253,18 @@ ipc:<UnitName>_http_json
 | 24 | Lean 4 | ✅ | ✅ 对应语言绑定（见该语言 README） |
 | 25 | Gleam | ✅ | ✅ 对应语言绑定（见该语言 README） |
 | 26 | MoonBit | ✅ | ✅ 对应语言绑定（见该语言 README） |
+| 27 | C3 | ✅ | ✅ 对应语言绑定（见该语言 README） |
+| 28 | Cangjie | ✅ | ✅ 对应语言绑定（见该语言 README） |
+| 29 | LuaJIT | ✅ | ✅ 对应语言绑定（见该语言 README） |
+| 30 | Crystal | ✅ | ✅ 对应语言绑定（见该语言 README） |
+| 31 | D | ✅ | ✅ 对应语言绑定（见该语言 README） |
+| 32 | Perl | ✅ | ✅ 对应语言绑定（见该语言 README） |
+| 33 | F# | ✅ | ✅ 对应语言绑定（见该语言 README） |
+| 34 | Scala | ✅ | ✅ 对应语言绑定（见该语言 README） |
+| 35 | Tcl | ✅ | ✅ 对应语言绑定（见该语言 README） |
+| 36 | Haskell | ✅ | ✅ 对应语言绑定（见该语言 README） |
 
-**全部 26 种 Service 语言都依赖 LingoFuse 原生库**。**没有"纯 HTTP Service"这种模式**——Service 侧永远是 LingoFuse mesh 节点。
+**全部 36 种 Service 语言都依赖 LingoFuse 原生库**。**没有"纯 HTTP Service"这种模式**——Service 侧永远是 LingoFuse mesh 节点。
 
 ### 4.2 不支持 Service 的语言
 
@@ -268,7 +278,7 @@ ipc:<UnitName>_http_json
 
 ### 4.3 平台与操作系统
 
-**所有 26 种 Service 语言的 Service 侧平台支持 = LingoFuse 原生库的支持范围**。
+**所有 36 种 Service 语言的 Service 侧平台支持 = LingoFuse 原生库的支持范围**。
 
 | 操作系统 | 支持 | 备注 |
 |----------|:----:|------|

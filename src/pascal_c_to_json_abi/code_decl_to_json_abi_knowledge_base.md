@@ -1,3 +1,5 @@
+> **Current status (2026-12-24)**: `code_decl_to_json_abi` covers **39 target languages** plus the `bridge` helper (40 registered IDs) and **179 artifact templates**, spanning 8 generators / 19 artifact kinds. The v3-era wording below (30 generators, 19 artifacts, 7 language generators) is historical design context; the current authoritative counts are 39 languages + bridge and 179 templates.
+>
 # code_decl_to_json_abi Complete Knowledge Base (v3)
 
 > **Purpose** — This document is the **single authoritative reference** for the

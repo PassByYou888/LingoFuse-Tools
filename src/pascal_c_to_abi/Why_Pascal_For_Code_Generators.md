@@ -12,7 +12,7 @@
 
 ## 一、先说结论
 
-`code_decl_to_abi` 是一个**跨语言代码生成器**：输入一份 Pascal 单元或 C 头文件，输出 26 种目标语言的服务端、调用端、测试程序与构建脚本。它本身不是业务系统，而是一个**构建期工具**——每天被调用几十次到几百次，每次运行几秒，产出的代码随后被拿去编译、运行、验证。
+`code_decl_to_abi` 是一个**跨语言代码生成器**：输入一份 Pascal 单元或 C 头文件，输出 36 种目标语言的服务端、调用端、测试程序与构建脚本。它本身不是业务系统，而是一个**构建期工具**——每天被调用几十次到几百次，每次运行几秒，产出的代码随后被拿去编译、运行、验证。
 
 **它的核心链路不是"字符串拼接"，而是"文本解析 → 结构化中间模型 → 代码生成 → 编译测试 → 跨语言互通验证"**。这条链路每一步都有硬骨头，选型必须一次性把这五步都覆盖住。
 
@@ -23,7 +23,7 @@
 3. **全链路一种语言，避免"JSON 中间层对接其它语言"的复杂度**：中间模型是 JSON，理论上可以"Pascal 解析 → JSON → Python 生成"。但这样工具链要维护两套进程、两套部署、两套调试，复杂度爆炸。作者选择全程 Pascal 堆完，把复杂度关在一个进程里。
 4. **零部署依赖**：单个可执行文件在任何机器上跑，用户不需要装解释器、配 venv、`npm install`。
 5. **与运行时同源**：LingoFuse 运行时本身是 Pascal 写的，工具链的 MCP 提供者直接 `uses` 它，没有 FFI 边界。
-6. **跨语言互通的验证成本极高，必须用能扛住 3GB 临时文件的工具链**：光测试期间的临时文件（JS 安装包、VS 的 pdb、Rust 的 target 目录、Swift 的 .build、各类 node_modules）就超过 3GB、几千个文件。生成代码、跑通 26 种语言的测试，是一件非常之难、需要敬畏的事。工具链必须自己扛得住这种体量。
+6. **跨语言互通的验证成本极高，必须用能扛住 3GB 临时文件的工具链**：光测试期间的临时文件（JS 安装包、VS 的 pdb、Rust 的 target 目录、Swift 的 .build、各类 node_modules）就超过 3GB、几千个文件。生成代码、跑通 36 种语言的测试，是一件非常之难、需要敬畏的事。工具链必须自己扛得住这种体量。
 
 下面逐条展开。
 
@@ -49,7 +49,7 @@
   LV1 JSON（TPascal_Func_Model，统一中间模型）
         |
         v
-  [3] 26 种语言的生成器（service / call / test / setup）
+  [3] 36 种语言的生成器（service / call / test / setup）
         |
         v
   数十个源文件 + 构建脚本
@@ -113,13 +113,13 @@ LingoFuse 生态里有一套成熟的中文文本解析器技术体系，命名�
 - **输出**：`TPascal_Func_Model`，一个纯结构化的模型，每个 routine 有 `Name` / `IsFunction` / `Params[]` / `ReturnType` / `Comment`。
 - **中间产物**：LV0 JSON（`tfunc_decl` 记录的原始序列化）+ LV1 JSON（规范化后的模型）。
 
-**这就是代码生成器的第一步，也是最不可替代的一步。** 没有它，后面的 26 种语言生成器全都无从谈起。
+**这就是代码生成器的第一步，也是最不可替代的一步。** 没有它，后面的 36 种语言生成器全都无从谈起。
 
 ### 3.3 为什么用 Pascal 写解析器
 
 - **Z 系解析器本身就是 Pascal 写的**：工具链 `uses Z.Pascal_Func_Tool;` 就能拿到解析器，不需要 FFI、不需要跨进程、不需要解析器的绑定包。
 - **与生成器同源**：解析器的输出 `TPascal_Func_Model` 直接被生成器消费，中间没有序列化/反序列化损耗（除非要持久化成 JSON 供用户编辑）。
-- **解析器的稳定性长期验证**：`code_decl_to_abi` 的 26 个语言生成器全部依赖这套解析器，任何一个解析 bug 都会在多个语言上暴露，倒逼解析器长期稳定。
+- **解析器的稳定性长期验证**：`code_decl_to_abi` 的 36 个语言生成器全部依赖这套解析器，任何一个解析 bug 都会在多个语言上暴露，倒逼解析器长期稳定。
 
 如果工具链用 Python 写，解析器要么用 Python 重写（等价于把一套成熟的 C 风格 Pascal 解析器重写一遍，工作量巨大），要么通过 subprocess 调 Pascal 写的解析器（跨进程、跨语言类型转换、部署复杂），两种方案都不划算。
 
@@ -129,7 +129,7 @@ LingoFuse 生态里有一套成熟的中文文本解析器技术体系，命名�
 
 - 解析阶段：要处理 Pascal 的 `{ }` 注释里的 `}` 陷阱（`{ "host": "localhost" }` 会被截断）、C 的 `/* */` 里的 `*/` 陷阱、多行注释的绑定规则、`interface` / `implementation` 段的边界、`class` / `record` 的嵌套、C 的 `struct` / `enum` / `typedef` 的跳过、预处理指令的跳过、函数指针参数的拒绝、`var` / `out` 参数的拒绝……这些都是语法级问题，不是字符串问题。
 - 生成阶段：确实有大量字符串拼接，但 `Z.Core` 的 `TP_String` / `TPascalStringList` / `PFormat` 已经处理好了。
-- 编译测试阶段：要同时管理 26 种语言的工具链（FPC / CPython / g++ / dotnet / cargo / go build / javac / kotlinc / node / tsc / erlc / julia / zig / swiftc / ruby / gfortran / dart / Rscript / nim / v / odin / elixir / lean / gleam / moon），每种语言都有自己的临时文件、构建缓存、安装包。
+- 编译测试阶段：要同时管理 36 种语言的工具链（FPC / CPython / g++ / dotnet / cargo / go build / javac / kotlinc / node / tsc / erlc / julia / zig / swiftc / ruby / gfortran / dart / Rscript / nim / v / odin / elixir / lean / gleam / moon），每种语言都有自己的临时文件、构建缓存、安装包。
 
 **所以"Pascal 的字符串处理强"是加分项，但不是选型的第一理由。第一理由是 Z 系解析器。**
 
@@ -144,7 +144,7 @@ LingoFuse 生态里有一套成熟的中文文本解析器技术体系，命名�
 - **用户要粘贴源码**：Pascal 单元或 C 头文件，几十到几百行，要能滚动、能语法高亮、能编辑。
 - **用户要看解析结果**：LV0 JSON（原始解析结果）、LV1 JSON（规范化模型），要能对比"我写的声明"和"解析器看到的声明"。
 - **用户要改中间 JSON**：解析器可能把某个类型误判、把某个注释截断，用户要在 LV1 JSON 里手动修正，再让生成器继续。
-- **用户要看生成的代码**：26 种语言 × service / call / test / setup 几十个文件，要能切 tab、能看源码、能高亮。
+- **用户要看生成的代码**：36 种语言 × service / call / test / setup 几十个文件，要能切 tab、能看源码、能高亮。
 - **用户要点按钮触发**：`Format` / `Empty Skeleton` / `Load Sample` / `Next: Source → JSON` / `Next: JSON → Model` / `Back: Model → JSON` / `Next: Generate`。
 - **用户要看日志**：解析跳过哪些声明、生成器为什么忽略某个类型、MCP 工具注册成功与否。
 
@@ -192,7 +192,7 @@ Pascal 的 Lazarus / Delphi 提供**原生可视化的 Form Designer**：
 `code_decl_to_abi` 的中间模型是 LV1 JSON，**理论上完全可以**：
 
 ```
-Pascal 解析器 → LV1 JSON → Python 代码生成器 → 26 种语言代码
+Pascal 解析器 → LV1 JSON → Python 代码生成器 → 36 种语言代码
 ```
 
 这样做的"好处"是：
@@ -210,7 +210,7 @@ Pascal 解析器 → LV1 JSON → Python 代码生成器 → 26 种语言代码
 - **两套调试**：生成器的 bug 要在两个进程的边界上定位——是 Pascal 解析器输出的 JSON 错了？还是 Python 生成器读错了？还是 JSON 序列化/反序列化丢了信息？
 - **两套测试**：解析器的测试 + 生成器的测试 + 端到端测试，测试文件翻倍。
 - **两套版本**：解析器升级要重新编译 exe，生成器升级要重新 `pip install`，两边版本不一致时行为漂移。
-- **26 种语言生成器都要重写**：把 60+ 个 Pascal 生成器单元翻译成 Python，工作量巨大，且引入新的 bug 面。
+- **36 种语言生成器都要重写**：把 60+ 个 Pascal 生成器单元翻译成 Python，工作量巨大，且引入新的 bug 面。
 
 **这是一笔明确不划算的买卖。** JSON 中间层确实让"跨语言协作"理论可行，但把工具链的复杂度从一个进程拉成两个进程、两种语言、两套部署、两套调试——这远超"Python 模板引擎更好用"带来的收益。
 
@@ -283,9 +283,9 @@ LingoFuse 的核心运行时（`LingoFuse64.dll` / `liblingofuse.so`）本身就
 
 ### 8.1 测试的规模
 
-`code_decl_to_abi` 声称支持 26 种目标语言。每次修改生成器，都要验证 26 种语言 × service / call / test / setup 的全链路：
+`code_decl_to_abi` 声称支持 36 种目标语言。每次修改生成器，都要验证 36 种语言 × service / call / test / setup 的全链路：
 
-- **26 种工具链**：FPC 3.2+、CPython 3.7+、MSVC 2019 / g++ 9 / clang++ 10、.NET 6+、Rust 1.70+、Go 1.21+、JDK 22+、Kotlin (kotlinc)、Node.js 18+、TypeScript 5.6+、OTP 27+、Julia 1.9+、Zig 0.17+、Swift 5.9+、Ruby 3.0+、gfortran + gcc + g++、Dart 3.0+、R 4.x、Nim、V、Odin、Elixir、Lean 4、Gleam、MoonBit。
+- **36 种工具链**：FPC 3.2+、CPython 3.7+、MSVC 2019 / g++ 9 / clang++ 10、.NET 6+、Rust 1.70+、Go 1.21+、JDK 22+、Kotlin (kotlinc)、Node.js 18+、TypeScript 5.6+、OTP 27+、Julia 1.9+、Zig 0.17+、Swift 5.9+、Ruby 3.0+、gfortran + gcc + g++、Dart 3.0+、R 4.x、Nim、V、Odin、Elixir、Lean 4、Gleam、MoonBit。
 - **多语言包管理器与构建工具**：`pip`、`npm`、`cargo`、`go mod`、`mvn`、`rebar3`、`Pkg.develop`、`zig build`、`swift build`、`gem`、`dart pub`、`install.packages`……
 - **26 套测试程序**：每种语言的 service_test + call_test，全部要跑通。
 - **跨语言互通**：任意两种语言的 service 和 call 要能互调（比如 Pascal service + Python call、Dart service + C++ call）。
@@ -294,18 +294,18 @@ LingoFuse 的核心运行时（`LingoFuse64.dll` / `liblingofuse.so`）本身就
 
 **光是测试期间的临时文件，就超过 3GB、几千个文件**。这不是夸张，是实测：
 
-- **Node.js / TypeScript**：每次 `npm install` 会在 `node_modules/` 拉进 `koffi`（含预编译二进制）、`typescript`、`tsx`、`@types/node`，单个 `node_modules` 就几十 MB。26 种语言的测试目录如果各有一份 `node_modules`，几 GB 是起步价。
+- **Node.js / TypeScript**：每次 `npm install` 会在 `node_modules/` 拉进 `koffi`（含预编译二进制）、`typescript`、`tsx`、`@types/node`，单个 `node_modules` 就几十 MB。36 种语言的测试目录如果各有一份 `node_modules`，几 GB 是起步价。
 - **Rust**：`cargo build` 会在 `target/` 里堆 `debug/` / `release/` / `incremental/`，一次完整构建几百 MB，多次迭代 `target/` 能涨到 GB 级。
 - **Swift**：`swift build` 会在 `.build/` 里堆 `.o` / `.swiftmodule` / `debug.yaml`，几十到几百 MB。
 - **Java**：`mvn compile` 会在 `.java_clean_build/` 里堆 `.class` / `surefire-reports` / `.m2` 缓存，几百 MB。
-- **C#**：`dotnet build` 会生成 `bin/` / `obj/`，MSVC 的 PDB 调试符号每个几十 MB，26 种语言的测试里但凡有一个 C# 项目，PDB 就是百 MB 级。
+- **C#**：`dotnet build` 会生成 `bin/` / `obj/`，MSVC 的 PDB 调试符号每个几十 MB，36 种语言的测试里但凡有一个 C# 项目，PDB 就是百 MB 级。
 - **Zig**：`zig build` 在 `.zig-cache/` 里堆 `o/` / `h/` / `z/`，每次 `zig build` 都不同，几百 MB。
 - **Erlang**：`rebar3 compile` 在 `_build/default/lib/<unit>_abi/ebin/` 里堆 `.beam`，几十 MB。
 - **Julia**：`Pkg.develop` 会拉全部依赖到 `~/.julia/`，`.julia_clean_build/` 里又有 `Manifest.toml` + 编译产物，几百 MB。
 - **Fortran**：`gfortran` 直接生成 `.o` / `.mod` / `.exe`，`.fortran_build/` 里每个 unit 几百 KB 到几 MB。
 - **Dart**：`dart pub get` 会在 `.dart_tool/` 里堆 `package_config.json` + `pub cache`，几百 MB。
 
-**这些临时文件不是"清理一下就行"的**：它们是 26 种语言工具链的**必然产物**，是"生成代码 → 编译 → 跑测试"这条链路的必经之路。**3GB 是保守估计，实际可能更多**。
+**这些临时文件不是"清理一下就行"的**：它们是 36 种语言工具链的**必然产物**，是"生成代码 → 编译 → 跑测试"这条链路的必经之路。**3GB 是保守估计，实际可能更多**。
 
 ### 8.3 "生成代码 → 测试通过"这一步非常之难
 
@@ -317,15 +317,15 @@ LingoFuse 的核心运行时（`LingoFuse64.dll` / `liblingofuse.so`）本身就
 - **每种语言的测试框架都不同**：Python 的 `asyncio.run`、Node.js 的 `process.on('SIGINT')`、Rust 的 `std::sync::mpsc`、Go 的 `chan`、Java 的 `CountDownLatch`、Swift 的 `DispatchSemaphore`、Erlang 的 `receive`…… 每种语言的测试程序都要独立写，不能复用。
 - **跨语言互通需要双进程**：service 和 call 必须跑在两个进程里，通过 `ipc:<unit>_abi` 通信。任何一个进程的启动顺序、shutdown 顺序、异常退出，都会导致另一个进程 hang 或崩溃。
 
-**这五重复杂性叠加起来，"生成代码 → 测试通过"的难度是普通软件开发的 5-10 倍。** 一个生成器改动，可能要在 26 种语言上分别调试、分别测试、分别修 bug。
+**这五重复杂性叠加起来，"生成代码 → 测试通过"的难度是普通软件开发的 5-10 倍。** 一个生成器改动，可能要在 36 种语言上分别调试、分别测试、分别修 bug。
 
 ### 8.4 "请敬畏"是什么意思
 
 "请敬畏"不是客套话，是**真实的工程态度**：
 
-- 改动一个类型映射表，要想清楚它会影响 26 种语言的 26 个生成器，每一种都要重新编译、重新生成、重新测试。
+- 改动一个类型映射表，要想清楚它会影响 36 种语言的 26 个生成器，每一种都要重新编译、重新生成、重新测试。
 - 改动一个 ABI 线协议的细节（比如状态字节的位置），要想清楚它会导致**所有**跨语言组合全部失效，而不只是"某一种语言"。
-- 增加一种新语言，不是"写一个 service 生成器 + 一个 call 生成器"就完事，还要写 test 生成器、setup 生成器、跨语言互通测试、README（本轮之前）、以及"和现有 26 种语言逐字节对齐"的验证。
+- 增加一种新语言，不是"写一个 service 生成器 + 一个 call 生成器"就完事，还要写 test 生成器、setup 生成器、跨语言互通测试、README（本轮之前）、以及"和现有 36 种语言逐字节对齐"的验证。
 - 跑一次全量测试，可能要几个小时、几十 GB 磁盘、几十个工具链同时在线。
 
 **这就是为什么代码生成器的开发不能用"快速迭代"的心态**：每一次改动都是"牵一发动全身"，每一次测试都是"全链路验证"。工具链必须自己扛得住这种体量和复杂度。
@@ -334,13 +334,13 @@ LingoFuse 的核心运行时（`LingoFuse64.dll` / `liblingofuse.so`）本身就
 
 Pascal 能扛住，是因为：
 
-- **静态链接的单 exe**：不需要在 26 种语言的测试环境里再部署一套 Python / Node.js。
+- **静态链接的单 exe**：不需要在 36 种语言的测试环境里再部署一套 Python / Node.js。
 - **与运行时同源**：MCP 提供者不需要 FFI，少一个故障点。
-- **编译期强检查**：类型映射表漏一个类型、枚举少一个分支，编译期就报错，不需要等到 26 种语言的测试全跑完才发现。
+- **编译期强检查**：类型映射表漏一个类型、枚举少一个分支，编译期就报错，不需要等到 36 种语言的测试全跑完才发现。
 - **`try ... finally` 保证资源释放**：生成器里的 `TPascalStringList` 全部在 `finally` 里释放，跑几千次生成不会内存泄漏。
 - **解析器 + 生成器 + UI + MCP 全在一个进程**：没有跨进程通信的故障点，日志统一，调试统一。
 
-**如果工具链用 Python 写，26 种语言的测试环境里还要再装一套 Python + jinja2 + 一堆依赖，3GB 临时文件变成 5GB，几千个文件变成上万，调试链路从"一个进程"变成"Python 进程 + Pascal 解析器进程 + MCP 进程"，故障点翻倍。**
+**如果工具链用 Python 写，36 种语言的测试环境里还要再装一套 Python + jinja2 + 一堆依赖，3GB 临时文件变成 5GB，几千个文件变成上万，调试链路从"一个进程"变成"Python 进程 + Pascal 解析器进程 + MCP 进程"，故障点翻倍。**
 
 ---
 
@@ -492,9 +492,9 @@ initialization
 - **匿名方法**（`TCompute.Sync(Do_Sync___)` 的 `Do_Sync___` 是嵌套过程）
 - **GUI 的存在**（MCP 复用 GUI 的按钮处理程序）
 
-### 11.4 26 种语言的全链路测试
+### 11.4 36 种语言的全链路测试
 
-`code_decl_to_abi` 的 26 种语言生成器全部有 test 生成器 + setup 生成器：
+`code_decl_to_abi` 的 36 种语言生成器全部有 test 生成器 + setup 生成器：
 
 | 语言 | test 生成器 | setup 生成器 |
 |------|------------|--------------|
@@ -516,9 +516,9 @@ initialization
 | Dart | `dart_abi_test_generator_tool.pas` | `setup_dart_tests.ps1` |
 | R | `R_abi_test_generator_tool.pas` | `setup_R_tests.ps1` |
 
-**26 种语言 × 4 个生成器 = 104 个生成器单元**，全部由 `code_decl_to_abi_registry.pas` 的 `RegisterGenerator` 注册，全部被 GUI / CLI / MCP 三个前端驱动。
+**36 种语言 × 4 个生成器 = 104 个生成器单元**，全部由 `code_decl_to_abi_registry.pas` 的 `RegisterGenerator` 注册，全部被 GUI / CLI / MCP 三个前端驱动。
 
-**跑一次全量测试，就是 26 种语言的工具链同时在线、3GB+ 临时文件、几千个文件、双进程互通验证。** 这是"生成代码 → 测试通过"这一步的真实体量。
+**跑一次全量测试，就是 36 种语言的工具链同时在线、3GB+ 临时文件、几千个文件、双进程互通验证。** 这是"生成代码 → 测试通过"这一步的真实体量。
 
 ---
 
@@ -531,7 +531,7 @@ initialization
 3. **全链路一种语言**：JSON 中间层理论上可以对接 Python，但会引入两套进程、两套部署、两套调试，复杂度爆炸。作者选择全程 Pascal 堆完，把复杂度关在一个进程里。
 4. **零部署依赖**：单个 exe，无解释器、无包管理器、无运行时配置。
 5. **与运行时同源**：MCP 提供者直接 `uses lingofuse_import;`，没有 FFI 边界。
-6. **扛得住 26 种语言 × 3GB+ 临时文件的测试体量**：静态链接的单 exe、与运行时同源、编译期强检查、`try ... finally` 资源释放，全部是"扛住测试体量"的基础设施。
+6. **扛得住 36 种语言 × 3GB+ 临时文件的测试体量**：静态链接的单 exe、与运行时同源、编译期强检查、`try ... finally` 资源释放，全部是"扛住测试体量"的基础设施。
 
 它的代价是：
 
@@ -539,7 +539,7 @@ initialization
 - 学习曲线陡（`TP_String` / `Z.Core` / Z 系解析器不是语言原生类型）
 - 招聘市场小
 
-**对 `code_decl_to_abi` 这种"构建期工具、长期维护、26 种目标语言、需要自举验证、测试体量 3GB+"的场景，这些代价是值得的。**
+**对 `code_decl_to_abi` 这种"构建期工具、长期维护、36 种目标语言、需要自举验证、测试体量 3GB+"的场景，这些代价是值得的。**
 
 如果重来一次，**Rust 是唯一有竞争力的替代方案**——它在"零部署"和"类型安全"上打平甚至超过 Pascal，但在"Z 系解析器"、"所见即所得 UI"、"开发速度"上不如 Pascal。**Rust 会成为那些"更看重安全、不介意开发速度、不需要 GUI"的团队的选择；Pascal 会成为那些"更看重解析器生态、需要 GUI、更看重迭代速度"的团队的选择**。两者都是合理的选择，`code_decl_to_abi` 选了 Pascal。
 

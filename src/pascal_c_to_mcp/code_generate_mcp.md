@@ -1,5 +1,9 @@
 # code_decl_to_mcp User Manual (V8.0)
 
+> **Status update (2026-12-24): 36-language MCP coverage**
+>
+> `code_decl_to_mcp` now covers **36 target languages** — the original 26 plus LuaJIT, D, Perl, F#, Scala, Tcl, Crystal, Haskell, C3 and Cangjie. The 10 new generators are `c3_mcp_generator_tool.pas`, `cangjie_mcp_generator_tool.pas`, `crystal_mcp_generator_tool.pas`, `d_mcp_generator_tool.pas`, `fsharp_mcp_generator_tool.pas`, `haskell_mcp_generator_tool.pas`, `luajit_mcp_generator_tool.pas`, `perl_mcp_generator_tool.pas`, `scala_mcp_generator_tool.pas`, `tcl_mcp_generator_tool.pas`. Each new language passed compile/type checks and a 5-case handler smoke test; full LM Studio/Beacon end-to-end verification is still represented by the earlier Node.js provider run. The 2026-12-23 status block below remains as the 26-language milestone record.
+>
 > **Status update (2026-12-23): 26-language MCP coverage**
 >
 > `code_decl_to_mcp` now generates MCP tool providers for all **26 LingoFuse native binding languages**: Pascal, Python, C++, C#, Rust, Node.js, TypeScript, Go, Java, Kotlin, Ruby, Dart, Swift, Zig, Nim, Visual Basic (.NET), Elixir, Erlang, Julia, R, Fortran, Lean 4, Gleam, MoonBit, V, and Odin. The original four generators (Pascal / Python / C++ / C#) are unchanged; the 22 new generators share `mcp_generator_common_tool.pas` for filtering, API naming, descriptions, JSON Schema, escaping, and README scaffolding. The GUI `GenerateAllArtifacts` path and the CLI both dispatch all 26 target languages by output extension (`.rs`, `.js`/`.mjs`, `.ts`, `.go`, `.java`, `.kt`, `.rb`, `.dart`, `.swift`, `.zig`, `.nim`, `.vb`, `.exs`/`.ex`, `.erl`, `.jl`, `.r`, `.f90`, `.lean`, `.gleam`, `.mbt`, `.v`, `.odin` in addition to `.pas`, `.py`, `.hpp`/`.cpp`, `.cs`). All new generators set `Wait_Connection_ReadyOk=True` so a provider registers its tools only after the Beacon connection is ready.

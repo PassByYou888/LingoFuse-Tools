@@ -2,7 +2,7 @@
 
 # code_decl_to_abi — 各语言测试方法指南
 
-> **文档定位**: 本文件说明 `code_decl_to_abi` 生成的测试程序在 26 种目标语言中如何准备环境、启动、运行与验证；后 9 种新增语言的入口见文末附录。
+> **文档定位**: 本文件说明 `code_decl_to_abi` 生成的测试程序在 36 种目标语言中如何准备环境、启动、运行与验证；后 9 种新增语言的入口见文末附录。
 >
 > **前置阅读**: `code_decl_to_abi_USER_GUIDE.md`（尤其是 Part II — 使用生成的代码）。
 >
@@ -1083,6 +1083,13 @@ ABI 线协议语言无关，任意两种语言的 service 与 call 可以互连�
 
 每种新增语言均生成 service、call、test 与 `setup_<lang>_tests.ps1` 环境脚本；测试仍遵循“先启动 service，再启动 call，检查 `[PASS]` 与退出码”的统一模型。具体构建命令以生成目录中的 setup 脚本和生成代码顶部注释为准；完整语言清单以 `code_decl_to_abi --list-languages` 输出为准。
 
-**文档定位**: `code_decl_to_abi` 生成的 26 种目标语言的测试方法速查与实操指南。
+
+---
+
+## 附录：2026-12-24 新增 10 种目标语言（累计 36 种）
+
+`code_decl_to_abi` 目标语言新增 LuaJIT、D、Perl、F#、Scala、Tcl、Crystal、Haskell、C3、Cangjie（`--lang` ID：`luajit`、`d`、`perl`、`fsharp`、`scala`、`tcl`、`crystal`、`haskell`、`c3`、`cangjie`），累计 **36 种目标语言 / 187 个模板**。每种语言均生成 Service、Call、Test 与 `setup_<lang>_tests.ps1`；构建与运行方式以 setup 脚本及生成文件头注释为准。
+
+**文档定位**: `code_decl_to_abi` 生成的 36 种目标语言的测试方法速查与实操指南。
 **配套文档**: `code_decl_to_abi_USER_GUIDE.md`（端到端用户指南）、`code_decl_to_abi_OPERATIONS.md`（内部实现与扩展）、`pascal_code_abi_rule.md` 与 `C_code_abi_rule.md`（输入契约）。
 **生成代码语言**: 英文。本文档语言: 中文。

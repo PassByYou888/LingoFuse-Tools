@@ -3777,8 +3777,17 @@ setup_r_tests.ps1
 | 26 | Elixir | ✅ | ✅ | ✅ | ✅ | 见生成的 setup 脚本 | Elixir / Erlang OTP |
 | 27 | Lean 4 | ✅ | ✅ | ✅ | ✅ | 见生成的 setup 脚本 | Lean 4 工具链 |
 | 28 | Gleam | ✅ | ✅ | ✅ | ✅ | 见生成的 setup 脚本 | Gleam 工具链 |
-| 29 | MoonBit | ✅ | ✅ | ✅ | ✅ | 见生成的 setup 脚本 | MoonBit 工具链 |
-| 30 | Bridge 启动 | — | — | — | ✅ | `bridge.py` | PowerShell 5.1+ |
+| 30 | C3 | ✅ | ✅ | ✅ | ✅ | 见生成的 setup 脚本 | `c3c` + MinGW gcc |
+| 31 | Cangjie | ✅ | ✅ | ✅ | ✅ | 见生成的 setup 脚本 | `envsetup.ps1` 环境 |
+| 32 | LuaJIT | ✅ | ✅ | ✅ | ✅ | 见生成的 setup 脚本 | `luajit.exe` + `lua51.dll` |
+| 33 | Crystal | ✅ | ✅ | ✅ | ✅ | 见生成的 setup 脚本 | MinGW gcc 链接支持 |
+| 34 | D | ✅ | ✅ | ✅ | ✅ | 见生成的 setup 脚本 | DMD 2.114+ |
+| 35 | Perl | ✅ | ✅ | ✅ | ✅ | 见生成的 setup 脚本 | Strawberry Perl + `perl\c\bin` |
+| 36 | F# | ✅ | ✅ | ✅ | ✅ | 见生成的 setup 脚本 | F# SDK |
+| 37 | Scala | ✅ | ✅ | ✅ | ✅ | 见生成的 setup 脚本 | JDK + JNA |
+| 38 | Tcl | ✅ | ✅ | ✅ | ✅ | 见生成的 setup 脚本 | Tcl 9 + `lf_bridge_tcl.dll` |
+| 39 | Haskell | ✅ | ✅ | ✅ | ✅ | 见生成的 setup 脚本 | GHC 9.12+ |
+| 40 | Bridge 启动 | — | — | — | ✅ | `bridge.py` | PowerShell 5.1+ |
 
 **说明**：
 

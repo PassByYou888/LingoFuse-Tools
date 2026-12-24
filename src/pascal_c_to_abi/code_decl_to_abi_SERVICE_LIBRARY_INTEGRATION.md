@@ -2,7 +2,7 @@
 
 # code_decl_to_abi — 各语言 Service 库接入指南
 
-> **更新说明（2026-12-23）**：`code_decl_to_abi` 已扩展到 **26 种 ABI 目标语言**（新增 Nim、Kotlin、Visual Basic (.NET)、V、Odin、Elixir、Lean 4、Gleam、MoonBit）。本文档的逐语言示例仍按原有 **17 种**语言展开；新增 9 种的生成、构建与测试说明见 `code_decl_to_abi_TESTING_GUIDE.md` 与 `code_decl_to_abi_USER_GUIDE.md`。文中的“17 种”均指本文详细覆盖的原有 17 种。
+> **更新说明（2026-12-24）**：`code_decl_to_abi` 已扩展到 **36 种 ABI 目标语言**（新增 LuaJIT、D、Perl、F#、Scala、Tcl、Crystal、Haskell、C3、Cangjie，累计 187 个模板）。
 
 > **文档定位**: 详细说明 `code_decl_to_abi` 生成的 **Service 库**（服务侧）在 17 种目标语言中的接入方式，涵盖 library 的职责、生命周期、回调线程模型、每个语言的 API 表面、开发平台要求、操作系统支持、最小接入代码、以及与 Call 库的协作注意事项。
 >

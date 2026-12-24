@@ -12,7 +12,7 @@
 
 [下载预构建包](https://github.com/PassByYou888/LingoFuse-Tools/releases/tag/pre_build)
 
-> **作者的话**：这个仓库也是自用顺手开源的。它解决的问题很具体——我改一次 Pascal 声明，不想再手动同步 29 种语言的调用代码和测试断言。它不追求成为“通用代码生成框架”，也不做社区运营。MIT，拿去用。
+> **作者的话**：这个仓库也是自用顺手开源的。它解决的问题很具体——我改一次 Pascal 声明，不想再手动同步 39 种语言的调用代码和测试断言。它不追求成为“通用代码生成框架”，也不做社区运营。MIT，拿去用。
 
 ---
 
@@ -100,11 +100,31 @@ LingoFuse-Tools 做的事只有一件：**把“接口”从“维护物”变�
 
 **MoonBit**：✅ Service、Call、Test、Setup。
 
-**26 种目标语言，全部同时具备 Service 与 Call 生成能力。**
+**LuaJIT**：✅ Service、Call、Test、Setup。
+
+**D**：✅ Service、Call、Test、Setup。
+
+**Perl**：✅ Service、Call、Test、Setup。
+
+**F#**：✅ Service、Call、Test、Setup。
+
+**Scala**：✅ Service、Call、Test、Setup。
+
+**Tcl**：✅ Service、Call、Test、Setup。
+
+**Crystal**：✅ Service、Call、Test、Setup。
+
+**Haskell**：✅ Service、Call、Test、Setup。
+
+**C3**：✅ Service、Call、Test、Setup。
+
+**Cangjie**：✅ Service、Call、Test、Setup。
+
+**36 种目标语言，全部同时具备 Service 与 Call 生成能力。**
 
 ### `code_decl_to_json_abi` — HTTP/JSON 线
 
-**Pascal / Python / C++ / C# / Rust / Go / Java / Node.js / TypeScript / Erlang / Julia / Zig / Swift / Ruby / Fortran / Dart / R / Nim / Kotlin / Visual Basic (.NET) / V / Odin / Elixir / Lean 4 / Gleam / MoonBit**：✅ Service、Call；备注：26 种，与 ABI 线一致。
+**Pascal / Python / C++ / C# / Rust / Go / Java / Node.js / TypeScript / Erlang / Julia / Zig / Swift / Ruby / Fortran / Dart / R / Nim / Kotlin / Visual Basic (.NET) / V / Odin / Elixir / Lean 4 / Gleam / MoonBit / LuaJIT / D / Perl / F# / Scala / Tcl / Crystal / Haskell / C3 / Cangjie**：✅ Service、Call；备注：36 种，与 ABI 线一致。
 
 **JavaScript（浏览器）**：❌ Service；✅ Call；备注：**仅 Call 侧**。
 
@@ -112,7 +132,7 @@ LingoFuse-Tools 做的事只有一件：**把“接口”从“维护物”变�
 
 **Delphi**：❌ Service；✅ Call；备注：**仅 Call 侧**。
 
-**JSON 线覆盖 29 种目标语言，其中 3 种（JS / PHP / Delphi）只有 Call 侧；另有 `bridge` 作为桥接转发器注册，因此 `--list-languages` 显示 30 个注册 ID。**
+**JSON 线覆盖 39 种目标语言，其中 3 种（JS / PHP / Delphi）只有 Call 侧，其余 36 种 Service + Call；另有 `bridge` 作为桥接转发器注册，因此 `--list-languages` 显示 40 个注册 ID（179 个模板）。**
 
 ### `code_decl_to_mcp` — MCP 线
 
@@ -164,19 +184,39 @@ LingoFuse-Tools 做的事只有一件：**把“接口”从“维护物”变�
 
 **Odin**：生成器：`odin_mcp_generator_tool`。
 
-**MCP 线当前覆盖 26 种目标语言**，与 ABI / JSON ABI 的 26 种 LingoFuse 原生绑定语言一致；22 种新增生成器共享 `mcp_generator_common_tool.pas` 的工具过滤、命名、描述、JSON Schema 与 README 骨架，并统一设置 `Wait_Connection_ReadyOk=True` 等待 Beacon 连接就绪后再注册工具。CLI 与 GUI 均已支持全部 26 种目标语言扩展名；原有 Pascal / Python / C++ / C# 四个生成器保持原样（另有 `cmake_for_cpp_mcp_generator_tool` 为 C++ 侧生成 CMake 构建脚本）。
+**LuaJIT**：生成器：`luajit_mcp_generator_tool`。
 
-**验证口径**：22 种新增语言的生成产物均通过各自语法/类型/编译检查；因工具链与绑定 API 差异，Julia 与 R 目前只做到语法解析级验证，其余语言支持编译级验证（不代表全部语言已完成运行期联调）。LM Studio 本地端到端链路已用 Node.js 生成的 `calculator` provider 实测：模型收到 “5 + 7” 后经 MCP 网关调用 `Add(5, 7)`，返回 `12`。
+**D**：生成器：`d_mcp_generator_tool`。
+
+**Perl**：生成器：`perl_mcp_generator_tool`。
+
+**F#**：生成器：`fsharp_mcp_generator_tool`。
+
+**Scala**：生成器：`scala_mcp_generator_tool`。
+
+**Tcl**：生成器：`tcl_mcp_generator_tool`。
+
+**Crystal**：生成器：`crystal_mcp_generator_tool`。
+
+**Haskell**：生成器：`haskell_mcp_generator_tool`。
+
+**C3**：生成器：`c3_mcp_generator_tool`。
+
+**Cangjie**：生成器：`cangjie_mcp_generator_tool`。
+
+**MCP 线当前覆盖 36 种目标语言**，与 ABI / JSON ABI 的 36 种 LingoFuse 原生绑定语言一致。原有 22 个扩展生成器与 2026-12-24 新增的 10 个生成器（`luajit`、`d`、`perl`、`fsharp`、`scala`、`tcl`、`crystal`、`haskell`、`c3`、`cangjie`）共享 `mcp_generator_common_tool.pas` 的工具过滤、命名、描述、JSON Schema 与 README 骨架，并统一设置 `Wait_Connection_ReadyOk=True` 等待 Beacon 连接就绪后再注册工具。CLI 与 GUI 均已支持全部 36 种目标语言扩展名；原有 Pascal / Python / C++ / C# 四个生成器保持原样（另有 `cmake_for_cpp_mcp_generator_tool` 为 C++ 侧生成 CMake 构建脚本）。
+
+**验证口径**：前 22 种扩展语言的生成产物通过各自语法/类型/编译检查（Julia、R 为语法解析级）；2026-12-24 新增的 10 种语言通过编译/类型检查与 5 用例 handler 冒烟测试，但尚未重跑 LM Studio / Beacon 全链路端到端验证。LM Studio 本地端到端链路已用 Node.js 生成的 `calculator` provider 实测：模型收到 “5 + 7” 后经 MCP 网关调用 `Add(5, 7)`，返回 `12`。
 
 ### 汇总
 
-**`code_decl_to_abi`**：Service 语言数：26；Call 语言数：26；合计涉及语言数：**26**。
+**`code_decl_to_abi`**：Service 语言数：36；Call 语言数：36；合计涉及语言数：**36**（187 个模板）。
 
-**`code_decl_to_json_abi`**：Service 语言数：26；Call 语言数：29；合计涉及语言数：**29**（不含 `bridge` 辅助注册项）。
+**`code_decl_to_json_abi`**：Service 语言数：36；Call 语言数：39；合计涉及语言数：**39**（不含 `bridge` 辅助注册项；含 bridge 共 40 个注册 ID、179 个模板）。
 
-**`code_decl_to_mcp`**：Service 语言数：26；Call 语言数：26；合计涉及语言数：**26**。
+**`code_decl_to_mcp`**：Service 语言数：36；Call 语言数：36；合计涉及语言数：**36**。
 
-**三线去重合计**：Service 语言数：26；Call 语言数：29；合计涉及语言数：**29**。
+**三线去重合计**：Service 语言数：36；Call 语言数：39；合计涉及语言数：**39**。
 
 > **Delphi、PHP、JavaScript（浏览器）只在 JSON 线出现，且只有 Call 侧。** 它们没有 Service 生成能力，也没有 ABI / MCP 生成器。
 
@@ -240,15 +280,15 @@ lazbuild -B src/pascal_c_to_mcp/code_decl_to_mcp.lpi
 **CLI 示例**：
 
 ```bash
-# Pascal → 二进制 ABI（26 种语言之一）
+# Pascal → 二进制 ABI（36 种语言之一）
 code_decl_to_abi calculator.pas
 # 产物包含：calculator_service.hpp + calculator_call.hpp + 测试 + CMake
 
-# C++ 头文件 → HTTP/JSON ABI（29 种语言，含仅 Call 的 JS/PHP/Delphi）
+# C++ 头文件 → HTTP/JSON ABI（39 种语言，含仅 Call 的 JS/PHP/Delphi）
 code_decl_to_json_abi ComplexTestUnit.h
 # 产物包含：calculator_service.hpp + bridge 配置 + HTML 测试页
 
-# Pascal → MCP tool provider（26 种目标语言之一，按输出文件扩展名选择）
+# Pascal → MCP tool provider（36 种目标语言之一，按输出文件扩展名选择）
 code_decl_to_mcp calculator.pas calculator_provider.rs
 # 产物包含：<基名> provider（tool schema + handler）+ `<基名>_readme.md`
 ```
@@ -275,13 +315,13 @@ code_decl_to_mcp calculator.pas calculator_provider.rs
 - `src/pascal_c_to_abi/code_decl_to_abi.lpr` — 主程序（CLI/GUI 分发）
 - `src/pascal_c_to_abi/code_decl_to_abi_frm.pas`
 - `src/pascal_c_to_abi/code_decl_to_abi_cmdline.pas`
-- `src/pascal_c_to_abi/*_abi_*_generator_tool.pas` — 26 种语言的生成器
+- `src/pascal_c_to_abi/*_abi_*_generator_tool.pas` — 36 种语言的生成器
 - `src/pascal_c_to_abi/*_rule.md / *Knowledge*.md` — 输入契约 + 踩坑库
 - `src/pascal_c_to_json_abi` — code_decl_to_json_abi（HTTP/JSON）
 - `src/pascal_c_to_json_abi/http_bridge_setup_generator_tool.pas` — bridge 启动脚本
-- `src/pascal_c_to_json_abi/http_*_abi_*generator_tool.pas` — 29 种语言的生成器（含桥接辅助单元）
+- `src/pascal_c_to_json_abi/http_*_abi_*generator_tool.pas` — 39 种语言的生成器（含桥接辅助单元）
 - `src/pascal_c_to_mcp` — code_decl_to_mcp（MCP）
-- `src/pascal_c_to_mcp/*_mcp_generator_tool.pas` — 26 种语言的生成器（含共享公共层 `mcp_generator_common_tool.pas`）
+- `src/pascal_c_to_mcp/*_mcp_generator_tool.pas` — 36 种语言的生成器（含共享公共层 `mcp_generator_common_tool.pas`）
 - `src/pascal_c_to_mcp/MCP_API_Contract.md`
 - `src/common` — 共享底层（lingofuse_import / helper）
 - `src/zCore` — Z 框架子模块
@@ -296,7 +336,7 @@ code_decl_to_mcp calculator.pas calculator_provider.rs
 - **接口天然是“对象进、对象出”的人**：三个 ABI 家族之外的类型会被丢弃。你需要先在声明层面做序列化决策，这不是生成器替你做的事。
 - **需要成熟社区、Stack Overflow 问答、第三方教程的人**：单人维护，Issue 会回，但没有 SLA。
 
-**反过来**：如果你需要**把一组已经在用的 Pascal / C 函数，以最小的手工维护成本暴露给 29 种语言**，并且你接受“只支持整数 / 浮点 / 字符串、复杂结构自己序列化成字符串”这个边界，那这个仓库是目前能找到的最接近“单一真相源”的实现。
+**反过来**：如果你需要**把一组已经在用的 Pascal / C 函数，以最小的手工维护成本暴露给 39 种语言**，并且你接受“只支持整数 / 浮点 / 字符串、复杂结构自己序列化成字符串”这个边界，那这个仓库是目前能找到的最接近“单一真相源”的实现。
 
 ---
 

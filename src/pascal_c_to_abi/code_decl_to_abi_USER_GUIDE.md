@@ -68,7 +68,7 @@
 **新版本变化**：
 
 - **不再生成任何 README/`.md` 文档**：所有构建与运行说明都由本指南承载，或由生成脚本自身携带（脚本内嵌帮助与下一步提示）。
-- **目标语言大幅扩展**：从原来的 4 种扩展到 **26 种**（见 Chapter 3）。
+- **目标语言大幅扩展**：从原来的 4 种逐步扩展到 **36 种**（见 Chapter 3）。
 - **测试与构建脚本内嵌**：除了代码，每种语言还附带该语言的测试程序与一套 `setup_*_tests.ps1` 环境初始化脚本；语言生态特有的构建文件（CMake / Maven / Cargo / Pub / rebar3 / gcc 编译脚本）由生成器一并产出。
 
 工具拥有**三个共享同一后端的前端**：
@@ -161,7 +161,7 @@ JSON 在发送端需要 `IntToStr`/`FloatToStr`/转义/拼接，在接收端需�
 
 ### 3.1 当前状态
 
-工具当前随附 **26 种目标语言**，均含 service 侧、caller 侧与测试程序；其中 22 种另配 `setup_*_tests.ps1` 环境初始化脚本，Pascal / Python / C# 由 test unit 或模块自带入口，C++ 由 `CMakeLists.txt` 承担构建。
+工具当前随附 **36 种目标语言**，均含 service 侧、caller 侧与测试程序；其中 32 种另配 `setup_*_tests.ps1` 环境初始化脚本，Pascal / Python / C# 由 test unit 或模块自带入口，C++ 由 `CMakeLists.txt` 承担构建。
 
 | # | 目标语言 | `--lang` ID | Service | Caller | Test 程序 | Setup 脚本 | 生态构建文件 |
 |---|----------|------------|:-------:|:------:|:---------:|:----------:|--------------|
@@ -191,6 +191,16 @@ JSON 在发送端需要 `IntToStr`/`FloatToStr`/转义/拼接，在接收端需�
 | 24 | **Lean 4** | `lean4` | ✅ | ✅ | ✅ | `setup_lean4_tests.ps1` | — |
 | 25 | **Gleam** | `gleam` | ✅ | ✅ | ✅ | `setup_gleam_tests.ps1` | — |
 | 26 | **MoonBit** | `moonbit` | ✅ | ✅ | ✅ | `setup_moonbit_tests.ps1` | — |
+| 27 | **LuaJIT** | `luajit` | ✅ | ✅ | ✅ | `setup_luajit_tests.ps1` | — |
+| 28 | **D** | `d` | ✅ | ✅ | ✅ | `setup_d_tests.ps1` | — |
+| 29 | **Perl** | `perl` | ✅ | ✅ | ✅ | `setup_perl_tests.ps1` | — |
+| 30 | **F#** | `fsharp` | ✅ | ✅ | ✅ | `setup_fsharp_tests.ps1` | — |
+| 31 | **Scala** | `scala` | ✅ | ✅ | ✅ | `setup_scala_tests.ps1` | — |
+| 32 | **Tcl** | `tcl` | ✅ | ✅ | ✅ | `setup_tcl_tests.ps1` | — |
+| 33 | **Crystal** | `crystal` | ✅ | ✅ | ✅ | `setup_crystal_tests.ps1` | — |
+| 34 | **Haskell** | `haskell` | ✅ | ✅ | ✅ | `setup_haskell_tests.ps1` | — |
+| 35 | **C3** | `c3` | ✅ | ✅ | ✅ | `setup_c3_tests.ps1` | — |
+| 36 | **Cangjie** | `cangjie` | ✅ | ✅ | ✅ | `setup_cangjie_tests.ps1` | — |
 
 **Source languages**：`pascal`、`c`。
 
@@ -1401,7 +1411,7 @@ flowchart LR
 
 ### 16.5 跨语言混用
 
-线格式与语言无关。任何正确实现编码器与解码器的语言都能与任何其他语言通信。当前 26 个后端对相同签名产生的线格式**逐字节相同**。
+线格式与语言无关。任何正确实现编码器与解码器的语言都能与任何其他语言通信。当前 36 个后端对相同签名产生的线格式**逐字节相同**。
 
 ---
 
@@ -1468,7 +1478,7 @@ flowchart LR
 
 ### 18.1 当前限制
 
-- **26 种目标语言**（Pascal、Python、C++、C#、Rust、Go、Java、Node.js、TypeScript、Erlang、Julia、Zig、Swift、Ruby、Fortran、Dart、R、Nim、Kotlin、Visual Basic (.NET)、V、Odin、Elixir、Lean 4、Gleam、MoonBit）。JavaScript 完整覆盖由 `code_decl_to_json_abi` 承担。
+- **36 种目标语言**（Pascal、Python、C++、C#、Rust、Go、Java、Node.js、TypeScript、Erlang、Julia、Zig、Swift、Ruby、Fortran、Dart、R、Nim、Kotlin、Visual Basic (.NET)、V、Odin、Elixir、Lean 4、Gleam、MoonBit、LuaJIT、D、Perl、F#、Scala、Tcl、Crystal、Haskell、C3、Cangjie）。JavaScript 完整覆盖由 `code_decl_to_json_abi` 承担。
 - **三个类型族**（整数、浮点、字符串）。复杂类型需由调用方序列化为 `string`。
 - **两种源语言**（Pascal、C）。新增源语言是已文档化流程。
 - **不再生成 README/`.md` 文档**：所有构建与运行说明由本指南承载，或由 `setup_*_tests.ps1` 的内嵌帮助携带。

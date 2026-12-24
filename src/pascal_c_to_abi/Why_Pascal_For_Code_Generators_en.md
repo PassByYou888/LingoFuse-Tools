@@ -12,7 +12,7 @@
 
 ## 1. The conclusion first
 
-`code_decl_to_abi` is a **cross-language code generator**: it takes a Pascal unit or a C header file as input and emits service sides, call sides, test programs and build scripts for 26 target languages. It is not a business system but a **build-time tool** — invoked dozens to hundreds of times per day, running for a few seconds each time, and the code it produces is then compiled, run and verified.
+`code_decl_to_abi` is a **cross-language code generator**: it takes a Pascal unit or a C header file as input and emits service sides, call sides, test programs and build scripts for 36 target languages. It is not a business system but a **build-time tool** — invoked dozens to hundreds of times per day, running for a few seconds each time, and the code it produces is then compiled, run and verified.
 
 **Its core chain is not "string concatenation" but "text parsing → structured intermediate model → code generation → compile testing → cross-language interoperability verification".** Every step of this chain has hard problems, and the technology choice must cover all five steps at once.
 
@@ -23,7 +23,7 @@ The real reasons for choosing Pascal are the following, and **the order is the o
 3. **One language across the whole chain, avoiding the complexity of "a JSON middle layer talking to another language"**: the intermediate model is JSON, so in theory you could do "Pascal parses → JSON → Python generates". But then the tool chain would maintain two processes, two deployments and two debugging setups, and complexity explodes. The author chose to build the whole thing in Pascal and keep the complexity inside one process.
 4. **Zero deployment dependency**: a single executable runs on any machine; users do not need to install an interpreter, configure a venv, or run `npm install`.
 5. **Same origin as the runtime**: the LingoFuse runtime itself is written in Pascal, and the tool chain's MCP provider simply `uses` it — no FFI boundary.
-6. **Cross-language interoperability verification is extremely expensive, so the tool chain must withstand 3 GB of temporary files**: temporary files alone during testing (JS install packages, VS PDBs, the Rust target directory, Swift's .build, assorted node_modules) exceed 3 GB and thousands of files. Generating code and getting tests to pass in 26 languages is a genuinely hard undertaking that demands respect. The tool chain has to carry that volume itself.
+6. **Cross-language interoperability verification is extremely expensive, so the tool chain must withstand 3 GB of temporary files**: temporary files alone during testing (JS install packages, VS PDBs, the Rust target directory, Swift's .build, assorted node_modules) exceed 3 GB and thousands of files. Generating code and getting tests to pass in 36 languages is a genuinely hard undertaking that demands respect. The tool chain has to carry that volume itself.
 
 Each point is expanded below.
 
@@ -49,7 +49,7 @@ A code generator's job is not "translate a function signature into another langu
   LV1 JSON (TPascal_Func_Model, the unified intermediate model)
         |
         v
-  [3] Generators for 26 languages (service / call / test / setup)
+  [3] Generators for 36 languages (service / call / test / setup)
         |
         v
   Dozens of source files + build scripts
@@ -113,13 +113,13 @@ What this stack does:
 - **Output**: `TPascal_Func_Model`, a purely structured model in which every routine has `Name` / `IsFunction` / `Params[]` / `ReturnType` / `Comment`.
 - **Intermediate products**: LV0 JSON (raw serialization of `tfunc_decl` records) + LV1 JSON (the normalized model).
 
-**This is the first step of the code generator, and the most irreplaceable one.** Without it, none of the 26 language generators downstream would be possible.
+**This is the first step of the code generator, and the most irreplaceable one.** Without it, none of the 36 language generators downstream would be possible.
 
 ### 3.3 Why write the parser in Pascal
 
 - **The Z-family parser is itself written in Pascal**: the tool chain just does `uses Z.Pascal_Func_Tool;` to get the parser — no FFI, no cross-process calls, no binding package for the parser.
 - **Same origin as the generator**: the parser's output `TPascal_Func_Model` is consumed directly by the generators, with no serialization/deserialization loss in between (except when persisting to JSON for user editing).
-- **Long-term validation of parser stability**: all 26 language generators of `code_decl_to_abi` depend on this parser, so any parsing bug surfaces across multiple languages, which forces the parser to stay stable over time.
+- **Long-term validation of parser stability**: all 36 language generators of `code_decl_to_abi` depend on this parser, so any parsing bug surfaces across multiple languages, which forces the parser to stay stable over time.
 
 If the tool chain were written in Python, the parser would either have to be rewritten in Python (equivalent to rewriting a mature C-style Pascal parser, an enormous amount of work) or invoked in a subprocess (cross-process, cross-language type conversion, complex deployment). Neither option pays off.
 
@@ -129,7 +129,7 @@ If the tool chain were written in Python, the parser would either have to be rew
 
 - Parsing stage: you must handle Pascal's `}` trap inside `{ }` comments (`{ "host": "localhost" }` gets truncated), C's `*/` trap inside `/* */`, the binding rules for multi-line comments, the boundaries of the `interface` / `implementation` sections, the nesting of `class` / `record`, skipping C's `struct` / `enum` / `typedef`, skipping preprocessor directives, rejecting function-pointer parameters, rejecting `var` / `out` parameters... all of these are grammar-level problems, not string problems.
 - Generation stage: there is indeed a lot of string concatenation, but `Z.Core`'s `TP_String` / `TPascalStringList` / `PFormat` already handle it.
-- Compile-testing stage: you must manage 26 language tool chains at once (FPC / CPython / g++ / dotnet / cargo / go build / javac / kotlinc / node / tsc / erlc / julia / zig / swiftc / ruby / gfortran / dart / Rscript / nim / v / odin / elixir / lean / gleam / moon), each with its own temporary files, build caches and install packages.
+- Compile-testing stage: you must manage 36 language tool chains at once (FPC / CPython / g++ / dotnet / cargo / go build / javac / kotlinc / node / tsc / erlc / julia / zig / swiftc / ruby / gfortran / dart / Rscript / nim / v / odin / elixir / lean / gleam / moon), each with its own temporary files, build caches and install packages.
 
 **So "Pascal's string handling is strong" is a bonus, not the primary reason for the choice. The primary reason is the Z-family parser.**
 
@@ -144,7 +144,7 @@ If the tool chain were written in Python, the parser would either have to be rew
 - **The user needs to paste source code**: a Pascal unit or C header, dozens to hundreds of lines, which must scroll, highlight syntax, and be editable.
 - **The user needs to inspect parse results**: LV0 JSON (raw parse result) and LV1 JSON (normalized model), to compare "the declaration I wrote" against "the declaration the parser saw".
 - **The user needs to edit the intermediate JSON**: the parser may misjudge a type or truncate a comment, so the user must correct it by hand in the LV1 JSON and let the generator continue.
-- **The user needs to view the generated code**: 26 languages × service / call / test / setup, dozens of files, which must be switchable by tab, viewable as source and highlightable.
+- **The user needs to view the generated code**: 36 languages × service / call / test / setup, dozens of files, which must be switchable by tab, viewable as source and highlightable.
 - **The user needs to click buttons to trigger work**: `Format` / `Empty Skeleton` / `Load Sample` / `Next: Source → JSON` / `Next: JSON → Model` / `Back: Model → JSON` / `Next: Generate`.
 - **The user needs to read the log**: which declarations the parser skipped, why the generator ignored a type, whether the MCP tool registered successfully.
 
@@ -192,7 +192,7 @@ This means:
 The intermediate model of `code_decl_to_abi` is LV1 JSON, so **in theory it would be entirely possible** to do:
 
 ```
-Pascal parser → LV1 JSON → Python code generator → code for 26 languages
+Pascal parser → LV1 JSON → Python code generator → code for 36 languages
 ```
 
 The "benefits" of doing that would be:
@@ -210,7 +210,7 @@ But the author **did not** do this. Reasons:
 - **Two debugging setups**: generator bugs would have to be located at the boundary between two processes — is the JSON emitted by the Pascal parser wrong? Or did the Python generator read it wrong? Or did JSON serialization/deserialization lose information?
 - **Two test suites**: parser tests + generator tests + end-to-end tests; the number of test files doubles.
 - **Two versions**: a parser upgrade would require recompiling the exe, a generator upgrade would require another `pip install`, and mismatched versions would mean drifting behavior.
-- **All 26 language generators would have to be rewritten**: translating 60+ Pascal generator units into Python is an enormous amount of work and introduces a new bug surface.
+- **All 36 language generators would have to be rewritten**: translating 60+ Pascal generator units into Python is an enormous amount of work and introduces a new bug surface.
 
 **This is a clearly bad trade.** The JSON middle layer does make "cross-language collaboration" theoretically possible, but stretching the tool chain's complexity from one process to two processes, two languages, two deployments and two debugging setups is far worse than the benefit of "Python's template engine is nicer".
 
@@ -283,29 +283,29 @@ This is the most easily underestimated point, and the one that **consumes the mo
 
 ### 8.1 The scale of testing
 
-`code_decl_to_abi` claims support for 26 target languages. Every change to a generator requires verifying the full chain of 26 languages × service / call / test / setup:
+`code_decl_to_abi` claims support for 36 target languages. Every change to a generator requires verifying the full chain of 36 languages × service / call / test / setup:
 
-- **26 tool chains**: FPC 3.2+, CPython 3.7+, MSVC 2019 / g++ 9 / clang++ 10, .NET 6+, Rust 1.70+, Go 1.21+, JDK 22+, Kotlin (kotlinc), Node.js 18+, TypeScript 5.6+, OTP 27+, Julia 1.9+, Zig 0.17+, Swift 5.9+, Ruby 3.0+, gfortran + gcc + g++, Dart 3.0+, R 4.x, Nim, V, Odin, Elixir, Lean 4, Gleam, MoonBit.
-- **Package managers and build tools across 26 languages**: `pip`, `npm`, `cargo`, `go mod`, `mvn`, `rebar3`, `Pkg.develop`, `zig build`, `swift build`, `gem`, `dart pub`, `install.packages`...
-- **26 test programs**: service_test + call_test for each language, all of which must pass.
+- **36 tool chains**: FPC 3.2+, CPython 3.7+, MSVC 2019 / g++ 9 / clang++ 10, .NET 6+, Rust 1.70+, Go 1.21+, JDK 22+, Kotlin (kotlinc), Node.js 18+, TypeScript 5.6+, OTP 27+, Julia 1.9+, Zig 0.17+, Swift 5.9+, Ruby 3.0+, gfortran + gcc + g++, Dart 3.0+, R 4.x, Nim, V, Odin, Elixir, Lean 4, Gleam, MoonBit.
+- **Package managers and build tools across 36 languages**: `pip`, `npm`, `cargo`, `go mod`, `mvn`, `rebar3`, `Pkg.develop`, `zig build`, `swift build`, `gem`, `dart pub`, `install.packages`...
+- **36 test programs**: service_test + call_test for each language, all of which must pass.
 - **Cross-language interoperability**: the service and call of any two languages must be able to call each other (e.g. Pascal service + Python call, Dart service + C++ call).
 
 ### 8.2 The volume of temporary files
 
 **Temporary files during testing alone exceed 3 GB and thousands of files.** This is not an exaggeration, it is measured:
 
-- **Node.js / TypeScript**: each `npm install` pulls `koffi` (including prebuilt binaries), `typescript`, `tsx` and `@types/node` into `node_modules/`, and a single `node_modules` is tens of MB. If each of the 26 language test directories has its own `node_modules`, several GB is a starting price.
+- **Node.js / TypeScript**: each `npm install` pulls `koffi` (including prebuilt binaries), `typescript`, `tsx` and `@types/node` into `node_modules/`, and a single `node_modules` is tens of MB. If each of the 36 language test directories has its own `node_modules`, several GB is a starting price.
 - **Rust**: `cargo build` piles `debug/` / `release/` / `incremental/` into `target/`; a complete build is hundreds of MB, and repeated iteration can push `target/` into the GB range.
 - **Swift**: `swift build` piles `.o` / `.swiftmodule` / `debug.yaml` into `.build/`, tens to hundreds of MB.
 - **Java**: `mvn compile` piles `.class` / `surefire-reports` / `.m2` caches into `.java_clean_build/`, hundreds of MB.
-- **C#**: `dotnet build` produces `bin/` / `obj/`, and MSVC PDB debug symbols are tens of MB each; if even one C# project is among the 26 language tests, PDBs alone reach the hundred-MB level.
+- **C#**: `dotnet build` produces `bin/` / `obj/`, and MSVC PDB debug symbols are tens of MB each; if even one C# project is among the 36 language tests, PDBs alone reach the hundred-MB level.
 - **Zig**: `zig build` piles `o/` / `h/` / `z/` into `.zig-cache/`, different on every `zig build`, hundreds of MB.
 - **Erlang**: `rebar3 compile` piles `.beam` into `_build/default/lib/<unit>_abi/ebin/`, tens of MB.
 - **Julia**: `Pkg.develop` pulls every dependency into `~/.julia/`, and `.julia_clean_build/` holds a `Manifest.toml` plus compiled artifacts, hundreds of MB.
 - **Fortran**: `gfortran` produces `.o` / `.mod` / `.exe` directly; in `.fortran_build/` each unit is hundreds of KB to a few MB.
 - **Dart**: `dart pub get` piles `package_config.json` + the `pub cache` into `.dart_tool/`, hundreds of MB.
 
-**These temporary files cannot just be "cleaned up"**: they are the **inevitable products** of 26 language tool chains and the mandatory road of the "generate code → compile → run tests" chain. **3 GB is a conservative estimate; the real figure may be higher**.
+**These temporary files cannot just be "cleaned up"**: they are the **inevitable products** of 36 language tool chains and the mandatory road of the "generate code → compile → run tests" chain. **3 GB is a conservative estimate; the real figure may be higher**.
 
 ### 8.3 The "generated code → tests pass" step is extremely hard
 
@@ -317,15 +317,15 @@ Many people think "generating code" means "translating a function signature into
 - **Every language's test framework differs**: Python's `asyncio.run`, Node.js's `process.on('SIGINT')`, Rust's `std::sync::mpsc`, Go's `chan`, Java's `CountDownLatch`, Swift's `DispatchSemaphore`, Erlang's `receive`... each language's test program must be written independently and cannot be reused.
 - **Cross-language interoperability needs two processes**: service and call must run in two processes and communicate over `ipc:<unit>_abi`. The startup order, shutdown order or abnormal exit of either process can make the other hang or crash.
 
-**Stacked together, these five layers of complexity make "generated code → tests pass" 5-10 times harder than ordinary software development.** One generator change may require debugging, testing and bug-fixing separately in 26 languages.
+**Stacked together, these five layers of complexity make "generated code → tests pass" 5-10 times harder than ordinary software development.** One generator change may require debugging, testing and bug-fixing separately in 36 languages.
 
 ### 8.4 What "please show respect" means
 
 "Please show respect" is not politeness; it is a **real engineering attitude**:
 
-- Change one entry in the type mapping table and you must think through its effect on 26 generators in 26 languages — each of which must be recompiled, regenerated and retested.
+- Change one entry in the type mapping table and you must think through its effect on 26 generators in 36 languages — each of which must be recompiled, regenerated and retested.
 - Change one detail of the ABI wire protocol (e.g. the position of the status byte) and you must think through how it invalidates **all** cross-language combinations, not just "one language".
-- Adding a new language is not just "write a service generator + a call generator"; you also need a test generator, a setup generator, cross-language interoperability tests, a README (before this round), and verification that it is "byte-for-byte aligned with the existing 26 languages".
+- Adding a new language is not just "write a service generator + a call generator"; you also need a test generator, a setup generator, cross-language interoperability tests, a README (before this round), and verification that it is "byte-for-byte aligned with the existing 36 languages".
 - A full test run can take hours, tens of GB of disk, and dozens of tool chains online at once.
 
 **This is why code-generator development cannot be done with a "fast iteration" mindset**: every change tugs at the whole body, and every test is a full-chain verification. The tool chain must carry that volume and complexity itself.
@@ -336,7 +336,7 @@ Pascal can hold up because:
 
 - **A statically linked single exe**: no need to deploy another Python / Node.js inside the 26-language test environment.
 - **Same origin as the runtime**: the MCP provider needs no FFI, one fewer failure point.
-- **Strong compile-time checking**: a missing entry in the type mapping table or a missing branch in an enum is a compile error, instead of something discovered only after all 26 language tests have run.
+- **Strong compile-time checking**: a missing entry in the type mapping table or a missing branch in an enum is a compile error, instead of something discovered only after all 36 language tests have run.
 - **`try ... finally` guarantees resource release**: every `TPascalStringList` in the generators is freed in a `finally`, so thousands of generation runs do not leak memory.
 - **Parser + generator + UI + MCP all in one process**: no cross-process communication failure points, unified logs, unified debugging.
 
@@ -492,9 +492,9 @@ This depends on:
 - **Anonymous methods** (`Do_Sync___`, passed to `TCompute.Sync(Do_Sync___)`, is a nested procedure)
 - **The existence of the GUI** (MCP reuses the GUI's button handlers)
 
-### 11.4 Full-chain testing of 26 languages
+### 11.4 Full-chain testing of 36 languages
 
-All 26 language generators of `code_decl_to_abi` have a test generator + a setup generator:
+All 36 language generators of `code_decl_to_abi` have a test generator + a setup generator:
 
 | Language | Test generator | Setup generator |
 |------|------------|--------------|
@@ -516,9 +516,9 @@ All 26 language generators of `code_decl_to_abi` have a test generator + a setup
 | Dart | `dart_abi_test_generator_tool.pas` | `setup_dart_tests.ps1` |
 | R | `R_abi_test_generator_tool.pas` | `setup_R_tests.ps1` |
 
-**26 languages × 4 generators = 104 generator units**, all registered through `RegisterGenerator` in `code_decl_to_abi_registry.pas` and all driven by the GUI / CLI / MCP front ends.
+**36 languages × 4 generators = 104 generator units**, all registered through `RegisterGenerator` in `code_decl_to_abi_registry.pas` and all driven by the GUI / CLI / MCP front ends.
 
-**One full test run means 26 language tool chains online at once, 3 GB+ of temporary files, thousands of files, and two-process interoperability verification.** That is the real size of the "generated code → tests pass" step.
+**One full test run means 36 language tool chains online at once, 3 GB+ of temporary files, thousands of files, and two-process interoperability verification.** That is the real size of the "generated code → tests pass" step.
 
 ---
 
@@ -531,7 +531,7 @@ All 26 language generators of `code_decl_to_abi` have a test generator + a setup
 3. **One language across the chain**: the JSON middle layer could in theory talk to Python, but that introduces two processes, two deployments and two debugging setups, and complexity explodes. The author chose to build it all in Pascal and lock the complexity inside one process.
 4. **Zero deployment dependency**: a single exe, no interpreter, no package manager, no runtime configuration.
 5. **Same origin as the runtime**: the MCP provider simply does `uses lingofuse_import;`, with no FFI boundary.
-6. **Holding up under the test volume of 26 languages × 3 GB+ of temporary files**: a statically linked single exe, same origin as the runtime, strong compile-time checking, and `try ... finally` resource release are all the infrastructure for "holding up under test volume".
+6. **Holding up under the test volume of 36 languages × 3 GB+ of temporary files**: a statically linked single exe, same origin as the runtime, strong compile-time checking, and `try ... finally` resource release are all the infrastructure for "holding up under test volume".
 
 Its costs are:
 
@@ -539,7 +539,7 @@ Its costs are:
 - A steep learning curve (`TP_String` / `Z.Core` / the Z-family parser are not native language types)
 - A small hiring market
 
-**For a scenario like `code_decl_to_abi` — a build-time tool, maintained long term, 26 target languages, needing bootstrap verification, with a 3 GB+ test volume — these costs are worth it.**
+**For a scenario like `code_decl_to_abi` — a build-time tool, maintained long term, 36 target languages, needing bootstrap verification, with a 3 GB+ test volume — these costs are worth it.**
 
 If we started over, **Rust is the only competitive alternative** — it ties or exceeds Pascal on "zero deployment" and "type safety", but falls short on "the Z-family parser", "WYSIWYG UI" and "development speed". **Rust would be the choice of teams that "value safety more, do not mind development speed, and do not need a GUI"; Pascal is the choice of teams that "value the parser ecosystem, need a GUI, and value iteration speed"**. Both choices are reasonable, and `code_decl_to_abi` chose Pascal.
 

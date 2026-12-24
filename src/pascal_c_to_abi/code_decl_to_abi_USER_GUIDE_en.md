@@ -68,7 +68,7 @@
 **What changed in this version**:
 
 - **No README/`.md` documentation is generated any more**: all build and run instructions live in this guide, or are carried by the generated scripts themselves (the scripts embed help and next-step hints).
-- **The target language set expanded substantially**: from 4 to **26** (see Chapter 3).
+- **The target language set expanded substantially**: from 4 to **36** (see Chapter 3).
 - **Tests and build scripts are embedded**: besides the code, each language also ships its test programs and a set of `setup_*_tests.ps1` environment initialization scripts; the build files specific to each language ecosystem (CMake / Maven / Cargo / Pub / rebar3 / gcc compile scripts) are emitted by the generator too.
 
 The tool has **three front ends sharing one backend**:
@@ -161,7 +161,7 @@ Both tools share the same input format, intermediate model and type system; they
 
 ### 3.1 Current status
 
-The tool currently ships **26 target languages**, each with a service side, a caller side and test programs; 22 of them additionally ship `setup_*_tests.ps1` environment initialization scripts, while Pascal / Python / C# rely on their test unit or module entry point and C++ relies on `CMakeLists.txt` for the build.
+The tool currently ships **36 target languages**, each with a service side, a caller side and test programs; 22 of them additionally ship `setup_*_tests.ps1` environment initialization scripts, while Pascal / Python / C# rely on their test unit or module entry point and C++ relies on `CMakeLists.txt` for the build.
 
 | # | Target language | `--lang` ID | Service | Caller | Test programs | Setup script | Ecosystem build files |
 |---|----------|------------|:-------:|:------:|:---------:|:----------:|--------------|
@@ -191,6 +191,16 @@ The tool currently ships **26 target languages**, each with a service side, a ca
 | 24 | **Lean 4** | `lean4` | ✅ | ✅ | ✅ | `setup_lean4_tests.ps1` | — |
 | 25 | **Gleam** | `gleam` | ✅ | ✅ | ✅ | `setup_gleam_tests.ps1` | — |
 | 26 | **MoonBit** | `moonbit` | ✅ | ✅ | ✅ | `setup_moonbit_tests.ps1` | — |
+| 27 | **LuaJIT** | `luajit` | ✅ | ✅ | ✅ | `setup_luajit_tests.ps1` | — |
+| 28 | **D** | `d` | ✅ | ✅ | ✅ | `setup_d_tests.ps1` | — |
+| 29 | **Perl** | `perl` | ✅ | ✅ | ✅ | `setup_perl_tests.ps1` | — |
+| 30 | **F#** | `fsharp` | ✅ | ✅ | ✅ | `setup_fsharp_tests.ps1` | — |
+| 31 | **Scala** | `scala` | ✅ | ✅ | ✅ | `setup_scala_tests.ps1` | — |
+| 32 | **Tcl** | `tcl` | ✅ | ✅ | ✅ | `setup_tcl_tests.ps1` | — |
+| 33 | **Crystal** | `crystal` | ✅ | ✅ | ✅ | `setup_crystal_tests.ps1` | — |
+| 34 | **Haskell** | `haskell` | ✅ | ✅ | ✅ | `setup_haskell_tests.ps1` | — |
+| 35 | **C3** | `c3` | ✅ | ✅ | ✅ | `setup_c3_tests.ps1` | — |
+| 36 | **Cangjie** | `cangjie` | ✅ | ✅ | ✅ | `setup_cangjie_tests.ps1` | — |
 
 **Source languages**: `pascal`, `c`.
 
@@ -1468,7 +1478,7 @@ The wire format is language-agnostic. Any language that correctly implements the
 
 ### 18.1 Current limitations
 
-- **26 target languages** (Pascal, Python, C++, C#, Rust, Go, Java, Node.js, TypeScript, Erlang, Julia, Zig, Swift, Ruby, Fortran, Dart, R, Nim, Kotlin, Visual Basic (.NET), V, Odin, Elixir, Lean 4, Gleam, MoonBit). Full JavaScript coverage is handled by `code_decl_to_json_abi`.
+- **36 target languages** (Pascal, Python, C++, C#, Rust, Go, Java, Node.js, TypeScript, Erlang, Julia, Zig, Swift, Ruby, Fortran, Dart, R, Nim, Kotlin, Visual Basic (.NET), V, Odin, Elixir, Lean 4, Gleam, MoonBit, LuaJIT, D, Perl, F#, Scala, Tcl, Crystal, Haskell, C3, Cangjie). Full JavaScript coverage is handled by `code_decl_to_json_abi`.
 - **Three type families** (integer, float, string). Complex types must be serialized to `string` by the caller.
 - **Two source languages** (Pascal, C). Adding a source language is a documented process.
 - **No README/`.md` documentation is generated any more**: all build and run instructions live in this guide, or in the embedded help of `setup_*_tests.ps1`.

@@ -26,7 +26,7 @@
 >
 > A single `Generate` call now produces the code for **every target language** in one shot, plus the CMake build scripts and the C++ test driver.
 >
-> **The extra content in this Chinese expanded edition** — on top of the English original v3: the complete language support matrix (covering all 29 target languages registered in the `.lpr`, plus one `bridge` helper registration), the artifact list and example file names for each target language, a behavior description for each generator unit, the bridge program's lifecycle and the three process layouts in detail, more troubleshooting entries, more complete MCP tool call examples, minimal and complete embedding examples of the programmatic interface, a quick reference for error codes and exception types, a glossary, **build and deployment in practice**, **a complete walkthrough of a typical workflow**, and **a cross-reference of interface-contract sources**. This edition is **substantially larger** than the English original.
+> **The extra content in this Chinese expanded edition** — on top of the English original v3: the complete language support matrix (covering all 39 target languages registered in the `.lpr`, plus one `bridge` helper registration), the artifact list and example file names for each target language, a behavior description for each generator unit, the bridge program's lifecycle and the three process layouts in detail, more troubleshooting entries, more complete MCP tool call examples, minimal and complete embedding examples of the programmatic interface, a quick reference for error codes and exception types, a glossary, **build and deployment in practice**, **a complete walkthrough of a typical workflow**, and **a cross-reference of interface-contract sources**. This edition is **substantially larger** than the English original.
 
 ---
 
@@ -125,7 +125,7 @@ You give it one Pascal unit (`.pas` / `.pp` / `.p`) or one C header (`.h` / `.hp
 
 ### 1.3 Which target languages are supported
 
-The target languages actually registered by this toolchain (per the `uses` list in the `.lpr` file) cover the following 29; `--list-languages` also shows one `bridge` helper ID, for 30 registered IDs in total:
+The target languages actually registered by this toolchain (per the `uses` list in the `.lpr` file) cover the following 39; `--list-languages` also shows one `bridge` helper ID, for 40 registered IDs in total:
 
 | # | Target language | Service | Caller | Test programs | Build scripts | Notes |
 |:-:|----------|:------:|:------:|:--------:|:--------:|------|
@@ -157,8 +157,17 @@ The target languages actually registered by this toolchain (per the `uses` list 
 | 26 | **Elixir** | ✅ | ✅ | ✅ | ✅ | `setup_elixir_json_tests.ps1` |
 | 27 | **Lean 4** | ✅ | ✅ | ✅ | ✅ | `setup_lean4_json_tests.ps1` |
 | 28 | **Gleam** | ✅ | ✅ | ✅ | ✅ | `setup_gleam_json_tests.ps1` |
-| 29 | **MoonBit** | ✅ | ✅ | ✅ | ✅ | `setup_moonbit_json_tests.ps1` |
-| 30 | **Bridge launch script** | — | — | — | ✅ | `launch_bridge.ps1` |
+| 30 | **C3** | ✅ | ✅ | ✅ | ✅ | `setup_c3_json_tests.ps1` |
+| 31 | **Cangjie** | ✅ | ✅ | ✅ | ✅ | `setup_cangjie_json_tests.ps1` |
+| 32 | **LuaJIT** | ✅ | ✅ | ✅ | ✅ | `setup_luajit_json_tests.ps1` |
+| 33 | **Crystal** | ✅ | ✅ | ✅ | ✅ | `setup_crystal_json_tests.ps1` |
+| 34 | **D** | ✅ | ✅ | ✅ | ✅ | `setup_d_json_tests.ps1` |
+| 35 | **Perl** | ✅ | ✅ | ✅ | ✅ | `setup_perl_json_tests.ps1` |
+| 36 | **F#** | ✅ | ✅ | ✅ | ✅ | `setup_fsharp_json_tests.ps1` |
+| 37 | **Scala** | ✅ | ✅ | ✅ | ✅ | `setup_scala_json_tests.ps1` |
+| 38 | **Tcl** | ✅ | ✅ | ✅ | ✅ | `setup_tcl_json_tests.ps1` |
+| 39 | **Haskell** | ✅ | ✅ | ✅ | ✅ | `setup_haskell_json_tests.ps1` |
+| 40 | **Bridge launch script** | — | — | — | ✅ | `launch_bridge.ps1` |
 
 > **Important**: the complete build commands, dependencies, environment variables and troubleshooting table for each target language are **no longer carried by a generated `.md`** (the new version removed `.md` generation). In its place:
 >

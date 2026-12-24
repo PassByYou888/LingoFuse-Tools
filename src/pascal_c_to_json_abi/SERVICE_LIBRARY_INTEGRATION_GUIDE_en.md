@@ -193,7 +193,7 @@ ipc:<UnitName>_http_json
 
 ## 3. The Service's three-piece initialization
 
-The service sides of all 26 Service-capable languages (the original 17 plus the 9 new ones) follow the same initialization pattern:
+The service sides of all 36 Service-capable languages (the original 17, the first 9 additions and the 10 added on 2026-12-24) follow the same initialization pattern:
 
 1. `prepareService(endpoint, endpoint)`: listen on the mesh endpoint and become a beacon.
 2. Create the App + register the APIs: `App = LF_CreateAppEx(name, desc)`; for each API call `LF_RegisterCallEx(App, api_name, desc, trigger, callback)`, or the language binding's equivalent.
@@ -253,8 +253,18 @@ The service sides of all 26 Service-capable languages (the original 17 plus the 
 | 24 | Lean 4 | ✅ | ✅ corresponding language binding (see that language's README) |
 | 25 | Gleam | ✅ | ✅ corresponding language binding (see that language's README) |
 | 26 | MoonBit | ✅ | ✅ corresponding language binding (see that language's README) |
+| 27 | C3 | ✅ | ✅ corresponding language binding (see that language's README) |
+| 28 | Cangjie | ✅ | ✅ corresponding language binding (see that language's README) |
+| 29 | LuaJIT | ✅ | ✅ corresponding language binding (see that language's README) |
+| 30 | Crystal | ✅ | ✅ corresponding language binding (see that language's README) |
+| 31 | D | ✅ | ✅ corresponding language binding (see that language's README) |
+| 32 | Perl | ✅ | ✅ corresponding language binding (see that language's README) |
+| 33 | F# | ✅ | ✅ corresponding language binding (see that language's README) |
+| 34 | Scala | ✅ | ✅ corresponding language binding (see that language's README) |
+| 35 | Tcl | ✅ | ✅ corresponding language binding (see that language's README) |
+| 36 | Haskell | ✅ | ✅ corresponding language binding (see that language's README) |
 
-**All 26 Service-capable languages depend on the LingoFuse native library. There is no "pure HTTP Service" mode** — the service side is always a LingoFuse mesh node.
+**All 36 Service-capable languages depend on the LingoFuse native library. There is no "pure HTTP Service" mode** — the service side is always a LingoFuse mesh node.
 
 ### 4.2 Languages that do not support the Service
 
@@ -268,7 +278,7 @@ Those three languages **can only be Call** (see `CALL_LIBRARY_INTEGRATION_GUIDE.
 
 ### 4.3 Platforms and operating systems
 
-**The platform support of all 26 Service-capable languages' service sides = the support range of the LingoFuse native library.**
+**The platform support of all 36 Service-capable languages' service sides = the support range of the LingoFuse native library.**
 
 | OS | Supported | Notes |
 |----------|:----:|------|
@@ -2521,3 +2531,6 @@ browser JS (Service)  ← impossible
 **The service side must use the LingoFuse native library and a language binding.** That is the biggest difference from the call side — Call mode A does not need the native library, while the service side always does.
 
 **The Service can only run on desktop / server platforms.** Mobile / embedded / WASM cannot run a Service. If you need to expose an interface to a mobile client, deploy the Service on a server and let the mobile client act as a Call through the bridge.
+
+
+> **Status note (2026-12-24)**: the Service library now also covers C3, Cangjie, LuaJIT, Crystal, D, Perl, F#, Scala, Tcl and Haskell (36 Service-capable languages in total). The Service test listens on `ipc:<Unit>_http_json` and forwards HTTP through the Python bridge; same-language and bridge Call tests passed 4/4 assertions.
