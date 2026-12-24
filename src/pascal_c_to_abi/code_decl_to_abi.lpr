@@ -100,6 +100,7 @@ uses
   fsharp_abi_generator_tool, scala_abi_generator_tool, tcl_abi_generator_tool,
   crystal_abi_generator_tool,
   haskell_abi_generator_tool,
+  cangjie_abi_generator_tool,
   kotlin_abi_service_generator_tool,
   kotlin_abi_call_generator_tool,
   kotlin_abi_test_generator_tool,
@@ -156,4 +157,5 @@ begin
     LF_Shutdown();
   end;
 end.
+
 
