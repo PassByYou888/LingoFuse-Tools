@@ -2866,3 +2866,9 @@ Total: 19 files.
 **Document version**: v3
 **Document role**: single authoritative reference for `code_decl_to_json_abi`.
 **If a discrepancy with the source is found, the source prevails.**
+
+---
+
+## 2026-12-24 Status Addendum
+
+`code_decl_to_json_abi` now registers 39 target languages plus 1 fixed `bridge` entry (40 registration IDs). The ten added languages — C3, Cangjie, LuaJIT, Crystal, D, Perl, F#, Scala, Tcl, Haskell — each ship five generated artifacts (service, call, service_test, call_test, setup script). All ten passed the three-process self-pair test (service test -> Python bridge -> call test) with `Passed: 4, Failed: 0` on SampleModel. Older counts and per-language lists in the body remain as historical baseline.

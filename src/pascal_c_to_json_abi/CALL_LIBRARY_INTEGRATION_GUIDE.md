@@ -2448,3 +2448,7 @@ lf_http_client_shutdown()
 **桥接程序（`bridge.py` / `bridge.exe`）必须始终运行。** 所有 20+ 种 Call 库都通过它访问服务——区别只在于"直接 HTTP"（模式 A）还是"通过 LingoFuse C ABI"（模式 B）。
 
 **模式 A 不需要 LingoFuse 原生库；模式 B 需要。** 这是选择模式的决定性因素。
+
+---
+
+> **2026-12-24 状态补充**：CALL 库模式 B（经 LingoFuse 原生绑定调用 `__lf_http_bridge__.__lf_outbound_post__`）已扩展支持 C3、Cangjie、LuaJIT、Crystal、D、Perl、F#、Scala、Tcl、Haskell 十种语言，生成器位于 `pascal_c_to_json_abi/http_*_abi_generator_tool.pas`，三进程自配对均实测 `Passed: 4, Failed: 0`。

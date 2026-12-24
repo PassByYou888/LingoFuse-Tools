@@ -1,0 +1,12 @@
+# Build outputs
+/src/lib/
+*.exe
+*.dll
+*.o
+*.ppu
+*.or
+*.compiled
+src/pascal_c_to_abi/*_abi_generator_tool.ico
+src/pascal_c_to_abi/*_abi_generator_tool.res
+src/pascal_c_to_json_abi/http_*_abi_generator_tool.ico
+src/pascal_c_to_json_abi/http_*_abi_generator_tool.res

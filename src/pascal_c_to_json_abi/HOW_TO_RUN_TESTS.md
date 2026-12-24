@@ -1632,3 +1632,22 @@ Failed: 0
 **`<U>` = 规范化后的单元名；`<base_url>` 默认为 `http://127.0.0.1:8081/<U>`；`<endpoint>` 默认为 `ipc:<U>_http_json`。**
 
 **桥接程序必须始终运行——这句话在所有语言里都是同一件事。**
+
+---
+
+## 2026-12-24 新增 10 语言 JSON ABI 测试运行说明
+
+本批新增语言（C3、Cangjie、LuaJIT、Crystal、D、Perl、F#、Scala、Tcl、Haskell）统一采用“服务测试进程 -> Python 桥（`bridge.py --endpoint ipc:<Unit>_http_json --port 8081 --no-precheck`）-> 调用测试进程”的三进程流程，验收口径为 `Passed: 4, Failed: 0`（SampleModel 的 AddInt / ConcatStr / Scale / DoNothing）。
+
+- C3：`setup_c3_json_tests.ps1` 生成 `json_service_test.exe` / `json_call_test.exe`，运行 PATH 需含 C3 桥目录。
+- Cangjie：先导入工具链 `envsetup.ps1`，再跑 `setup_cangjie_json_tests.ps1`，运行 PATH 需含 `lingofuse` 桥目录与 Cangjie 运行时库。
+- LuaJIT：`setup_luajit_json_tests.ps1` 设置 `LUA_PATH`，服务/调用测试用 `luajit.exe` 分别启动。
+- Crystal：`setup_crystal_json_tests.ps1` 用 `crystal build` 编译两个 exe，运行需 `CRYSTAL_LIBRARY_PATH` 指向桥目录与 Crystal lib。
+- D：`setup_d_json_tests.ps1` 用 `dmd -od=obj -of=exe` 编译，服务/调用测试直接运行 exe。
+- Perl：`setup_perl_json_tests.ps1` 做语法检查；运行 PATH 必须包含 `perl\bin` 与 `perl\c\bin`（libffi DLL），并设置 `LF_BRIDGE`。
+- F#：`setup_fsharp_json_tests.ps1` 用 `dotnet fsi --exec` 运行两个 `.fsx`，服务启动约 8–10 秒后 ready。
+- Scala：`setup_scala_json_tests.ps1` 用 dotc 编译到 `classes`，`java -cp "classes;<cp>"` 启动服务/调用测试。
+- Tcl：`setup_tcl_json_tests.ps1` 做语法检查，服务/调用测试由 `tclsh` 运行，需设置 `LF_BRIDGE`。
+- Haskell：`setup_haskell_json_tests.ps1` 用 `ghc` 编译 `json_service_test.exe` / `json_call_test.exe`，运行 PATH 需含 Haskell 桥目录。
+
+通用要点：服务先启动并等待就绪，再启动桥，最后运行调用测试；每轮结束终止残留服务/桥进程并等待 8081 端口释放。

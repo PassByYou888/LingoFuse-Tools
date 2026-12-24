@@ -2517,3 +2517,7 @@ quit(save = "no", status = 0)
 **Service 侧必须使用 LingoFuse 原生库与语言绑定。** 这是与 Call 侧最大的差异——Call 侧的模式 A 不需要原生库，而 Service 侧永远需要。
 
 **Service 只能运行在桌面 / 服务器平台。** 移动端 / 嵌入式 / WASM 无法运行 Service。如果需要在移动端提供接口，把 Service 部署在服务器上，让移动端作为 Call 通过桥接访问。
+
+---
+
+> **2026-12-24 状态补充**：SERVICE 库已扩展支持 C3、Cangjie、LuaJIT、Crystal、D、Perl、F#、Scala、Tcl、Haskell 十种语言；服务测试监听 `ipc:<Unit>_http_json`，经 Python 桥转发 HTTP，与同语言/桥调用侧实测 `Passed: 4, Failed: 0`。

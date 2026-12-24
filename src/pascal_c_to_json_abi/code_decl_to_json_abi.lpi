@@ -35,89 +35,119 @@
         <PackageName Value="LCL"/>
       </Item>
     </RequiredPackages>
-    <Units>
-      <Unit>
+        <Units>
+<Unit>
         <Filename Value="code_decl_to_json_abi.lpr"/>
         <IsPartOfProject Value="True"/>
       </Unit>
-      <Unit>
+<Unit>
         <Filename Value="code_decl_to_abi_json_frm.pas"/>
         <IsPartOfProject Value="True"/>
         <ComponentName Value="code_decl_to_abi_json_form"/>
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
       </Unit>
-      <Unit>
+<Unit>
         <Filename Value="http_pas_abi_service_generator_tool.pas"/>
         <IsPartOfProject Value="True"/>
       </Unit>
-      <Unit>
+<Unit>
         <Filename Value="http_pas_abi_call_generator_tool.pas"/>
         <IsPartOfProject Value="True"/>
       </Unit>
-      <Unit>
+<Unit>
         <Filename Value="http_js_abi_call_generator_tool.pas"/>
         <IsPartOfProject Value="True"/>
       </Unit>
-      <Unit>
+<Unit>
         <Filename Value="http_py_abi_service_generator_tool.pas"/>
         <IsPartOfProject Value="True"/>
       </Unit>
-      <Unit>
+<Unit>
         <Filename Value="http_py_abi_call_generator_tool.pas"/>
         <IsPartOfProject Value="True"/>
       </Unit>
-      <Unit>
+<Unit>
         <Filename Value="http_cpp_abi_service_generator_tool.pas"/>
         <IsPartOfProject Value="True"/>
       </Unit>
-      <Unit>
+<Unit>
         <Filename Value="http_cpp_abi_call_generator_tool.pas"/>
         <IsPartOfProject Value="True"/>
       </Unit>
-      <Unit>
+<Unit>
         <Filename Value="code_decl_to_json_abi_mcp_api_tool_provider_unit.pas"/>
         <IsPartOfProject Value="True"/>
       </Unit>
-      <Unit>
+<Unit>
         <Filename Value="code_decl_to_json_abi_cmdline.pas"/>
         <IsPartOfProject Value="True"/>
       </Unit>
-      <Unit>
+<Unit>
         <Filename Value="http_nim_abi_generator_tool.pas"/>
         <IsPartOfProject Value="True"/>
       </Unit>
-      <Unit>
+<Unit>
         <Filename Value="http_kotlin_abi_generator_tool.pas"/>
         <IsPartOfProject Value="True"/>
       </Unit>
-      <Unit>
+<Unit>
         <Filename Value="http_vb_abi_generator_tool.pas"/>
         <IsPartOfProject Value="True"/>
       </Unit>
-      <Unit>
+<Unit>
         <Filename Value="http_v_abi_generator_tool.pas"/>
         <IsPartOfProject Value="True"/>
       </Unit>
-      <Unit>
+<Unit>
         <Filename Value="http_odin_abi_generator_tool.pas"/>
         <IsPartOfProject Value="True"/>
       </Unit>
-      <Unit>
+<Unit>
         <Filename Value="http_elixir_abi_generator_tool.pas"/>
         <IsPartOfProject Value="True"/>
       </Unit>
-      <Unit>
+<Unit>
         <Filename Value="http_lean4_abi_generator_tool.pas"/>
         <IsPartOfProject Value="True"/>
       </Unit>
-      <Unit>
+<Unit>
         <Filename Value="http_gleam_abi_generator_tool.pas"/>
         <IsPartOfProject Value="True"/>
       </Unit>
-      <Unit>
+<Unit>
         <Filename Value="http_moonbit_abi_generator_tool.pas"/>
         <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="http_c3_abi_generator_tool.pas"/>
+      </Unit>
+      <Unit>
+        <Filename Value="http_cangjie_abi_generator_tool.pas"/>
+      </Unit>
+      <Unit>
+        <Filename Value="http_luajit_abi_generator_tool.pas"/>
+      </Unit>
+      <Unit>
+        <Filename Value="http_crystal_abi_generator_tool.pas"/>
+      </Unit>
+      <Unit>
+        <Filename Value="http_d_abi_generator_tool.pas"/>
+      </Unit>
+      <Unit>
+        <Filename Value="http_perl_abi_generator_tool.pas"/>
+      </Unit>
+      <Unit>
+        <Filename Value="http_fsharp_abi_generator_tool.pas"/>
+      </Unit>
+      <Unit>
+        <Filename Value="http_scala_abi_generator_tool.pas"/>
+      </Unit>
+      <Unit>
+        <Filename Value="http_tcl_abi_generator_tool.pas"/>
+      </Unit>
+      <Unit>
+        <Filename Value="http_haskell_abi_generator_tool.pas"/>
       </Unit>
     </Units>
   </ProjectOptions>
@@ -166,3 +196,15 @@
     </Exceptions>
   </Debugging>
 </CONFIG>
+
+
+
+
+
+
+
+
+
+
+
+
