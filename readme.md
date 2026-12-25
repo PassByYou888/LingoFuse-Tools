@@ -1,9 +1,8 @@
-> English version: [readme_en.md](readme_en.md)
-
 # LingoFuse-Tools
 
 > **Z 系开源项目导航**：本项目属于 Z 系开源生态。项目入口 [github.com/PassByYou888/Z-AgentHub](https://github.com/PassByYou888/Z-AgentHub) · 能力与下载总览 [zpascal.net](https://zpascal.net/) · 桌面工作台 [Z-Studio](https://zpascal.net/zstudio.html) · 开源主页 [GitHub @PassByYou888](https://github.com/PassByYou888) · 问题反馈 [Issues](https://github.com/PassByYou888/LingoFuse-Tools/issues)
 
+> 中文版：[readme.md](readme.md) | English version: [readme_en.md](readme_en.md)
 
 > **开发理念：以人类为中心，借助 AI 的力量。** 老张的所有项目都坚持这一原则：离开 AI 之后，人类仍然可以胜任并接手现有的开发。例如，你现在使用一个仓库的代码继续开发，可以完全脱离 AI，依靠源码、文档和常规工程流程独立完成；AI 只是加速开发的力量，不是接手项目的门槛。
 
@@ -51,79 +50,79 @@ LingoFuse-Tools 做的事只有一件：**把“接口”从“维护物”变�
 
 ### `code_decl_to_abi` — 二进制 ABI 线
 
-**Pascal**：✅ Service、Call、Test；Setup：—。
+**Pascal**：✅ 服务、调用、测试；安装：—。
 
-**Python**：✅ Service、Call、Test；Setup：—。
+**Python**：✅ 服务、调用、测试；安装：—。
 
-**C++**：✅ Service、Call、Test；Setup：—（由 `CMakeLists.txt` 承担）。
+**C++**：✅ 服务、调用、测试；安装：—（由 `CMakeLists.txt` 承担）。
 
-**C#**：✅ Service、Call、Test；Setup：—。
+**C#**：✅ 服务、调用、测试；安装：—。
 
-**Rust**：✅ Service、Call、Test、Setup。
+**Rust**：✅ 服务、调用、测试、安装。
 
-**Go**：✅ Service、Call、Test、Setup。
+**Go**：✅ 服务、调用、测试、安装。
 
-**Java**：✅ Service、Call、Test、Setup。
+**Java**：✅ 服务、调用、测试、安装。
 
-**Node.js**：✅ Service、Call、Test、Setup。
+**Node.js**：✅ 服务、调用、测试、安装。
 
-**TypeScript**：✅ Service、Call、Test、Setup。
+**TypeScript**：✅ 服务、调用、测试、安装。
 
-**Erlang**：✅ Service、Call、Test、Setup。
+**Erlang**：✅ 服务、调用、测试、安装。
 
-**Julia**：✅ Service、Call、Test、Setup。
+**Julia**：✅ 服务、调用、测试、安装。
 
-**Zig**：✅ Service、Call、Test、Setup。
+**Zig**：✅ 服务、调用、测试、安装。
 
-**Swift**：✅ Service、Call、Test、Setup。
+**Swift**：✅ 服务、调用、测试、安装。
 
-**Ruby**：✅ Service、Call、Test、Setup。
+**Ruby**：✅ 服务、调用、测试、安装。
 
-**Fortran**：✅ Service、Call、Test、Setup。
+**Fortran**：✅ 服务、调用、测试、安装。
 
-**Dart**：✅ Service、Call、Test、Setup。
+**Dart**：✅ 服务、调用、测试、安装。
 
-**R**：✅ Service、Call、Test、Setup。
+**R**：✅ 服务、调用、测试、安装。
 
-**Nim**：✅ Service、Call、Test、Setup。
+**Nim**：✅ 服务、调用、测试、安装。
 
-**Kotlin**：✅ Service、Call、Test、Setup。
+**Kotlin**：✅ 服务、调用、测试、安装。
 
-**Visual Basic (.NET)**：✅ Service、Call、Test、Setup。
+**Visual Basic (.NET)**：✅ 服务、调用、测试、安装。
 
-**V**：✅ Service、Call、Test、Setup。
+**V**：✅ 服务、调用、测试、安装。
 
-**Odin**：✅ Service、Call、Test、Setup。
+**Odin**：✅ 服务、调用、测试、安装。
 
-**Elixir**：✅ Service、Call、Test、Setup。
+**Elixir**：✅ 服务、调用、测试、安装。
 
-**Lean 4**：✅ Service、Call、Test、Setup。
+**Lean 4**：✅ 服务、调用、测试、安装。
 
-**Gleam**：✅ Service、Call、Test、Setup。
+**Gleam**：✅ 服务、调用、测试、安装。
 
-**MoonBit**：✅ Service、Call、Test、Setup。
+**MoonBit**：✅ 服务、调用、测试、安装。
 
-**LuaJIT**：✅ Service、Call、Test、Setup。
+**LuaJIT**：✅ 服务、调用、测试、安装。
 
-**D**：✅ Service、Call、Test、Setup。
+**D**：✅ 服务、调用、测试、安装。
 
-**Perl**：✅ Service、Call、Test、Setup。
+**Perl**：✅ 服务、调用、测试、安装。
 
-**F#**：✅ Service、Call、Test、Setup。
+**F#**：✅ 服务、调用、测试、安装。
 
-**Scala**：✅ Service、Call、Test、Setup。
+**Scala**：✅ 服务、调用、测试、安装。
 
-**Tcl**：✅ Service、Call、Test、Setup。
+**Tcl**：✅ 服务、调用、测试、安装。
 
-**Crystal**：✅ Service、Call、Test、Setup。
+**Crystal**：✅ 服务、调用、测试、安装。
 
-**Haskell**：✅ Service、Call、Test、Setup。
+**Haskell**：✅ 服务、调用、测试、安装。
 
-**C3**：✅ Service、Call、Test、Setup。
+**C3**：✅ 服务、调用、测试、安装。
 
-**Cangjie**：✅ Service、Call、Test、Setup。
+**Cangjie**：✅ 服务、调用、测试、安装。
 
-**Koka**：✅ Service、Call、Test；备注：新增语言，当前支持 int/float/string；ABI 生成测试本机 14/17（3 项 UID 回调与手写样例同机一致）。
+**Koka**：✅ 服务、调用、测试；备注：新增语言，当前支持 int/float/string；ABI 生成测试本机 14/17（3 项 UID 回调与手写样例同机一致）。
 
 **37 种目标语言，全部同时具备 Service 与 Call 生成能力。**
 
