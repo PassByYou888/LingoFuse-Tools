@@ -1,7 +1,7 @@
 unit code_decl_to_json_abi_mcp_api_tool_provider_unit;
 
 {$DEFINE FPC_DELPHI_MODE}
-{$I ..\..\..\Z.Define.inc}
+{$I ..\..\zCore\src\Z.Define.inc}
 
 interface
 

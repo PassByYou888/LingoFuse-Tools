@@ -1,7 +1,7 @@
 unit vb_abi_test_generator_tool;
 
 {$DEFINE FPC_DELPHI_MODE}
-{$I ..\..\..\Z.Define.inc}
+{$I ..\..\zCore\src\Z.Define.inc}
 
 interface
 

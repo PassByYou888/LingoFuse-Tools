@@ -30,7 +30,7 @@ unit http_js_abi_call_generator_tool;
 // Author: LingoFuse-pasAgent project
 
 {$DEFINE FPC_DELPHI_MODE}
-{$I ..\..\..\Z.Define.inc}
+{$I ..\..\zCore\src\Z.Define.inc}
 
 interface
 
