@@ -275,10 +275,9 @@ gRPC 的 `.proto` 是**接口定义**，生成的是**桩**。LingoFuse-Tools �
 
 ## 快速开始
 
-**前置条件**：Free Pascal 3.2+ 或 Delphi 10.4+；Lazarus（GUI 构建）或 `fpc` 命令行；zCore 子模块已初始化；LingoFuse 运行时（`LingoFuse64.dll` / `liblingofuse.so` / `liblingofuse.dylib` + `z_ipc_*`）在 `PATH` 或工具可执行文件同目录。
+**前置条件**：Free Pascal 3.2+ 或 Delphi 10.4+；Lazarus（GUI 构建）或 `fpc` 命令行；仓库已内置完整 zCore 源码（`zCore/`，无需子模块）；LingoFuse 运行时（`LingoFuse64.dll` / `liblingofuse.so` / `liblingofuse.dylib` + `z_ipc_*`）在 `PATH` 或工具可执行文件同目录。
 
 ```bash
-git submodule update --init --recursive
 lazbuild -B src/pascal_c_to_abi/code_decl_to_abi.lpi
 lazbuild -B src/pascal_c_to_json_abi/code_decl_to_json_abi.lpi
 lazbuild -B src/pascal_c_to_mcp/code_decl_to_mcp.lpi
@@ -331,7 +330,7 @@ code_decl_to_mcp calculator.pas calculator_provider.rs
 - `src/pascal_c_to_mcp/*_mcp_generator_tool.pas` — 36 种语言的生成器（含共享公共层 `mcp_generator_common_tool.pas`）
 - `src/pascal_c_to_mcp/MCP_API_Contract.md`
 - `src/common` — 共享底层（lingofuse_import / helper）
-- `src/zCore` — Z 框架子模块
+- `zCore/` — 内置的完整 Z 框架源码（含 `src/` 与许可证，无需子模块）
 
 每个工具目录下**生成器单元和知识库并排**——这是刻意的：读生成器行为和读契约文档在同一个视野里，不会出现“代码在这里、文档在另一个仓库”的断裂。
 

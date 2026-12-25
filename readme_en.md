@@ -272,10 +272,9 @@ All three tools share the same front-end shapes. There is no split of "this tool
 
 ## Quick start
 
-**Prerequisites**: Free Pascal 3.2+ or Delphi 10.4+; Lazarus (for GUI builds) or the `fpc` command line; the zCore submodule initialized; the LingoFuse runtime (`LingoFuse64.dll` / `liblingofuse.so` / `liblingofuse.dylib` + `z_ipc_*`) on `PATH` or in the same directory as the tool executable.
+**Prerequisites**: Free Pascal 3.2+ or Delphi 10.4+; Lazarus (for GUI builds) or the `fpc` command line; the bundled zCore source in `zCore/` (no submodule required); the LingoFuse runtime (`LingoFuse64.dll` / `liblingofuse.so` / `liblingofuse.dylib` + `z_ipc_*`) on `PATH` or in the same directory as the tool executable.
 
 ```bash
-git submodule update --init --recursive
 lazbuild -B src/pascal_c_to_abi/code_decl_to_abi.lpi
 lazbuild -B src/pascal_c_to_json_abi/code_decl_to_json_abi.lpi
 lazbuild -B src/pascal_c_to_mcp/code_decl_to_mcp.lpi
@@ -328,7 +327,7 @@ Every tool ships with a knowledge base whose content is not "a tutorial written 
 - `src/pascal_c_to_mcp/*_mcp_generator_tool.pas` — generators for 36 languages (plus shared `mcp_generator_common_tool.pas`)
 - `src/pascal_c_to_mcp/MCP_API_Contract.md`
 - `src/common` — <- shared foundation (lingofuse_import / helper)
-- `src/zCore` — <- Z framework submodule
+- `zCore/` — <- bundled Z framework source (vendored in-repo, no submodule)
 
 In every tool directory, **generator units sit side by side with knowledge bases** — deliberately: reading generator behavior and reading contract documentation happen in the same field of view, so there is no break of the kind "the code is here, the documentation is in another repository".
 

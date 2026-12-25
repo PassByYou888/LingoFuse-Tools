@@ -334,9 +334,9 @@ code_decl_to_mcp_knowledge_base.md  # Developer knowledge base
 code_generate_mcp.md             # User manual (V8.0, AI-friendly)
 ```
 
-### `src/zCore/`
+### `zCore/`
 
-Submodule providing `Z.Core`, `Z.Json`, `Z.Pascal_Func_Model`, `Z.Pascal_Func_Tool`, etc.
+Bundled zCore source (vendored in-repo, no submodule) providing `Z.Core`, `Z.Json`, `Z.Pascal_Func_Model`, `Z.Pascal_Func_Tool`, etc.
 
 ---
 
