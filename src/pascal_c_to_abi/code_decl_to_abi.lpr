@@ -1,7 +1,7 @@
-﻿program code_decl_to_abi;
+program code_decl_to_abi;
 
 {$DEFINE FPC_DELPHI_MODE}
-{$I ..\..\zCore\src\Z.Define.inc}
+{$I ..\..\..\Z.Define.inc}
 
 {$apptype console}
 

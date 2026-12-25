@@ -1,4 +1,4 @@
-﻿program code_decl_to_json_abi;
+program code_decl_to_json_abi;
 
 {$mode objfpc}{$H+}
 {$apptype console}

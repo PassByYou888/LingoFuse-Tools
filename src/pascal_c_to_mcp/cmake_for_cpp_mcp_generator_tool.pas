@@ -48,7 +48,7 @@ unit cmake_for_cpp_mcp_generator_tool;
 // Author: LingoFuse-pasAgent project
 
 {$DEFINE FPC_DELPHI_MODE}
-{$I ..\..\zCore\src\Z.Define.inc}
+{$I ..\..\..\Z.Define.inc}
 
 {$IFDEF FPC}
   {$CODEPAGE UTF8}

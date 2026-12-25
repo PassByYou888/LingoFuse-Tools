@@ -1,7 +1,7 @@
 unit R_abi_call_generator_tool;
 
 {$DEFINE FPC_DELPHI_MODE}
-{$I ..\..\zCore\src\Z.Define.inc}
+{$I ..\..\..\Z.Define.inc}
 
 interface
 

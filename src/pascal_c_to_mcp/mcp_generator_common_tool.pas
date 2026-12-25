@@ -11,7 +11,7 @@ unit mcp_generator_common_tool;
  * ****************************************************************************}
 
 {$DEFINE FPC_DELPHI_MODE}
-{$I ..\..\zCore\src\Z.Define.inc}
+{$I ..\..\..\Z.Define.inc}
 
 {$IFDEF FPC}
   {$CODEPAGE UTF8}
